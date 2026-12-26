@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **int** | Internal TzKT id | [optional]
 **type** | **string** |  | [optional]
-**address** | **string** | Public key hash of the account | [optional]
+**address** | **string** | Public key hash of the account |
 **alias** | **string** | Name of the project behind the account or account description | [optional]
 **public_key** | **string** | Base58 representation of account&#39;s public key, revealed by the account | [optional]
 **revealed** | **bool** | Public key revelation status. Unrevealed account can&#39;t send manager operation (transaction, origination etc.) | [optional]

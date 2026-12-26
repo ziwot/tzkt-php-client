@@ -8,8 +8,8 @@ Name | Type | Description | Notes
 **id** | **int** | Unique ID of the operation, stored in the TzKT indexer database | [optional]
 **level** | **int** | Height of the block from the genesis | [optional]
 **timestamp** | **\DateTime** | Datetime at which the block is claimed to have been created (ISO 8601, e.g. &#x60;2020-02-20T02:40:57Z&#x60;) | [optional]
-**block** | **string** | Block hash | [optional]
-**baker** | [**\Tzkt\Model\AttestationRewardOperationAllOfBaker**](AttestationRewardOperationAllOfBaker.md) |  | [optional]
+**block** | **string** | Block hash |
+**baker** | [**\Tzkt\Model\AttestationRewardOperationAllOfBaker**](AttestationRewardOperationAllOfBaker.md) |  |
 **expected** | **int** | Expected attestation reward, based on baker&#39;s active stake (micro tez) | [optional]
 **reward_delegated** | **int** | Reward, corresponding to delegated stake, paid to baker&#39;s liquid balance (micro tez) (it is not frozen and can be spent immediately). | [optional]
 **reward_staked_own** | **int** | Reward, corresponding to baker&#39;s own stake, paid to baker&#39;s own staked balance (micro tez) (it is frozen and belongs to the baker). | [optional]

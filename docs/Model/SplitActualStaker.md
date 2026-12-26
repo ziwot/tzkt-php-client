@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**address** | **string** | Address of the delegator | [optional]
+**address** | **string** | Address of the delegator |
 **initial_stake** | **int** | Staked balance at the beginning of the cycle (micro tez). | [optional]
 **final_stake** | **int** | Staked balance at the end of the cycle (micro tez). | [optional]
 **rewards** | **int** | Staking rewards (or losses if negative) earned during the cycle (micro tez). | [optional]

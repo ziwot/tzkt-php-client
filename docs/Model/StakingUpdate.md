@@ -8,9 +8,9 @@ Name | Type | Description | Notes
 **level** | **int** | Level of the block where the staking update happened.   **[sortable]** | [optional]
 **timestamp** | **\DateTime** | Timestamp of the block where the staking update happened. | [optional]
 **cycle** | **int** | For &#x60;unstake&#x60;, &#x60;restake&#x60;, &#x60;finalize&#x60; and &#x60;slash_unstaked&#x60; update types it&#39;s freezer cycle, otherwise it&#39;s cycle of the block. | [optional]
-**baker** | [**\Tzkt\Model\StakingUpdateBaker**](StakingUpdateBaker.md) |  | [optional]
-**staker** | [**\Tzkt\Model\StakingUpdateStaker**](StakingUpdateStaker.md) |  | [optional]
-**type** | **string** | Staking update type (&#x60;stake&#x60;, &#x60;unstake&#x60;, &#x60;restake&#x60;, &#x60;finalize&#x60;, &#x60;slash_staked&#x60;, &#x60;slash_unstaked&#x60;). | [optional]
+**baker** | [**\Tzkt\Model\StakingUpdateBaker**](StakingUpdateBaker.md) |  |
+**staker** | [**\Tzkt\Model\StakingUpdateStaker**](StakingUpdateStaker.md) |  |
+**type** | **string** | Staking update type (&#x60;stake&#x60;, &#x60;unstake&#x60;, &#x60;restake&#x60;, &#x60;finalize&#x60;, &#x60;slash_staked&#x60;, &#x60;slash_unstaked&#x60;, &#x60;burn_pseudotokens&#x60;). |
 **amount** | **int** | Amount (mutez). | [optional]
 **pseudotokens** | **string** | Amount of staking pseudotokens minted or burnt. | [optional]
 **rounding_error** | **int** | Protocol rounding error, appearing after slashing. | [optional]

@@ -8,9 +8,9 @@ Name | Type | Description | Notes
 **id** | **int** | Unique ID of the operation, stored in the TzKT indexer database | [optional]
 **level** | **int** | Height of the block from the genesis | [optional]
 **timestamp** | **\DateTime** | Datetime at which the block is claimed to have been created (ISO 8601, e.g. &#x60;2020-02-20T02:40:57Z&#x60;) | [optional]
-**block** | **string** | Block hash | [optional]
-**proposer** | [**\Tzkt\Model\BakingOperationAllOfProposer**](BakingOperationAllOfProposer.md) |  | [optional]
-**producer** | [**\Tzkt\Model\BakingOperationAllOfProducer**](BakingOperationAllOfProducer.md) |  | [optional]
+**block** | **string** | Block hash |
+**proposer** | [**\Tzkt\Model\BakingOperationAllOfProposer**](BakingOperationAllOfProposer.md) |  |
+**producer** | [**\Tzkt\Model\BakingOperationAllOfProducer**](BakingOperationAllOfProducer.md) |  |
 **payload_round** | **int** | Round at which the block payload was proposed | [optional]
 **block_round** | **int** | Round at which the block was produced | [optional]
 **deposit** | **int** | Security deposit frozen on the baker&#39;s account for producing the block (micro tez) | [optional]

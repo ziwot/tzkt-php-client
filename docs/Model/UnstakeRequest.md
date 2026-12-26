@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **int** | Internal TzKT ID.   **[sortable]** | [optional]
 **cycle** | **int** | Cycle at which the unstake request was created.   **[sortable]** | [optional]
-**baker** | [**\Tzkt\Model\StakingUpdateBaker**](StakingUpdateBaker.md) |  | [optional]
+**baker** | [**\Tzkt\Model\StakingUpdateBaker**](StakingUpdateBaker.md) |  |
 **staker** | [**\Tzkt\Model\UnstakeRequestStaker**](UnstakeRequestStaker.md) |  | [optional]
 **requested_amount** | **int** | Initially requested amount (mutez). | [optional]
 **restaked_amount** | **int** | Amount that was restaked back (mutez). | [optional]
@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 **slashed_amount** | **int** | Slashed amount (mutez). | [optional]
 **rounding_error** | **int** | Protocol rounding error, appearing after slashing. | [optional]
 **actual_amount** | **int** | Actual amount that was/is/will be available for finalizing. | [optional]
-**status** | **string** | Status of the unstake request (&#x60;pending&#x60;, &#x60;finalizable&#x60;, &#x60;finalized&#x60;). | [optional]
+**status** | **string** | Status of the unstake request (&#x60;pending&#x60;, &#x60;finalizable&#x60;, &#x60;finalized&#x60;). |
 **unlock_cycle** | **int** | Cycle at which the unstake request will become finalizable | [optional]
 **unlock_level** | **int** | Level of the block at which the unstake request will become finalizable | [optional]
 **unlock_time** | **\DateTime** | Timestamp of the block at which the unstake request will become finalizable | [optional]

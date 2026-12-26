@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **id** | **int** | Internal TzKT id.   **[sortable]** | [optional]
 **level** | **int** | Level of the block, at which the transfer was made.   **[sortable]** | [optional]
 **timestamp** | **\DateTime** | Timestamp of the block, at which the transfer was made. | [optional]
-**ticket** | [**\Tzkt\Model\TicketTransferActivityAllOfTicket**](TicketTransferActivityAllOfTicket.md) |  | [optional]
+**ticket** | [**\Tzkt\Model\TicketTransferActivityAllOfTicket**](TicketTransferActivityAllOfTicket.md) |  |
 **from** | [**\Tzkt\Model\TicketTransferActivityAllOfFrom**](TicketTransferActivityAllOfFrom.md) |  | [optional]
 **to** | [**\Tzkt\Model\TicketTransferActivityAllOfTo**](TicketTransferActivityAllOfTo.md) |  | [optional]
 **amount** | **string** | Amount of tickets transferred.   **[sortable]** | [optional]

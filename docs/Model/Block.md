@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **cycle** | **int** | Index of the cycle | [optional]
 **level** | **int** | Height of the block from the genesis | [optional]
-**hash** | **string** | Block hash | [optional]
+**hash** | **string** | Block hash |
 **timestamp** | **\DateTime** | Datetime at which the block is claimed to have been created (ISO 8601, e.g. &#x60;2020-02-20T02:40:57Z&#x60;) | [optional]
 **proto** | **int** | Protocol code, representing a number of protocol changes since genesis (mod 256, but &#x60;-1&#x60; for the genesis block) | [optional]
 **payload_round** | **int** | Round at which the block payload was proposed | [optional]

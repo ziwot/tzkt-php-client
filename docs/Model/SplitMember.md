@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**address** | **string** | Address of the delegator | [optional]
+**address** | **string** | Address of the delegator |
 **delegated_balance** | **int** | Amount delegated to the baker at the snapshot time (micro tez). This amount doesn&#39;t include staked amount. | [optional]
 **staked_pseudotokens** | **string** | Amount of staked pseudotokens at the snapshot time, representing staker&#39;s share within the baker&#39;s &#x60;externalStakedBalance&#x60;. | [optional]
 **staked_balance** | **int** | Estimated amount staked to the baker at the snapshot time (micro tez). It&#39;s computed on-the-fly as &#x60;externalStakedBalance * stakedPseudotokens / issuedPseudotokens&#x60;. | [optional]

@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**type** | **string** | Operation type | [optional]
+**type** | **string** | Operation type |
 **hash** | **string** | Operation hash | [optional]
 **counter** | **int** | Operation counter (null in case of synthetic operations) | [optional]
 **nonce** | **int** | Operation nonce (null in case of non-internal or synthetic operations) | [optional]

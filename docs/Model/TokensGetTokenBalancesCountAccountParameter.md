@@ -1,0 +1,13 @@
+# # TokensGetTokenBalancesCountAccountParameter
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**eq** | **string** | **Equal** filter mode (optional, i.e. &#x60;param.eq&#x3D;123&#x60; is the same as &#x60;param&#x3D;123&#x60;). \\ Specify a &#x60;tz&#x60; or &#x60;KT&#x60; address with optional entrypoint to get items where the specified field is equal to the specified value.  Example: &#x60;?sender&#x3D;tz1WnfXMPaNTBmH7DBPwqCWs9cPDJdkGBTZ8&#x60;. | [optional]
+**ne** | **string** | **Not equal** filter mode. \\ Specify a &#x60;tz&#x60; or &#x60;KT&#x60; address with optional entrypoint to get items where the specified field is not equal to the specified value.  Example: &#x60;?sender.ne&#x3D;tz1WnfXMPaNTBmH7DBPwqCWs9cPDJdkGBTZ8%deposit&#x60;. | [optional]
+**in** | **string[]** | **In list** (any of) filter mode. \\ Specify a comma-separated list of addresses with optional entrypoints to get items where the specified field is equal to one of the specified values.  Example: &#x60;?sender.in&#x3D;tz1WnfXMPaNTBWnfXMPaNTBWnfXMPaNTBNTB,tz1SiPXX4MYGNJNDSiPXX4MYGNJNDSiPXX4M%&#x60;. | [optional]
+**ni** | **string[]** | **Not in list** (none of) filter mode. \\ Specify a comma-separated list of addresses with optional entrypoints to get items where the specified field is not equal to all the specified values.  Example: &#x60;?sender.ni&#x3D;tz1WnfXMPaNTBWnfXMPaNTBWnfXMPaNTBNTB,tz1SiPXX4MYGNJNDSiPXX4MYGNJNDSiPXX4M%deposit&#x60;. | [optional]
+**null** | **bool** | **Is null** filter mode. \\ Use this mode to get items where the specified field is null or not.  Example: &#x60;?initiator.null&#x60; or &#x60;?initiator.null&#x3D;false&#x60;. | [optional]
+
+[[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**name** | **string** | Entrypoint name | [optional]
+**name** | **string** | Entrypoint name |
 **json_parameters** | **mixed** | A kind of JSON schema, describing how parameters will look like in a human-readable JSON format | [optional]
 **micheline_parameters** | [**\Tzkt\Model\EntrypointMichelineParameters**](EntrypointMichelineParameters.md) |  | [optional]
 **michelson_parameters** | **string** | Parameters schema in michelson format | [optional]

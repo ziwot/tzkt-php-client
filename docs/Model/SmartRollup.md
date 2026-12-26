@@ -6,12 +6,12 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **int** | Internal TzKT id | [optional]
 **type** | **string** | Type of the account | [optional]
-**address** | **string** | Address of the account | [optional]
+**address** | **string** | Address of the account |
 **alias** | **string** | Name of the account | [optional]
-**creator** | [**\Tzkt\Model\SmartRollupAllOfCreator**](SmartRollupAllOfCreator.md) |  | [optional]
-**pvm_kind** | **string** | PVM kind: &#x60;arith&#x60; or &#x60;wasm&#x60; | [optional]
-**genesis_commitment** | **string** | Genesis commitment hash | [optional]
-**last_commitment** | **string** | The most recent cemented commitment hash | [optional]
+**creator** | [**\Tzkt\Model\SmartRollupAllOfCreator**](SmartRollupAllOfCreator.md) |  |
+**pvm_kind** | **string** | PVM kind: &#x60;arith&#x60; or &#x60;wasm&#x60; |
+**genesis_commitment** | **string** | Genesis commitment hash |
+**last_commitment** | **string** | The most recent cemented commitment hash |
 **inbox_level** | **int** | Inbox level of the most recent cemented commitment | [optional]
 **total_stakers** | **int** | Total number of stakers. | [optional]
 **active_stakers** | **int** | Total number of active stakers. | [optional]

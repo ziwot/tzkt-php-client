@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **last_level** | **int** | Level of the last block in the cycle | [optional]
 **end_time** | **\DateTime** | Timestamp of the last block in the cycle | [optional]
 **snapshot_level** | **int** | Height of the block where the snapshot was taken | [optional]
-**random_seed** | **string** | Randomly generated seed used by the network for things like baking rights distribution etc. | [optional]
+**random_seed** | **string** | Randomly generated seed used by the network for things like baking rights distribution etc. |
 **total_bakers** | **int** | Total number of all active in this cycle bakers | [optional]
 **total_baking_power** | **int** | Total baking power of all active in this cycle bakers | [optional]
 **block_reward** | **int** | Fixed reward paid to the block payload proposer in this cycle (micro tez) | [optional]

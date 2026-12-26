@@ -11,7 +11,5 @@ Name | Type | Description | Notes
 **eqx** | **string** | **Equal to another field** filter mode. \\ Specify a field name to get items where the specified fields are equal.  Example: &#x60;?sender.eqx&#x3D;target&#x60;. | [optional]
 **nex** | **string** | **Not equal to another field** filter mode. \\ Specify a field name to get items where the specified fields are not equal.  Example: &#x60;?sender.nex&#x3D;initiator&#x60;. | [optional]
 **null** | **bool** | **Is null** filter mode. \\ Use this mode to get items where the specified field is null or not.  Example: &#x60;?initiator.null&#x60; or &#x60;?initiator.null&#x3D;false&#x60;. | [optional]
-**in_has_null** | **bool** |  | [optional]
-**ni_has_null** | **bool** |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

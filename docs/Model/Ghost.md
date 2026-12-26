@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **int** | Internal TzKT id | [optional]
 **type** | **string** | Type of the account, &#x60;ghost&#x60; - contract that has been met among token holders, but hasn&#39;t been originated | [optional]
-**address** | **string** | Address of the contract | [optional]
+**address** | **string** | Address of the contract |
 **alias** | **string** | Name of the ghost contract | [optional]
 **active_tokens_count** | **int** | Number of account tokens with non-zero balances | [optional]
 **token_balances_count** | **int** | Number of tokens the account ever had | [optional]

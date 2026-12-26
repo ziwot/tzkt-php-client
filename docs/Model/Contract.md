@@ -6,12 +6,12 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **int** | Internal TzKT id.   **[sortable]** | [optional]
 **type** | **string** | Type of the account, &#x60;contract&#x60; - smart contract programmable account. | [optional]
-**address** | **string** | Public key hash of the contract | [optional]
-**kind** | **string** | Kind of the contract (&#x60;delegator_contract&#x60; or &#x60;smart_contract&#x60;), where &#x60;delegator_contract&#x60; - manager.tz smart contract for delegation purpose only. | [optional]
+**address** | **string** | Public key hash of the contract |
+**kind** | **string** | Kind of the contract (&#x60;delegator_contract&#x60; or &#x60;smart_contract&#x60;), where &#x60;delegator_contract&#x60; - manager.tz smart contract for delegation purpose only. |
 **tzips** | **string[]** | List of implemented standards (TZIPs). | [optional]
 **alias** | **string** | Name of the project behind the contract or contract description. | [optional]
 **balance** | **int** | Contract balance (micro tez).   **[sortable]** | [optional]
-**creator** | [**\Tzkt\Model\ContractAllOfCreator**](ContractAllOfCreator.md) |  | [optional]
+**creator** | [**\Tzkt\Model\ContractAllOfCreator**](ContractAllOfCreator.md) |  |
 **delegate** | [**\Tzkt\Model\ContractAllOfDelegate**](ContractAllOfDelegate.md) |  | [optional]
 **delegation_level** | **int** | Block height of latest delegation. &#x60;null&#x60; if it&#39;s not delegated. | [optional]
 **delegation_time** | **\DateTime** | Block datetime of latest delegation (ISO 8601, e.g. &#x60;2020-02-20T02:40:57Z&#x60;). &#x60;null&#x60; if it&#39;s not delegated. | [optional]

@@ -11,9 +11,9 @@
 /**
  * TzKT API
  *
- * # Introduction    TzKT is the most widely used tool in Tezos that provides you with convenient and flexible access to the Tezos blockchain data, processed and indexed by its own indexer.   You can fetch all historical data via REST API, or subscribe for real-time data via WebSocket API. TzKT was built by the joint efforts of the entire Tezos community   to help developers build more services and dapps on top of Tezos.    TzKT Indexer and API are [open-source](https://github.com/baking-bad/tzkt), so don't be afraid to depend on the third-party service,  because you can always clone, build and run it yourself to have full control over all the components.    Feel free to contact us if you have any questions or feature requests.  Your feedback is much appreciated!    - Discord: https://discord.gg/aG8XKuwsQd  - Telegram: https://t.me/baking_bad_chat  - X: https://x.com/TezosBakingBad  - Email: hello@bakingbad.dev    And don't forget to star TzKT [on GitHub](https://github.com/baking-bad/tzkt) if you like it 😊    # Get Started    There are two API services provided for public use:  - **Free TzKT API** with free anonymous access;  - **TzKT Pro** with paid subscriptions with increased rate limits, off-chain data, extended support and business-level SLA.    You can find more details about differences between available tiers [here](https://tzkt.io/api).    ## Free TzKT API    Free-tier TzKT API is the best way to get started and explore available Tezos data and API functionality.  It doesn't require authorization and is free for everyone and for both commercial and non-commercial use.    > #### Note: attribution required  If you use free-tier TzKT API, you **must** mention it on your website or application by placing the label  \"Powered by TzKT API\", or \"Built with TzKT API\", or \"Data provided by TzKT API\" with a direct link to [tzkt.io](https://tzkt.io).    It's available for the following Tezos networks with the following base URLs:    - Mainnet: `https://api.tzkt.io/` or `https://api.mainnet.tzkt.io/` ([view docs](https://api.tzkt.io))  - Ghostnet: `https://api.ghostnet.tzkt.io/` ([view docs](https://api.ghostnet.tzkt.io))  - Shadownet: `https://api.shadownet.tzkt.io/` ([view docs](https://api.shadownet.tzkt.io))  - Seoulnet: `https://api.seoulnet.tzkt.io/` ([view docs](https://api.seoulnet.tzkt.io))  - Tallinnnet: `https://api.tallinnnet.tzkt.io/` ([view docs](https://api.tallinnnet.tzkt.io))    ### Sending Requests    To send a request to Free TzKT API you need literally nothing. Just take the base URL of the particular network  (for example, Tezos mainnet: `https://api.tzkt.io`) and append the path of the particular endpoint  (for example, chain's head: `/v1/head`), that's pretty much it:     ```bash  curl https://api.tzkt.io/v1/head  ```    Read through this documentation to explore available endpoints, query parameters  (note, if you click on a query parameter, you will see available modes, such as `.eq`, `.in`, etc.)  and response models. If you have any questions, do not hesitate to ask for support, Tezos community has always been very friendly! 😉    ### Rate Limits    Please, refer to https://tzkt.io/api to check relevant rate limits.    If you exceed the limit, the API will respond with `HTTP 429` status code.    ## TzKT Pro    TzKT Pro is intended for professional use, for those who seek for extended capabilities, performance, reliability and business-level SLA.  TzKT Pro service is provided via paid subscriptions. Please, refer to [Pricing Plans](https://tzkt.io/api) to check available tiers.    It's available for the following Tezos networks with the following base URLs:    - Mainnet: `https://pro.tzkt.io/` ([view docs](https://api.tzkt.io))  - Testnets: *let us know if you need TzKT Pro for testnets*    ### Authorization    To access TzKT Pro you will need to authorize requests with your personal API key, that you will receive on your email after purchasing a subscription.  This can be done by adding the query string parameter `?apikey={your_key}` or by adding the HTTP header `apikey: {your_key}`.    Note that you can have multiple API keys within a single subscription.    Keep your API keys private, do not publish it anywhere and do not hardcode it, especially in public repositories.  If your key was compromised, just let us know and we will issue a new one.    Also note that passing the API key via HTTP headers is more secure, because in HTTPS headers are encrypted,  but query string is not, so the key can be unintentionally exposed to third parties.    ### Sending Requests    Sending a request with the API key passed as a query string parameter:    ```bash  curl https://pro.tzkt.io/v1/head?apikey={your_key}  ```    Sending a request with the API key passed via an HTTP header:    ```bash  curl https://pro.tzkt.io/v1/head \\      -H 'apikey: {your_key}'  ```    ### Rate Limits    Please, refer to https://tzkt.io/api to check relevant rate limits for different pricing plans.    Also, TzKT Pro provides you with the additional HTTP headers to show the allowed limits, number of available requests  and the time remaining (in seconds) until the quota is reset. Here's an example:    ```  RateLimit-Limit: 50  RateLimit-Remaining: 49  RateLimit-Reset: 1  ```    It also sends general information about your rate limits per second and per day:    ```  X-RateLimit-Limit-Second: 50  X-RateLimit-Remaining-Second: 49  X-RateLimit-Limit-Day: 3000000  X-RateLimit-Remaining-Day: 2994953  ```    If you exceed the limit, the API will respond with `HTTP 429` status code.
+ * # Introduction    TzKT is the most widely used tool in Tezos that provides you with convenient and flexible access to the Tezos blockchain data, processed and indexed by its own indexer.   You can fetch all historical data via REST API, or subscribe for real-time data via WebSocket API. TzKT was built by the joint efforts of the entire Tezos community   to help developers build more services and dapps on top of Tezos.    TzKT Indexer and API are [open-source](https://github.com/baking-bad/tzkt), so don't be afraid to depend on the third-party service,  because you can always clone, build and run it yourself to have full control over all the components.    Feel free to contact us if you have any questions or feature requests.  Your feedback is much appreciated!    - Discord: https://discord.gg/aG8XKuwsQd  - Telegram: https://t.me/baking_bad_chat  - X: https://x.com/TezosBakingBad  - Email: hello@bakingbad.dev    And don't forget to star TzKT [on GitHub](https://github.com/baking-bad/tzkt) if you like it 😊    # Get Started    There are two API services provided for public use:  - **Free TzKT API** with free anonymous access;  - **TzKT Pro** with paid subscriptions with increased rate limits, off-chain data, extended support and business-level SLA.    You can find more details about differences between available tiers [here](https://tzkt.io/api).    ## Free TzKT API    Free-tier TzKT API is the best way to get started and explore available Tezos data and API functionality.  It doesn't require authorization and is free for everyone and for both commercial and non-commercial use.    > #### Note: attribution required  If you use free-tier TzKT API, you **must** mention it on your website or application by placing the label  \"Powered by TzKT API\", or \"Built with TzKT API\", or \"Data provided by TzKT API\" with a direct link to [tzkt.io](https://tzkt.io).    It's available for the following Tezos networks with the following base URLs:    - Mainnet: `https://api.tzkt.io/` or `https://api.mainnet.tzkt.io/` ([view docs](https://api.tzkt.io))  - Shadownet: `https://api.shadownet.tzkt.io/` ([view docs](https://api.shadownet.tzkt.io))  - Ushuaianet: `https://api.ushuaianet.tzkt.io/` ([view docs](https://api.ushuaianet.tzkt.io))  - Bakingnet: `https://api.bakingnet.tzkt.io/` ([view docs](https://api.bakingnet.tzkt.io))    ### Sending Requests    To send a request to Free TzKT API you need literally nothing. Just take the base URL of the particular network  (for example, Tezos mainnet: `https://api.tzkt.io`) and append the path of the particular endpoint  (for example, chain's head: `/v1/head`), that's pretty much it:     ```bash  curl https://api.tzkt.io/v1/head  ```    Read through this documentation to explore available endpoints, query parameters  (note, if you click on a query parameter, you will see available modes, such as `.eq`, `.in`, etc.)  and response models. If you have any questions, do not hesitate to ask for support, Tezos community has always been very friendly! 😉    ### Rate Limits    Please, refer to https://tzkt.io/api to check relevant rate limits.    If you exceed the limit, the API will respond with `HTTP 429` status code.    ## TzKT Pro    TzKT Pro is intended for professional use, for those who seek for extended capabilities, performance, reliability and business-level SLA.  TzKT Pro service is provided via paid subscriptions. Please, refer to [Pricing Plans](https://tzkt.io/api) to check available tiers.    It's available for the following Tezos networks with the following base URLs:    - Mainnet: `https://pro.tzkt.io/` ([view docs](https://api.tzkt.io))  - Testnets: *let us know if you need TzKT Pro for testnets*    ### Authorization    To access TzKT Pro you will need to authorize requests with your personal API key, that you will receive on your email after purchasing a subscription.  This can be done by adding the query string parameter `?apikey={your_key}` or by adding the HTTP header `apikey: {your_key}`.    Note that you can have multiple API keys within a single subscription.    Keep your API keys private, do not publish it anywhere and do not hardcode it, especially in public repositories.  If your key was compromised, just let us know and we will issue a new one.    Also note that passing the API key via HTTP headers is more secure, because in HTTPS headers are encrypted,  but query string is not, so the key can be unintentionally exposed to third parties.    ### Sending Requests    Sending a request with the API key passed as a query string parameter:    ```bash  curl https://pro.tzkt.io/v1/head?apikey={your_key}  ```    Sending a request with the API key passed via an HTTP header:    ```bash  curl https://pro.tzkt.io/v1/head \\      -H 'apikey: {your_key}'  ```    ### Rate Limits    Please, refer to https://tzkt.io/api to check relevant rate limits for different pricing plans.    Also, TzKT Pro provides you with the additional HTTP headers to show the allowed limits, number of available requests  and the time remaining (in seconds) until the quota is reset. Here's an example:    ```  RateLimit-Limit: 50  RateLimit-Remaining: 49  RateLimit-Reset: 1  ```    It also sends general information about your rate limits per second and per day:    ```  X-RateLimit-Limit-Second: 50  X-RateLimit-Remaining-Second: 49  X-RateLimit-Limit-Day: 3000000  X-RateLimit-Remaining-Day: 2994953  ```    If you exceed the limit, the API will respond with `HTTP 429` status code.
  *
- * The version of the OpenAPI document: 1.17.1
+ * The version of the OpenAPI document: 1.17.6
  * Contact: hello@bakingbad.dev
  * @generated Generated by: https://openapi-generator.tech
  * Generator version: 7.12.0
@@ -3205,6 +3205,7 @@ class OperationsApi
      * Get attestations
      *
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $delegate Filters attestations by delegate. Allowed fields for &#x60;.eqx&#x60; mode: none. (optional)
+     * @param  \Tzkt\Model\AccountsGetBalanceParameter|null $id Filters operations by internal TzKT id. (optional)
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $level Filters attestations by level. (optional)
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filters attestations by timestamp. (optional)
      * @param  \Tzkt\Model\AccountsGetSelectParameter|null $select Specify comma-separated list of fields to include into response or leave it undefined to return full object. If you select single field, response will be an array of values in both &#x60;.fields&#x60; and &#x60;.values&#x60; modes. (optional)
@@ -3220,6 +3221,7 @@ class OperationsApi
      */
     public function operationsGetAttestations(
         ?\Tzkt\Model\AccountsGetDelegateParameter $delegate = null,
+        ?\Tzkt\Model\AccountsGetBalanceParameter $id = null,
         ?\Tzkt\Model\AccountsGetIdParameter $level = null,
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\AccountsGetSelectParameter $select = null,
@@ -3230,7 +3232,7 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetAttestations'][0]
     ): array
     {
-        list($response) = $this->operationsGetAttestationsWithHttpInfo($delegate, $level, $timestamp, $select, $sort, $offset, $limit, $quote, $contentType);
+        list($response) = $this->operationsGetAttestationsWithHttpInfo($delegate, $id, $level, $timestamp, $select, $sort, $offset, $limit, $quote, $contentType);
         return $response;
     }
 
@@ -3240,6 +3242,7 @@ class OperationsApi
      * Get attestations
      *
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $delegate Filters attestations by delegate. Allowed fields for &#x60;.eqx&#x60; mode: none. (optional)
+     * @param  \Tzkt\Model\AccountsGetBalanceParameter|null $id Filters operations by internal TzKT id. (optional)
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $level Filters attestations by level. (optional)
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filters attestations by timestamp. (optional)
      * @param  \Tzkt\Model\AccountsGetSelectParameter|null $select Specify comma-separated list of fields to include into response or leave it undefined to return full object. If you select single field, response will be an array of values in both &#x60;.fields&#x60; and &#x60;.values&#x60; modes. (optional)
@@ -3255,6 +3258,7 @@ class OperationsApi
      */
     public function operationsGetAttestationsWithHttpInfo(
         ?\Tzkt\Model\AccountsGetDelegateParameter $delegate = null,
+        ?\Tzkt\Model\AccountsGetBalanceParameter $id = null,
         ?\Tzkt\Model\AccountsGetIdParameter $level = null,
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\AccountsGetSelectParameter $select = null,
@@ -3265,7 +3269,7 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetAttestations'][0]
     ): array
     {
-        $request = $this->operationsGetAttestationsRequest($delegate, $level, $timestamp, $select, $sort, $offset, $limit, $quote, $contentType);
+        $request = $this->operationsGetAttestationsRequest($delegate, $id, $level, $timestamp, $select, $sort, $offset, $limit, $quote, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3382,6 +3386,7 @@ class OperationsApi
      * Get attestations
      *
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $delegate Filters attestations by delegate. Allowed fields for &#x60;.eqx&#x60; mode: none. (optional)
+     * @param  \Tzkt\Model\AccountsGetBalanceParameter|null $id Filters operations by internal TzKT id. (optional)
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $level Filters attestations by level. (optional)
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filters attestations by timestamp. (optional)
      * @param  \Tzkt\Model\AccountsGetSelectParameter|null $select Specify comma-separated list of fields to include into response or leave it undefined to return full object. If you select single field, response will be an array of values in both &#x60;.fields&#x60; and &#x60;.values&#x60; modes. (optional)
@@ -3396,6 +3401,7 @@ class OperationsApi
      */
     public function operationsGetAttestationsAsync(
         ?\Tzkt\Model\AccountsGetDelegateParameter $delegate = null,
+        ?\Tzkt\Model\AccountsGetBalanceParameter $id = null,
         ?\Tzkt\Model\AccountsGetIdParameter $level = null,
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\AccountsGetSelectParameter $select = null,
@@ -3406,7 +3412,7 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetAttestations'][0]
     ): PromiseInterface
     {
-        return $this->operationsGetAttestationsAsyncWithHttpInfo($delegate, $level, $timestamp, $select, $sort, $offset, $limit, $quote, $contentType)
+        return $this->operationsGetAttestationsAsyncWithHttpInfo($delegate, $id, $level, $timestamp, $select, $sort, $offset, $limit, $quote, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3420,6 +3426,7 @@ class OperationsApi
      * Get attestations
      *
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $delegate Filters attestations by delegate. Allowed fields for &#x60;.eqx&#x60; mode: none. (optional)
+     * @param  \Tzkt\Model\AccountsGetBalanceParameter|null $id Filters operations by internal TzKT id. (optional)
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $level Filters attestations by level. (optional)
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filters attestations by timestamp. (optional)
      * @param  \Tzkt\Model\AccountsGetSelectParameter|null $select Specify comma-separated list of fields to include into response or leave it undefined to return full object. If you select single field, response will be an array of values in both &#x60;.fields&#x60; and &#x60;.values&#x60; modes. (optional)
@@ -3434,6 +3441,7 @@ class OperationsApi
      */
     public function operationsGetAttestationsAsyncWithHttpInfo(
         ?\Tzkt\Model\AccountsGetDelegateParameter $delegate = null,
+        ?\Tzkt\Model\AccountsGetBalanceParameter $id = null,
         ?\Tzkt\Model\AccountsGetIdParameter $level = null,
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\AccountsGetSelectParameter $select = null,
@@ -3445,7 +3453,7 @@ class OperationsApi
     ): PromiseInterface
     {
         $returnType = '\Tzkt\Model\AttestationOperation[]';
-        $request = $this->operationsGetAttestationsRequest($delegate, $level, $timestamp, $select, $sort, $offset, $limit, $quote, $contentType);
+        $request = $this->operationsGetAttestationsRequest($delegate, $id, $level, $timestamp, $select, $sort, $offset, $limit, $quote, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3487,6 +3495,7 @@ class OperationsApi
      * Create request for operation 'operationsGetAttestations'
      *
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $delegate Filters attestations by delegate. Allowed fields for &#x60;.eqx&#x60; mode: none. (optional)
+     * @param  \Tzkt\Model\AccountsGetBalanceParameter|null $id Filters operations by internal TzKT id. (optional)
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $level Filters attestations by level. (optional)
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filters attestations by timestamp. (optional)
      * @param  \Tzkt\Model\AccountsGetSelectParameter|null $select Specify comma-separated list of fields to include into response or leave it undefined to return full object. If you select single field, response will be an array of values in both &#x60;.fields&#x60; and &#x60;.values&#x60; modes. (optional)
@@ -3501,6 +3510,7 @@ class OperationsApi
      */
     public function operationsGetAttestationsRequest(
         ?\Tzkt\Model\AccountsGetDelegateParameter $delegate = null,
+        ?\Tzkt\Model\AccountsGetBalanceParameter $id = null,
         ?\Tzkt\Model\AccountsGetIdParameter $level = null,
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\AccountsGetSelectParameter $select = null,
@@ -3511,6 +3521,7 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetAttestations'][0]
     ): Request
     {
+
 
 
 
@@ -3539,6 +3550,15 @@ class OperationsApi
             $delegate,
             'delegate', // param base name
             '\Tzkt\Model\AccountParameter', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $id,
+            'id', // param base name
+            '\Tzkt\Model\Int64Parameter', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -4013,7 +4033,6 @@ class OperationsApi
      * @param  \Tzkt\Model\OperationsGetStakingOpsActionParameter|null $action Filter by autostaking action.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetBalanceParameter|null $amount Filter by amount.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $staking_updates_count Filter by number of staking updates.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -4033,7 +4052,6 @@ class OperationsApi
         ?\Tzkt\Model\OperationsGetStakingOpsActionParameter $action = null,
         ?\Tzkt\Model\AccountsGetBalanceParameter $amount = null,
         ?\Tzkt\Model\AccountsGetIdParameter $staking_updates_count = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -4042,7 +4060,7 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetAutostakingOps'][0]
     ): array
     {
-        list($response) = $this->operationsGetAutostakingOpsWithHttpInfo($id, $level, $timestamp, $baker, $action, $amount, $staking_updates_count, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote, $contentType);
+        list($response) = $this->operationsGetAutostakingOpsWithHttpInfo($id, $level, $timestamp, $baker, $action, $amount, $staking_updates_count, $sort, $offset, $limit, $select, $quote, $contentType);
         return $response;
     }
 
@@ -4058,7 +4076,6 @@ class OperationsApi
      * @param  \Tzkt\Model\OperationsGetStakingOpsActionParameter|null $action Filter by autostaking action.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetBalanceParameter|null $amount Filter by amount.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $staking_updates_count Filter by number of staking updates.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -4078,7 +4095,6 @@ class OperationsApi
         ?\Tzkt\Model\OperationsGetStakingOpsActionParameter $action = null,
         ?\Tzkt\Model\AccountsGetBalanceParameter $amount = null,
         ?\Tzkt\Model\AccountsGetIdParameter $staking_updates_count = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -4087,7 +4103,7 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetAutostakingOps'][0]
     ): array
     {
-        $request = $this->operationsGetAutostakingOpsRequest($id, $level, $timestamp, $baker, $action, $amount, $staking_updates_count, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote, $contentType);
+        $request = $this->operationsGetAutostakingOpsRequest($id, $level, $timestamp, $baker, $action, $amount, $staking_updates_count, $sort, $offset, $limit, $select, $quote, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4210,7 +4226,6 @@ class OperationsApi
      * @param  \Tzkt\Model\OperationsGetStakingOpsActionParameter|null $action Filter by autostaking action.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetBalanceParameter|null $amount Filter by amount.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $staking_updates_count Filter by number of staking updates.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -4229,7 +4244,6 @@ class OperationsApi
         ?\Tzkt\Model\OperationsGetStakingOpsActionParameter $action = null,
         ?\Tzkt\Model\AccountsGetBalanceParameter $amount = null,
         ?\Tzkt\Model\AccountsGetIdParameter $staking_updates_count = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -4238,7 +4252,7 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetAutostakingOps'][0]
     ): PromiseInterface
     {
-        return $this->operationsGetAutostakingOpsAsyncWithHttpInfo($id, $level, $timestamp, $baker, $action, $amount, $staking_updates_count, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote, $contentType)
+        return $this->operationsGetAutostakingOpsAsyncWithHttpInfo($id, $level, $timestamp, $baker, $action, $amount, $staking_updates_count, $sort, $offset, $limit, $select, $quote, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4258,7 +4272,6 @@ class OperationsApi
      * @param  \Tzkt\Model\OperationsGetStakingOpsActionParameter|null $action Filter by autostaking action.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetBalanceParameter|null $amount Filter by amount.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $staking_updates_count Filter by number of staking updates.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -4277,7 +4290,6 @@ class OperationsApi
         ?\Tzkt\Model\OperationsGetStakingOpsActionParameter $action = null,
         ?\Tzkt\Model\AccountsGetBalanceParameter $amount = null,
         ?\Tzkt\Model\AccountsGetIdParameter $staking_updates_count = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -4287,7 +4299,7 @@ class OperationsApi
     ): PromiseInterface
     {
         $returnType = '\Tzkt\Model\AutostakingOperation[]';
-        $request = $this->operationsGetAutostakingOpsRequest($id, $level, $timestamp, $baker, $action, $amount, $staking_updates_count, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote, $contentType);
+        $request = $this->operationsGetAutostakingOpsRequest($id, $level, $timestamp, $baker, $action, $amount, $staking_updates_count, $sort, $offset, $limit, $select, $quote, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4335,7 +4347,6 @@ class OperationsApi
      * @param  \Tzkt\Model\OperationsGetStakingOpsActionParameter|null $action Filter by autostaking action.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetBalanceParameter|null $amount Filter by amount.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $staking_updates_count Filter by number of staking updates.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -4354,7 +4365,6 @@ class OperationsApi
         ?\Tzkt\Model\OperationsGetStakingOpsActionParameter $action = null,
         ?\Tzkt\Model\AccountsGetBalanceParameter $amount = null,
         ?\Tzkt\Model\AccountsGetIdParameter $staking_updates_count = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -4363,7 +4373,6 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetAutostakingOps'][0]
     ): Request
     {
-
 
 
 
@@ -4450,15 +4459,6 @@ class OperationsApi
             $staking_updates_count,
             'stakingUpdatesCount', // param base name
             '\Tzkt\Model\Int32Parameter', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $or_cols_and_vals,
-            'or.ColsAndVals', // param base name
-            'array', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -4577,7 +4577,6 @@ class OperationsApi
      * @param  \Tzkt\Model\OperationsGetStakingOpsActionParameter|null $action Filter by autostaking action.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetBalanceParameter|null $amount Filter by amount.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $staking_updates_count Filter by number of staking updates.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetAutostakingOpsCount'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -4592,11 +4591,10 @@ class OperationsApi
         ?\Tzkt\Model\OperationsGetStakingOpsActionParameter $action = null,
         ?\Tzkt\Model\AccountsGetBalanceParameter $amount = null,
         ?\Tzkt\Model\AccountsGetIdParameter $staking_updates_count = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetAutostakingOpsCount'][0]
     ): int
     {
-        list($response) = $this->operationsGetAutostakingOpsCountWithHttpInfo($id, $level, $timestamp, $baker, $action, $amount, $staking_updates_count, $or_cols_and_vals, $contentType);
+        list($response) = $this->operationsGetAutostakingOpsCountWithHttpInfo($id, $level, $timestamp, $baker, $action, $amount, $staking_updates_count, $contentType);
         return $response;
     }
 
@@ -4612,7 +4610,6 @@ class OperationsApi
      * @param  \Tzkt\Model\OperationsGetStakingOpsActionParameter|null $action Filter by autostaking action.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetBalanceParameter|null $amount Filter by amount.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $staking_updates_count Filter by number of staking updates.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetAutostakingOpsCount'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -4627,11 +4624,10 @@ class OperationsApi
         ?\Tzkt\Model\OperationsGetStakingOpsActionParameter $action = null,
         ?\Tzkt\Model\AccountsGetBalanceParameter $amount = null,
         ?\Tzkt\Model\AccountsGetIdParameter $staking_updates_count = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetAutostakingOpsCount'][0]
     ): array
     {
-        $request = $this->operationsGetAutostakingOpsCountRequest($id, $level, $timestamp, $baker, $action, $amount, $staking_updates_count, $or_cols_and_vals, $contentType);
+        $request = $this->operationsGetAutostakingOpsCountRequest($id, $level, $timestamp, $baker, $action, $amount, $staking_updates_count, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4754,7 +4750,6 @@ class OperationsApi
      * @param  \Tzkt\Model\OperationsGetStakingOpsActionParameter|null $action Filter by autostaking action.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetBalanceParameter|null $amount Filter by amount.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $staking_updates_count Filter by number of staking updates.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetAutostakingOpsCount'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -4768,11 +4763,10 @@ class OperationsApi
         ?\Tzkt\Model\OperationsGetStakingOpsActionParameter $action = null,
         ?\Tzkt\Model\AccountsGetBalanceParameter $amount = null,
         ?\Tzkt\Model\AccountsGetIdParameter $staking_updates_count = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetAutostakingOpsCount'][0]
     ): PromiseInterface
     {
-        return $this->operationsGetAutostakingOpsCountAsyncWithHttpInfo($id, $level, $timestamp, $baker, $action, $amount, $staking_updates_count, $or_cols_and_vals, $contentType)
+        return $this->operationsGetAutostakingOpsCountAsyncWithHttpInfo($id, $level, $timestamp, $baker, $action, $amount, $staking_updates_count, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4792,7 +4786,6 @@ class OperationsApi
      * @param  \Tzkt\Model\OperationsGetStakingOpsActionParameter|null $action Filter by autostaking action.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetBalanceParameter|null $amount Filter by amount.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $staking_updates_count Filter by number of staking updates.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetAutostakingOpsCount'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -4806,12 +4799,11 @@ class OperationsApi
         ?\Tzkt\Model\OperationsGetStakingOpsActionParameter $action = null,
         ?\Tzkt\Model\AccountsGetBalanceParameter $amount = null,
         ?\Tzkt\Model\AccountsGetIdParameter $staking_updates_count = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetAutostakingOpsCount'][0]
     ): PromiseInterface
     {
         $returnType = 'int';
-        $request = $this->operationsGetAutostakingOpsCountRequest($id, $level, $timestamp, $baker, $action, $amount, $staking_updates_count, $or_cols_and_vals, $contentType);
+        $request = $this->operationsGetAutostakingOpsCountRequest($id, $level, $timestamp, $baker, $action, $amount, $staking_updates_count, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4859,7 +4851,6 @@ class OperationsApi
      * @param  \Tzkt\Model\OperationsGetStakingOpsActionParameter|null $action Filter by autostaking action.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetBalanceParameter|null $amount Filter by amount.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $staking_updates_count Filter by number of staking updates.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetAutostakingOpsCount'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -4873,11 +4864,9 @@ class OperationsApi
         ?\Tzkt\Model\OperationsGetStakingOpsActionParameter $action = null,
         ?\Tzkt\Model\AccountsGetBalanceParameter $amount = null,
         ?\Tzkt\Model\AccountsGetIdParameter $staking_updates_count = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetAutostakingOpsCount'][0]
     ): Request
     {
-
 
 
 
@@ -4953,15 +4942,6 @@ class OperationsApi
             $staking_updates_count,
             'stakingUpdatesCount', // param base name
             '\Tzkt\Model\Int32Parameter', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $or_cols_and_vals,
-            'or.ColsAndVals', // param base name
-            'array', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -10999,7 +10979,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -11019,7 +10998,6 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -11028,7 +11006,7 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetDalPublishCommitmentOps'][0]
     ): array
     {
-        list($response) = $this->operationsGetDalPublishCommitmentOpsWithHttpInfo($id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote, $contentType);
+        list($response) = $this->operationsGetDalPublishCommitmentOpsWithHttpInfo($id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote, $contentType);
         return $response;
     }
 
@@ -11044,7 +11022,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -11064,7 +11041,6 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -11073,7 +11049,7 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetDalPublishCommitmentOps'][0]
     ): array
     {
-        $request = $this->operationsGetDalPublishCommitmentOpsRequest($id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote, $contentType);
+        $request = $this->operationsGetDalPublishCommitmentOpsRequest($id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -11196,7 +11172,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -11215,7 +11190,6 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -11224,7 +11198,7 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetDalPublishCommitmentOps'][0]
     ): PromiseInterface
     {
-        return $this->operationsGetDalPublishCommitmentOpsAsyncWithHttpInfo($id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote, $contentType)
+        return $this->operationsGetDalPublishCommitmentOpsAsyncWithHttpInfo($id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -11244,7 +11218,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -11263,7 +11236,6 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -11273,7 +11245,7 @@ class OperationsApi
     ): PromiseInterface
     {
         $returnType = '\Tzkt\Model\DalPublishCommitmentOperation[]';
-        $request = $this->operationsGetDalPublishCommitmentOpsRequest($id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote, $contentType);
+        $request = $this->operationsGetDalPublishCommitmentOpsRequest($id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -11321,7 +11293,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -11340,7 +11311,6 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -11349,7 +11319,6 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetDalPublishCommitmentOps'][0]
     ): Request
     {
-
 
 
 
@@ -11436,15 +11405,6 @@ class OperationsApi
             $sender,
             'sender', // param base name
             '\Tzkt\Model\AccountParameter', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $or_cols_and_vals,
-            'or.ColsAndVals', // param base name
-            'array', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -11563,7 +11523,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetDalPublishCommitmentOpsCount'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -11578,11 +11537,10 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetDalPublishCommitmentOpsCount'][0]
     ): int
     {
-        list($response) = $this->operationsGetDalPublishCommitmentOpsCountWithHttpInfo($id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $contentType);
+        list($response) = $this->operationsGetDalPublishCommitmentOpsCountWithHttpInfo($id, $hash, $counter, $level, $timestamp, $status, $sender, $contentType);
         return $response;
     }
 
@@ -11598,7 +11556,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetDalPublishCommitmentOpsCount'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -11613,11 +11570,10 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetDalPublishCommitmentOpsCount'][0]
     ): array
     {
-        $request = $this->operationsGetDalPublishCommitmentOpsCountRequest($id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $contentType);
+        $request = $this->operationsGetDalPublishCommitmentOpsCountRequest($id, $hash, $counter, $level, $timestamp, $status, $sender, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -11740,7 +11696,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetDalPublishCommitmentOpsCount'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -11754,11 +11709,10 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetDalPublishCommitmentOpsCount'][0]
     ): PromiseInterface
     {
-        return $this->operationsGetDalPublishCommitmentOpsCountAsyncWithHttpInfo($id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $contentType)
+        return $this->operationsGetDalPublishCommitmentOpsCountAsyncWithHttpInfo($id, $hash, $counter, $level, $timestamp, $status, $sender, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -11778,7 +11732,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetDalPublishCommitmentOpsCount'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -11792,12 +11745,11 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetDalPublishCommitmentOpsCount'][0]
     ): PromiseInterface
     {
         $returnType = 'int';
-        $request = $this->operationsGetDalPublishCommitmentOpsCountRequest($id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $contentType);
+        $request = $this->operationsGetDalPublishCommitmentOpsCountRequest($id, $hash, $counter, $level, $timestamp, $status, $sender, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -11845,7 +11797,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetDalPublishCommitmentOpsCount'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -11859,11 +11810,9 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetDalPublishCommitmentOpsCount'][0]
     ): Request
     {
-
 
 
 
@@ -11939,15 +11888,6 @@ class OperationsApi
             $sender,
             'sender', // param base name
             '\Tzkt\Model\AccountParameter', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $or_cols_and_vals,
-            'or.ColsAndVals', // param base name
-            'array', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -20033,6 +19973,7 @@ class OperationsApi
      * @param  \Tzkt\Model\BlocksGetAnyofParameter|null $anyof Filters nonce revelation operations by any of the specified fields. Example: &#x60;anyof.baker.sender&#x3D;tz1...&#x60; will return operations where &#x60;baker&#x60; OR &#x60;sender&#x60; is equal to the specified value. This parameter is useful when you need to retrieve all operations associated with a specified account. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $baker Filters nonce revelation operations by baker. Allowed fields for &#x60;.eqx&#x60; mode: &#x60;sender&#x60;. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filters nonce revelation operations by sender. Allowed fields for &#x60;.eqx&#x60; mode: &#x60;baker&#x60;. (optional)
+     * @param  \Tzkt\Model\AccountsGetBalanceParameter|null $id Filters operations by internal TzKT id. (optional)
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $level Filters nonce revelation operations by level. (optional)
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $revealed_cycle Filters by cycle for which the nonce was revealed. (optional)
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filters nonce revelation operations by timestamp. (optional)
@@ -20051,6 +19992,7 @@ class OperationsApi
         ?\Tzkt\Model\BlocksGetAnyofParameter $anyof = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $baker = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
+        ?\Tzkt\Model\AccountsGetBalanceParameter $id = null,
         ?\Tzkt\Model\AccountsGetIdParameter $level = null,
         ?\Tzkt\Model\AccountsGetIdParameter $revealed_cycle = null,
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
@@ -20062,7 +20004,7 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetNonceRevelations'][0]
     ): array
     {
-        list($response) = $this->operationsGetNonceRevelationsWithHttpInfo($anyof, $baker, $sender, $level, $revealed_cycle, $timestamp, $select, $sort, $offset, $limit, $quote, $contentType);
+        list($response) = $this->operationsGetNonceRevelationsWithHttpInfo($anyof, $baker, $sender, $id, $level, $revealed_cycle, $timestamp, $select, $sort, $offset, $limit, $quote, $contentType);
         return $response;
     }
 
@@ -20074,6 +20016,7 @@ class OperationsApi
      * @param  \Tzkt\Model\BlocksGetAnyofParameter|null $anyof Filters nonce revelation operations by any of the specified fields. Example: &#x60;anyof.baker.sender&#x3D;tz1...&#x60; will return operations where &#x60;baker&#x60; OR &#x60;sender&#x60; is equal to the specified value. This parameter is useful when you need to retrieve all operations associated with a specified account. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $baker Filters nonce revelation operations by baker. Allowed fields for &#x60;.eqx&#x60; mode: &#x60;sender&#x60;. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filters nonce revelation operations by sender. Allowed fields for &#x60;.eqx&#x60; mode: &#x60;baker&#x60;. (optional)
+     * @param  \Tzkt\Model\AccountsGetBalanceParameter|null $id Filters operations by internal TzKT id. (optional)
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $level Filters nonce revelation operations by level. (optional)
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $revealed_cycle Filters by cycle for which the nonce was revealed. (optional)
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filters nonce revelation operations by timestamp. (optional)
@@ -20092,6 +20035,7 @@ class OperationsApi
         ?\Tzkt\Model\BlocksGetAnyofParameter $anyof = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $baker = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
+        ?\Tzkt\Model\AccountsGetBalanceParameter $id = null,
         ?\Tzkt\Model\AccountsGetIdParameter $level = null,
         ?\Tzkt\Model\AccountsGetIdParameter $revealed_cycle = null,
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
@@ -20103,7 +20047,7 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetNonceRevelations'][0]
     ): array
     {
-        $request = $this->operationsGetNonceRevelationsRequest($anyof, $baker, $sender, $level, $revealed_cycle, $timestamp, $select, $sort, $offset, $limit, $quote, $contentType);
+        $request = $this->operationsGetNonceRevelationsRequest($anyof, $baker, $sender, $id, $level, $revealed_cycle, $timestamp, $select, $sort, $offset, $limit, $quote, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -20222,6 +20166,7 @@ class OperationsApi
      * @param  \Tzkt\Model\BlocksGetAnyofParameter|null $anyof Filters nonce revelation operations by any of the specified fields. Example: &#x60;anyof.baker.sender&#x3D;tz1...&#x60; will return operations where &#x60;baker&#x60; OR &#x60;sender&#x60; is equal to the specified value. This parameter is useful when you need to retrieve all operations associated with a specified account. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $baker Filters nonce revelation operations by baker. Allowed fields for &#x60;.eqx&#x60; mode: &#x60;sender&#x60;. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filters nonce revelation operations by sender. Allowed fields for &#x60;.eqx&#x60; mode: &#x60;baker&#x60;. (optional)
+     * @param  \Tzkt\Model\AccountsGetBalanceParameter|null $id Filters operations by internal TzKT id. (optional)
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $level Filters nonce revelation operations by level. (optional)
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $revealed_cycle Filters by cycle for which the nonce was revealed. (optional)
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filters nonce revelation operations by timestamp. (optional)
@@ -20239,6 +20184,7 @@ class OperationsApi
         ?\Tzkt\Model\BlocksGetAnyofParameter $anyof = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $baker = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
+        ?\Tzkt\Model\AccountsGetBalanceParameter $id = null,
         ?\Tzkt\Model\AccountsGetIdParameter $level = null,
         ?\Tzkt\Model\AccountsGetIdParameter $revealed_cycle = null,
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
@@ -20250,7 +20196,7 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetNonceRevelations'][0]
     ): PromiseInterface
     {
-        return $this->operationsGetNonceRevelationsAsyncWithHttpInfo($anyof, $baker, $sender, $level, $revealed_cycle, $timestamp, $select, $sort, $offset, $limit, $quote, $contentType)
+        return $this->operationsGetNonceRevelationsAsyncWithHttpInfo($anyof, $baker, $sender, $id, $level, $revealed_cycle, $timestamp, $select, $sort, $offset, $limit, $quote, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -20266,6 +20212,7 @@ class OperationsApi
      * @param  \Tzkt\Model\BlocksGetAnyofParameter|null $anyof Filters nonce revelation operations by any of the specified fields. Example: &#x60;anyof.baker.sender&#x3D;tz1...&#x60; will return operations where &#x60;baker&#x60; OR &#x60;sender&#x60; is equal to the specified value. This parameter is useful when you need to retrieve all operations associated with a specified account. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $baker Filters nonce revelation operations by baker. Allowed fields for &#x60;.eqx&#x60; mode: &#x60;sender&#x60;. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filters nonce revelation operations by sender. Allowed fields for &#x60;.eqx&#x60; mode: &#x60;baker&#x60;. (optional)
+     * @param  \Tzkt\Model\AccountsGetBalanceParameter|null $id Filters operations by internal TzKT id. (optional)
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $level Filters nonce revelation operations by level. (optional)
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $revealed_cycle Filters by cycle for which the nonce was revealed. (optional)
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filters nonce revelation operations by timestamp. (optional)
@@ -20283,6 +20230,7 @@ class OperationsApi
         ?\Tzkt\Model\BlocksGetAnyofParameter $anyof = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $baker = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
+        ?\Tzkt\Model\AccountsGetBalanceParameter $id = null,
         ?\Tzkt\Model\AccountsGetIdParameter $level = null,
         ?\Tzkt\Model\AccountsGetIdParameter $revealed_cycle = null,
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
@@ -20295,7 +20243,7 @@ class OperationsApi
     ): PromiseInterface
     {
         $returnType = '\Tzkt\Model\NonceRevelationOperation[]';
-        $request = $this->operationsGetNonceRevelationsRequest($anyof, $baker, $sender, $level, $revealed_cycle, $timestamp, $select, $sort, $offset, $limit, $quote, $contentType);
+        $request = $this->operationsGetNonceRevelationsRequest($anyof, $baker, $sender, $id, $level, $revealed_cycle, $timestamp, $select, $sort, $offset, $limit, $quote, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -20339,6 +20287,7 @@ class OperationsApi
      * @param  \Tzkt\Model\BlocksGetAnyofParameter|null $anyof Filters nonce revelation operations by any of the specified fields. Example: &#x60;anyof.baker.sender&#x3D;tz1...&#x60; will return operations where &#x60;baker&#x60; OR &#x60;sender&#x60; is equal to the specified value. This parameter is useful when you need to retrieve all operations associated with a specified account. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $baker Filters nonce revelation operations by baker. Allowed fields for &#x60;.eqx&#x60; mode: &#x60;sender&#x60;. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filters nonce revelation operations by sender. Allowed fields for &#x60;.eqx&#x60; mode: &#x60;baker&#x60;. (optional)
+     * @param  \Tzkt\Model\AccountsGetBalanceParameter|null $id Filters operations by internal TzKT id. (optional)
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $level Filters nonce revelation operations by level. (optional)
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $revealed_cycle Filters by cycle for which the nonce was revealed. (optional)
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filters nonce revelation operations by timestamp. (optional)
@@ -20356,6 +20305,7 @@ class OperationsApi
         ?\Tzkt\Model\BlocksGetAnyofParameter $anyof = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $baker = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
+        ?\Tzkt\Model\AccountsGetBalanceParameter $id = null,
         ?\Tzkt\Model\AccountsGetIdParameter $level = null,
         ?\Tzkt\Model\AccountsGetIdParameter $revealed_cycle = null,
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
@@ -20367,6 +20317,7 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetNonceRevelations'][0]
     ): Request
     {
+
 
 
 
@@ -20416,6 +20367,15 @@ class OperationsApi
             $sender,
             'sender', // param base name
             '\Tzkt\Model\AccountParameter', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $id,
+            'id', // param base name
+            '\Tzkt\Model\Int64Parameter', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -29178,7 +29138,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -29198,7 +29157,6 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -29207,7 +29165,7 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetSetDelegateParametersOps'][0]
     ): array
     {
-        list($response) = $this->operationsGetSetDelegateParametersOpsWithHttpInfo($id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote, $contentType);
+        list($response) = $this->operationsGetSetDelegateParametersOpsWithHttpInfo($id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote, $contentType);
         return $response;
     }
 
@@ -29223,7 +29181,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -29243,7 +29200,6 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -29252,7 +29208,7 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetSetDelegateParametersOps'][0]
     ): array
     {
-        $request = $this->operationsGetSetDelegateParametersOpsRequest($id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote, $contentType);
+        $request = $this->operationsGetSetDelegateParametersOpsRequest($id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -29375,7 +29331,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -29394,7 +29349,6 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -29403,7 +29357,7 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetSetDelegateParametersOps'][0]
     ): PromiseInterface
     {
-        return $this->operationsGetSetDelegateParametersOpsAsyncWithHttpInfo($id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote, $contentType)
+        return $this->operationsGetSetDelegateParametersOpsAsyncWithHttpInfo($id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -29423,7 +29377,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -29442,7 +29395,6 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -29452,7 +29404,7 @@ class OperationsApi
     ): PromiseInterface
     {
         $returnType = '\Tzkt\Model\SetDelegateParametersOperation[]';
-        $request = $this->operationsGetSetDelegateParametersOpsRequest($id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote, $contentType);
+        $request = $this->operationsGetSetDelegateParametersOpsRequest($id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -29500,7 +29452,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -29519,7 +29470,6 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -29528,7 +29478,6 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetSetDelegateParametersOps'][0]
     ): Request
     {
-
 
 
 
@@ -29615,15 +29564,6 @@ class OperationsApi
             $sender,
             'sender', // param base name
             '\Tzkt\Model\AccountParameter', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $or_cols_and_vals,
-            'or.ColsAndVals', // param base name
-            'array', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -29742,7 +29682,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetSetDelegateParametersOpsCount'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -29757,11 +29696,10 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetSetDelegateParametersOpsCount'][0]
     ): int
     {
-        list($response) = $this->operationsGetSetDelegateParametersOpsCountWithHttpInfo($id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $contentType);
+        list($response) = $this->operationsGetSetDelegateParametersOpsCountWithHttpInfo($id, $hash, $counter, $level, $timestamp, $status, $sender, $contentType);
         return $response;
     }
 
@@ -29777,7 +29715,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetSetDelegateParametersOpsCount'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -29792,11 +29729,10 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetSetDelegateParametersOpsCount'][0]
     ): array
     {
-        $request = $this->operationsGetSetDelegateParametersOpsCountRequest($id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $contentType);
+        $request = $this->operationsGetSetDelegateParametersOpsCountRequest($id, $hash, $counter, $level, $timestamp, $status, $sender, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -29919,7 +29855,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetSetDelegateParametersOpsCount'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -29933,11 +29868,10 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetSetDelegateParametersOpsCount'][0]
     ): PromiseInterface
     {
-        return $this->operationsGetSetDelegateParametersOpsCountAsyncWithHttpInfo($id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $contentType)
+        return $this->operationsGetSetDelegateParametersOpsCountAsyncWithHttpInfo($id, $hash, $counter, $level, $timestamp, $status, $sender, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -29957,7 +29891,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetSetDelegateParametersOpsCount'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -29971,12 +29904,11 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetSetDelegateParametersOpsCount'][0]
     ): PromiseInterface
     {
         $returnType = 'int';
-        $request = $this->operationsGetSetDelegateParametersOpsCountRequest($id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $contentType);
+        $request = $this->operationsGetSetDelegateParametersOpsCountRequest($id, $hash, $counter, $level, $timestamp, $status, $sender, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -30024,7 +29956,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetSetDelegateParametersOpsCount'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -30038,11 +29969,9 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetSetDelegateParametersOpsCount'][0]
     ): Request
     {
-
 
 
 
@@ -30118,15 +30047,6 @@ class OperationsApi
             $sender,
             'sender', // param base name
             '\Tzkt\Model\AccountParameter', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $or_cols_and_vals,
-            'or.ColsAndVals', // param base name
-            'array', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -31688,7 +31608,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -31708,7 +31627,6 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -31717,7 +31635,7 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetSmartRollupAddMessagesOps'][0]
     ): array
     {
-        list($response) = $this->operationsGetSmartRollupAddMessagesOpsWithHttpInfo($id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote, $contentType);
+        list($response) = $this->operationsGetSmartRollupAddMessagesOpsWithHttpInfo($id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote, $contentType);
         return $response;
     }
 
@@ -31733,7 +31651,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -31753,7 +31670,6 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -31762,7 +31678,7 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetSmartRollupAddMessagesOps'][0]
     ): array
     {
-        $request = $this->operationsGetSmartRollupAddMessagesOpsRequest($id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote, $contentType);
+        $request = $this->operationsGetSmartRollupAddMessagesOpsRequest($id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -31885,7 +31801,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -31904,7 +31819,6 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -31913,7 +31827,7 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetSmartRollupAddMessagesOps'][0]
     ): PromiseInterface
     {
-        return $this->operationsGetSmartRollupAddMessagesOpsAsyncWithHttpInfo($id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote, $contentType)
+        return $this->operationsGetSmartRollupAddMessagesOpsAsyncWithHttpInfo($id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -31933,7 +31847,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -31952,7 +31865,6 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -31962,7 +31874,7 @@ class OperationsApi
     ): PromiseInterface
     {
         $returnType = '\Tzkt\Model\SmartRollupAddMessagesOperation[]';
-        $request = $this->operationsGetSmartRollupAddMessagesOpsRequest($id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote, $contentType);
+        $request = $this->operationsGetSmartRollupAddMessagesOpsRequest($id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -32010,7 +31922,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -32029,7 +31940,6 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -32038,7 +31948,6 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetSmartRollupAddMessagesOps'][0]
     ): Request
     {
-
 
 
 
@@ -32125,15 +32034,6 @@ class OperationsApi
             $sender,
             'sender', // param base name
             '\Tzkt\Model\AccountParameter', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $or_cols_and_vals,
-            'or.ColsAndVals', // param base name
-            'array', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -32252,7 +32152,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetSmartRollupAddMessagesOpsCount'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -32267,11 +32166,10 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetSmartRollupAddMessagesOpsCount'][0]
     ): int
     {
-        list($response) = $this->operationsGetSmartRollupAddMessagesOpsCountWithHttpInfo($id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $contentType);
+        list($response) = $this->operationsGetSmartRollupAddMessagesOpsCountWithHttpInfo($id, $hash, $counter, $level, $timestamp, $status, $sender, $contentType);
         return $response;
     }
 
@@ -32287,7 +32185,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetSmartRollupAddMessagesOpsCount'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -32302,11 +32199,10 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetSmartRollupAddMessagesOpsCount'][0]
     ): array
     {
-        $request = $this->operationsGetSmartRollupAddMessagesOpsCountRequest($id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $contentType);
+        $request = $this->operationsGetSmartRollupAddMessagesOpsCountRequest($id, $hash, $counter, $level, $timestamp, $status, $sender, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -32429,7 +32325,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetSmartRollupAddMessagesOpsCount'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -32443,11 +32338,10 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetSmartRollupAddMessagesOpsCount'][0]
     ): PromiseInterface
     {
-        return $this->operationsGetSmartRollupAddMessagesOpsCountAsyncWithHttpInfo($id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $contentType)
+        return $this->operationsGetSmartRollupAddMessagesOpsCountAsyncWithHttpInfo($id, $hash, $counter, $level, $timestamp, $status, $sender, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -32467,7 +32361,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetSmartRollupAddMessagesOpsCount'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -32481,12 +32374,11 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetSmartRollupAddMessagesOpsCount'][0]
     ): PromiseInterface
     {
         $returnType = 'int';
-        $request = $this->operationsGetSmartRollupAddMessagesOpsCountRequest($id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $contentType);
+        $request = $this->operationsGetSmartRollupAddMessagesOpsCountRequest($id, $hash, $counter, $level, $timestamp, $status, $sender, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -32534,7 +32426,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetSmartRollupAddMessagesOpsCount'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -32548,11 +32439,9 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetSmartRollupAddMessagesOpsCount'][0]
     ): Request
     {
-
 
 
 
@@ -32632,15 +32521,6 @@ class OperationsApi
             true, // explode
             false // required
         ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $or_cols_and_vals,
-            'or.ColsAndVals', // param base name
-            'array', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
 
 
 
@@ -32711,7 +32591,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -32732,7 +32611,6 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -32741,7 +32619,7 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetSmartRollupCementOps'][0]
     ): array
     {
-        list($response) = $this->operationsGetSmartRollupCementOpsWithHttpInfo($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote, $contentType);
+        list($response) = $this->operationsGetSmartRollupCementOpsWithHttpInfo($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote, $contentType);
         return $response;
     }
 
@@ -32758,7 +32636,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -32779,7 +32656,6 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -32788,7 +32664,7 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetSmartRollupCementOps'][0]
     ): array
     {
-        $request = $this->operationsGetSmartRollupCementOpsRequest($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote, $contentType);
+        $request = $this->operationsGetSmartRollupCementOpsRequest($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -32912,7 +32788,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -32932,7 +32807,6 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -32941,7 +32815,7 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetSmartRollupCementOps'][0]
     ): PromiseInterface
     {
-        return $this->operationsGetSmartRollupCementOpsAsyncWithHttpInfo($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote, $contentType)
+        return $this->operationsGetSmartRollupCementOpsAsyncWithHttpInfo($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -32962,7 +32836,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -32982,7 +32855,6 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -32992,7 +32864,7 @@ class OperationsApi
     ): PromiseInterface
     {
         $returnType = '\Tzkt\Model\SmartRollupCementOperation[]';
-        $request = $this->operationsGetSmartRollupCementOpsRequest($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote, $contentType);
+        $request = $this->operationsGetSmartRollupCementOpsRequest($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -33041,7 +32913,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -33061,7 +32932,6 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -33070,7 +32940,6 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetSmartRollupCementOps'][0]
     ): Request
     {
-
 
 
 
@@ -33167,15 +33036,6 @@ class OperationsApi
             $sender,
             'sender', // param base name
             '\Tzkt\Model\AccountParameter', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $or_cols_and_vals,
-            'or.ColsAndVals', // param base name
-            'array', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -33295,7 +33155,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetSmartRollupCementOpsCount'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -33311,11 +33170,10 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetSmartRollupCementOpsCount'][0]
     ): int
     {
-        list($response) = $this->operationsGetSmartRollupCementOpsCountWithHttpInfo($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $contentType);
+        list($response) = $this->operationsGetSmartRollupCementOpsCountWithHttpInfo($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $contentType);
         return $response;
     }
 
@@ -33332,7 +33190,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetSmartRollupCementOpsCount'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -33348,11 +33205,10 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetSmartRollupCementOpsCount'][0]
     ): array
     {
-        $request = $this->operationsGetSmartRollupCementOpsCountRequest($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $contentType);
+        $request = $this->operationsGetSmartRollupCementOpsCountRequest($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -33476,7 +33332,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetSmartRollupCementOpsCount'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -33491,11 +33346,10 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetSmartRollupCementOpsCount'][0]
     ): PromiseInterface
     {
-        return $this->operationsGetSmartRollupCementOpsCountAsyncWithHttpInfo($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $contentType)
+        return $this->operationsGetSmartRollupCementOpsCountAsyncWithHttpInfo($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -33516,7 +33370,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetSmartRollupCementOpsCount'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -33531,12 +33384,11 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetSmartRollupCementOpsCount'][0]
     ): PromiseInterface
     {
         $returnType = 'int';
-        $request = $this->operationsGetSmartRollupCementOpsCountRequest($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $contentType);
+        $request = $this->operationsGetSmartRollupCementOpsCountRequest($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -33585,7 +33437,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetSmartRollupCementOpsCount'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -33600,11 +33451,9 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetSmartRollupCementOpsCount'][0]
     ): Request
     {
-
 
 
 
@@ -33694,15 +33543,6 @@ class OperationsApi
             true, // explode
             false // required
         ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $or_cols_and_vals,
-            'or.ColsAndVals', // param base name
-            'array', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
 
 
 
@@ -33773,7 +33613,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -33794,7 +33633,6 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -33803,7 +33641,7 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetSmartRollupExecuteOps'][0]
     ): array
     {
-        list($response) = $this->operationsGetSmartRollupExecuteOpsWithHttpInfo($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote, $contentType);
+        list($response) = $this->operationsGetSmartRollupExecuteOpsWithHttpInfo($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote, $contentType);
         return $response;
     }
 
@@ -33820,7 +33658,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -33841,7 +33678,6 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -33850,7 +33686,7 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetSmartRollupExecuteOps'][0]
     ): array
     {
-        $request = $this->operationsGetSmartRollupExecuteOpsRequest($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote, $contentType);
+        $request = $this->operationsGetSmartRollupExecuteOpsRequest($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -33974,7 +33810,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -33994,7 +33829,6 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -34003,7 +33837,7 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetSmartRollupExecuteOps'][0]
     ): PromiseInterface
     {
-        return $this->operationsGetSmartRollupExecuteOpsAsyncWithHttpInfo($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote, $contentType)
+        return $this->operationsGetSmartRollupExecuteOpsAsyncWithHttpInfo($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -34024,7 +33858,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -34044,7 +33877,6 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -34054,7 +33886,7 @@ class OperationsApi
     ): PromiseInterface
     {
         $returnType = '\Tzkt\Model\SmartRollupExecuteOperation[]';
-        $request = $this->operationsGetSmartRollupExecuteOpsRequest($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote, $contentType);
+        $request = $this->operationsGetSmartRollupExecuteOpsRequest($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -34103,7 +33935,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -34123,7 +33954,6 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -34132,7 +33962,6 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetSmartRollupExecuteOps'][0]
     ): Request
     {
-
 
 
 
@@ -34229,15 +34058,6 @@ class OperationsApi
             $sender,
             'sender', // param base name
             '\Tzkt\Model\AccountParameter', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $or_cols_and_vals,
-            'or.ColsAndVals', // param base name
-            'array', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -34357,7 +34177,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetSmartRollupExecuteOpsCount'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -34373,11 +34192,10 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetSmartRollupExecuteOpsCount'][0]
     ): int
     {
-        list($response) = $this->operationsGetSmartRollupExecuteOpsCountWithHttpInfo($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $contentType);
+        list($response) = $this->operationsGetSmartRollupExecuteOpsCountWithHttpInfo($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $contentType);
         return $response;
     }
 
@@ -34394,7 +34212,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetSmartRollupExecuteOpsCount'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -34410,11 +34227,10 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetSmartRollupExecuteOpsCount'][0]
     ): array
     {
-        $request = $this->operationsGetSmartRollupExecuteOpsCountRequest($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $contentType);
+        $request = $this->operationsGetSmartRollupExecuteOpsCountRequest($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -34538,7 +34354,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetSmartRollupExecuteOpsCount'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -34553,11 +34368,10 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetSmartRollupExecuteOpsCount'][0]
     ): PromiseInterface
     {
-        return $this->operationsGetSmartRollupExecuteOpsCountAsyncWithHttpInfo($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $contentType)
+        return $this->operationsGetSmartRollupExecuteOpsCountAsyncWithHttpInfo($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -34578,7 +34392,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetSmartRollupExecuteOpsCount'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -34593,12 +34406,11 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetSmartRollupExecuteOpsCount'][0]
     ): PromiseInterface
     {
         $returnType = 'int';
-        $request = $this->operationsGetSmartRollupExecuteOpsCountRequest($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $contentType);
+        $request = $this->operationsGetSmartRollupExecuteOpsCountRequest($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -34647,7 +34459,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetSmartRollupExecuteOpsCount'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -34662,11 +34473,9 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetSmartRollupExecuteOpsCount'][0]
     ): Request
     {
-
 
 
 
@@ -34756,15 +34565,6 @@ class OperationsApi
             true, // explode
             false // required
         ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $or_cols_and_vals,
-            'or.ColsAndVals', // param base name
-            'array', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
 
 
 
@@ -34835,7 +34635,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -34857,7 +34656,6 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -34867,7 +34665,7 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetSmartRollupOriginateOps'][0]
     ): array
     {
-        list($response) = $this->operationsGetSmartRollupOriginateOpsWithHttpInfo($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote, $micheline, $contentType);
+        list($response) = $this->operationsGetSmartRollupOriginateOpsWithHttpInfo($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote, $micheline, $contentType);
         return $response;
     }
 
@@ -34884,7 +34682,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -34906,7 +34703,6 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -34916,7 +34712,7 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetSmartRollupOriginateOps'][0]
     ): array
     {
-        $request = $this->operationsGetSmartRollupOriginateOpsRequest($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote, $micheline, $contentType);
+        $request = $this->operationsGetSmartRollupOriginateOpsRequest($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote, $micheline, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -35040,7 +34836,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -35061,7 +34856,6 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -35071,7 +34865,7 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetSmartRollupOriginateOps'][0]
     ): PromiseInterface
     {
-        return $this->operationsGetSmartRollupOriginateOpsAsyncWithHttpInfo($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote, $micheline, $contentType)
+        return $this->operationsGetSmartRollupOriginateOpsAsyncWithHttpInfo($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote, $micheline, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -35092,7 +34886,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -35113,7 +34906,6 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -35124,7 +34916,7 @@ class OperationsApi
     ): PromiseInterface
     {
         $returnType = '\Tzkt\Model\SmartRollupOriginateOperation[]';
-        $request = $this->operationsGetSmartRollupOriginateOpsRequest($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote, $micheline, $contentType);
+        $request = $this->operationsGetSmartRollupOriginateOpsRequest($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote, $micheline, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -35173,7 +34965,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -35194,7 +34985,6 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -35204,7 +34994,6 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetSmartRollupOriginateOps'][0]
     ): Request
     {
-
 
 
 
@@ -35302,15 +35091,6 @@ class OperationsApi
             $sender,
             'sender', // param base name
             '\Tzkt\Model\AccountParameter', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $or_cols_and_vals,
-            'or.ColsAndVals', // param base name
-            'array', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -35439,7 +35219,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetSmartRollupOriginateOpsCount'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -35455,11 +35234,10 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetSmartRollupOriginateOpsCount'][0]
     ): int
     {
-        list($response) = $this->operationsGetSmartRollupOriginateOpsCountWithHttpInfo($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $contentType);
+        list($response) = $this->operationsGetSmartRollupOriginateOpsCountWithHttpInfo($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $contentType);
         return $response;
     }
 
@@ -35476,7 +35254,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetSmartRollupOriginateOpsCount'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -35492,11 +35269,10 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetSmartRollupOriginateOpsCount'][0]
     ): array
     {
-        $request = $this->operationsGetSmartRollupOriginateOpsCountRequest($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $contentType);
+        $request = $this->operationsGetSmartRollupOriginateOpsCountRequest($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -35620,7 +35396,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetSmartRollupOriginateOpsCount'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -35635,11 +35410,10 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetSmartRollupOriginateOpsCount'][0]
     ): PromiseInterface
     {
-        return $this->operationsGetSmartRollupOriginateOpsCountAsyncWithHttpInfo($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $contentType)
+        return $this->operationsGetSmartRollupOriginateOpsCountAsyncWithHttpInfo($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -35660,7 +35434,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetSmartRollupOriginateOpsCount'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -35675,12 +35448,11 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetSmartRollupOriginateOpsCount'][0]
     ): PromiseInterface
     {
         $returnType = 'int';
-        $request = $this->operationsGetSmartRollupOriginateOpsCountRequest($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $contentType);
+        $request = $this->operationsGetSmartRollupOriginateOpsCountRequest($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -35729,7 +35501,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetSmartRollupOriginateOpsCount'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -35744,11 +35515,9 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetSmartRollupOriginateOpsCount'][0]
     ): Request
     {
-
 
 
 
@@ -35838,15 +35607,6 @@ class OperationsApi
             true, // explode
             false // required
         ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $or_cols_and_vals,
-            'or.ColsAndVals', // param base name
-            'array', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
 
 
 
@@ -35919,7 +35679,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -35942,7 +35701,6 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -35951,7 +35709,7 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetSmartRollupPublishOps'][0]
     ): array
     {
-        list($response) = $this->operationsGetSmartRollupPublishOpsWithHttpInfo($commitment_id, $commitment_hash, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote, $contentType);
+        list($response) = $this->operationsGetSmartRollupPublishOpsWithHttpInfo($commitment_id, $commitment_hash, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote, $contentType);
         return $response;
     }
 
@@ -35970,7 +35728,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -35993,7 +35750,6 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -36002,7 +35758,7 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetSmartRollupPublishOps'][0]
     ): array
     {
-        $request = $this->operationsGetSmartRollupPublishOpsRequest($commitment_id, $commitment_hash, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote, $contentType);
+        $request = $this->operationsGetSmartRollupPublishOpsRequest($commitment_id, $commitment_hash, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -36128,7 +35884,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -36150,7 +35905,6 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -36159,7 +35913,7 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetSmartRollupPublishOps'][0]
     ): PromiseInterface
     {
-        return $this->operationsGetSmartRollupPublishOpsAsyncWithHttpInfo($commitment_id, $commitment_hash, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote, $contentType)
+        return $this->operationsGetSmartRollupPublishOpsAsyncWithHttpInfo($commitment_id, $commitment_hash, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -36182,7 +35936,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -36204,7 +35957,6 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -36214,7 +35966,7 @@ class OperationsApi
     ): PromiseInterface
     {
         $returnType = '\Tzkt\Model\SmartRollupPublishOperation[]';
-        $request = $this->operationsGetSmartRollupPublishOpsRequest($commitment_id, $commitment_hash, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote, $contentType);
+        $request = $this->operationsGetSmartRollupPublishOpsRequest($commitment_id, $commitment_hash, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -36265,7 +36017,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -36287,7 +36038,6 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -36296,7 +36046,6 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetSmartRollupPublishOps'][0]
     ): Request
     {
-
 
 
 
@@ -36419,15 +36168,6 @@ class OperationsApi
         ) ?? []);
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $or_cols_and_vals,
-            'or.ColsAndVals', // param base name
-            'array', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $sort,
             'sort', // param base name
             '\Tzkt\Model\SortParameter', // openApiType
@@ -36543,7 +36283,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetSmartRollupPublishOpsCount'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -36561,11 +36300,10 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetSmartRollupPublishOpsCount'][0]
     ): int
     {
-        list($response) = $this->operationsGetSmartRollupPublishOpsCountWithHttpInfo($commitment_id, $commitment_hash, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $contentType);
+        list($response) = $this->operationsGetSmartRollupPublishOpsCountWithHttpInfo($commitment_id, $commitment_hash, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $contentType);
         return $response;
     }
 
@@ -36584,7 +36322,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetSmartRollupPublishOpsCount'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -36602,11 +36339,10 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetSmartRollupPublishOpsCount'][0]
     ): array
     {
-        $request = $this->operationsGetSmartRollupPublishOpsCountRequest($commitment_id, $commitment_hash, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $contentType);
+        $request = $this->operationsGetSmartRollupPublishOpsCountRequest($commitment_id, $commitment_hash, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -36732,7 +36468,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetSmartRollupPublishOpsCount'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -36749,11 +36484,10 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetSmartRollupPublishOpsCount'][0]
     ): PromiseInterface
     {
-        return $this->operationsGetSmartRollupPublishOpsCountAsyncWithHttpInfo($commitment_id, $commitment_hash, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $contentType)
+        return $this->operationsGetSmartRollupPublishOpsCountAsyncWithHttpInfo($commitment_id, $commitment_hash, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -36776,7 +36510,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetSmartRollupPublishOpsCount'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -36793,12 +36526,11 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetSmartRollupPublishOpsCount'][0]
     ): PromiseInterface
     {
         $returnType = 'int';
-        $request = $this->operationsGetSmartRollupPublishOpsCountRequest($commitment_id, $commitment_hash, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $contentType);
+        $request = $this->operationsGetSmartRollupPublishOpsCountRequest($commitment_id, $commitment_hash, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -36849,7 +36581,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetSmartRollupPublishOpsCount'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -36866,11 +36597,9 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetSmartRollupPublishOpsCount'][0]
     ): Request
     {
-
 
 
 
@@ -36980,15 +36709,6 @@ class OperationsApi
             true, // explode
             false // required
         ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $or_cols_and_vals,
-            'or.ColsAndVals', // param base name
-            'array', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
 
 
 
@@ -37061,7 +36781,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -37084,7 +36803,6 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -37093,7 +36811,7 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetSmartRollupRecoverBondOps'][0]
     ): array
     {
-        list($response) = $this->operationsGetSmartRollupRecoverBondOpsWithHttpInfo($anyof, $staker, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote, $contentType);
+        list($response) = $this->operationsGetSmartRollupRecoverBondOpsWithHttpInfo($anyof, $staker, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote, $contentType);
         return $response;
     }
 
@@ -37112,7 +36830,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -37135,7 +36852,6 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -37144,7 +36860,7 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetSmartRollupRecoverBondOps'][0]
     ): array
     {
-        $request = $this->operationsGetSmartRollupRecoverBondOpsRequest($anyof, $staker, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote, $contentType);
+        $request = $this->operationsGetSmartRollupRecoverBondOpsRequest($anyof, $staker, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -37270,7 +36986,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -37292,7 +37007,6 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -37301,7 +37015,7 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetSmartRollupRecoverBondOps'][0]
     ): PromiseInterface
     {
-        return $this->operationsGetSmartRollupRecoverBondOpsAsyncWithHttpInfo($anyof, $staker, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote, $contentType)
+        return $this->operationsGetSmartRollupRecoverBondOpsAsyncWithHttpInfo($anyof, $staker, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -37324,7 +37038,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -37346,7 +37059,6 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -37356,7 +37068,7 @@ class OperationsApi
     ): PromiseInterface
     {
         $returnType = '\Tzkt\Model\SmartRollupRecoverBondOperation[]';
-        $request = $this->operationsGetSmartRollupRecoverBondOpsRequest($anyof, $staker, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote, $contentType);
+        $request = $this->operationsGetSmartRollupRecoverBondOpsRequest($anyof, $staker, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -37407,7 +37119,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -37429,7 +37140,6 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -37438,7 +37148,6 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetSmartRollupRecoverBondOps'][0]
     ): Request
     {
-
 
 
 
@@ -37561,15 +37270,6 @@ class OperationsApi
         ) ?? []);
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $or_cols_and_vals,
-            'or.ColsAndVals', // param base name
-            'array', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $sort,
             'sort', // param base name
             '\Tzkt\Model\SortParameter', // openApiType
@@ -37685,7 +37385,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetSmartRollupRecoverBondOpsCount'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -37703,11 +37402,10 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetSmartRollupRecoverBondOpsCount'][0]
     ): int
     {
-        list($response) = $this->operationsGetSmartRollupRecoverBondOpsCountWithHttpInfo($anyof, $staker, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $contentType);
+        list($response) = $this->operationsGetSmartRollupRecoverBondOpsCountWithHttpInfo($anyof, $staker, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $contentType);
         return $response;
     }
 
@@ -37726,7 +37424,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetSmartRollupRecoverBondOpsCount'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -37744,11 +37441,10 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetSmartRollupRecoverBondOpsCount'][0]
     ): array
     {
-        $request = $this->operationsGetSmartRollupRecoverBondOpsCountRequest($anyof, $staker, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $contentType);
+        $request = $this->operationsGetSmartRollupRecoverBondOpsCountRequest($anyof, $staker, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -37874,7 +37570,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetSmartRollupRecoverBondOpsCount'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -37891,11 +37586,10 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetSmartRollupRecoverBondOpsCount'][0]
     ): PromiseInterface
     {
-        return $this->operationsGetSmartRollupRecoverBondOpsCountAsyncWithHttpInfo($anyof, $staker, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $contentType)
+        return $this->operationsGetSmartRollupRecoverBondOpsCountAsyncWithHttpInfo($anyof, $staker, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -37918,7 +37612,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetSmartRollupRecoverBondOpsCount'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -37935,12 +37628,11 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetSmartRollupRecoverBondOpsCount'][0]
     ): PromiseInterface
     {
         $returnType = 'int';
-        $request = $this->operationsGetSmartRollupRecoverBondOpsCountRequest($anyof, $staker, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $contentType);
+        $request = $this->operationsGetSmartRollupRecoverBondOpsCountRequest($anyof, $staker, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -37991,7 +37683,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetSmartRollupRecoverBondOpsCount'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -38008,11 +37699,9 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetSmartRollupRecoverBondOpsCount'][0]
     ): Request
     {
-
 
 
 
@@ -38122,15 +37811,6 @@ class OperationsApi
             true, // explode
             false // required
         ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $or_cols_and_vals,
-            'or.ColsAndVals', // param base name
-            'array', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
 
 
 
@@ -38211,7 +37891,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -38242,7 +37921,6 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -38251,7 +37929,7 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetSmartRollupRefuteOps'][0]
     ): array
     {
-        list($response) = $this->operationsGetSmartRollupRefuteOpsWithHttpInfo($anyof, $game_id, $game_initiator, $game_initiator_commitment_id, $game_initiator_commitment_hash, $game_opponent, $game_opponent_commitment_id, $game_opponent_commitment_hash, $move, $game_status, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote, $contentType);
+        list($response) = $this->operationsGetSmartRollupRefuteOpsWithHttpInfo($anyof, $game_id, $game_initiator, $game_initiator_commitment_id, $game_initiator_commitment_hash, $game_opponent, $game_opponent_commitment_id, $game_opponent_commitment_hash, $move, $game_status, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote, $contentType);
         return $response;
     }
 
@@ -38278,7 +37956,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -38309,7 +37986,6 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -38318,7 +37994,7 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetSmartRollupRefuteOps'][0]
     ): array
     {
-        $request = $this->operationsGetSmartRollupRefuteOpsRequest($anyof, $game_id, $game_initiator, $game_initiator_commitment_id, $game_initiator_commitment_hash, $game_opponent, $game_opponent_commitment_id, $game_opponent_commitment_hash, $move, $game_status, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote, $contentType);
+        $request = $this->operationsGetSmartRollupRefuteOpsRequest($anyof, $game_id, $game_initiator, $game_initiator_commitment_id, $game_initiator_commitment_hash, $game_opponent, $game_opponent_commitment_id, $game_opponent_commitment_hash, $move, $game_status, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -38452,7 +38128,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -38482,7 +38157,6 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -38491,7 +38165,7 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetSmartRollupRefuteOps'][0]
     ): PromiseInterface
     {
-        return $this->operationsGetSmartRollupRefuteOpsAsyncWithHttpInfo($anyof, $game_id, $game_initiator, $game_initiator_commitment_id, $game_initiator_commitment_hash, $game_opponent, $game_opponent_commitment_id, $game_opponent_commitment_hash, $move, $game_status, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote, $contentType)
+        return $this->operationsGetSmartRollupRefuteOpsAsyncWithHttpInfo($anyof, $game_id, $game_initiator, $game_initiator_commitment_id, $game_initiator_commitment_hash, $game_opponent, $game_opponent_commitment_id, $game_opponent_commitment_hash, $move, $game_status, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -38522,7 +38196,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -38552,7 +38225,6 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -38562,7 +38234,7 @@ class OperationsApi
     ): PromiseInterface
     {
         $returnType = '\Tzkt\Model\SmartRollupRefuteOperation[]';
-        $request = $this->operationsGetSmartRollupRefuteOpsRequest($anyof, $game_id, $game_initiator, $game_initiator_commitment_id, $game_initiator_commitment_hash, $game_opponent, $game_opponent_commitment_id, $game_opponent_commitment_hash, $move, $game_status, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote, $contentType);
+        $request = $this->operationsGetSmartRollupRefuteOpsRequest($anyof, $game_id, $game_initiator, $game_initiator_commitment_id, $game_initiator_commitment_hash, $game_opponent, $game_opponent_commitment_id, $game_opponent_commitment_hash, $move, $game_status, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -38621,7 +38293,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -38651,7 +38322,6 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -38660,7 +38330,6 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetSmartRollupRefuteOps'][0]
     ): Request
     {
-
 
 
 
@@ -38863,15 +38532,6 @@ class OperationsApi
         ) ?? []);
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $or_cols_and_vals,
-            'or.ColsAndVals', // param base name
-            'array', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $sort,
             'sort', // param base name
             '\Tzkt\Model\SortParameter', // openApiType
@@ -38995,7 +38655,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetSmartRollupRefuteOpsCount'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -39021,11 +38680,10 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetSmartRollupRefuteOpsCount'][0]
     ): int
     {
-        list($response) = $this->operationsGetSmartRollupRefuteOpsCountWithHttpInfo($anyof, $game_id, $game_initiator, $game_initiator_commitment_id, $game_initiator_commitment_hash, $game_opponent, $game_opponent_commitment_id, $game_opponent_commitment_hash, $move, $game_status, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $contentType);
+        list($response) = $this->operationsGetSmartRollupRefuteOpsCountWithHttpInfo($anyof, $game_id, $game_initiator, $game_initiator_commitment_id, $game_initiator_commitment_hash, $game_opponent, $game_opponent_commitment_id, $game_opponent_commitment_hash, $move, $game_status, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $contentType);
         return $response;
     }
 
@@ -39052,7 +38710,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetSmartRollupRefuteOpsCount'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -39078,11 +38735,10 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetSmartRollupRefuteOpsCount'][0]
     ): array
     {
-        $request = $this->operationsGetSmartRollupRefuteOpsCountRequest($anyof, $game_id, $game_initiator, $game_initiator_commitment_id, $game_initiator_commitment_hash, $game_opponent, $game_opponent_commitment_id, $game_opponent_commitment_hash, $move, $game_status, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $contentType);
+        $request = $this->operationsGetSmartRollupRefuteOpsCountRequest($anyof, $game_id, $game_initiator, $game_initiator_commitment_id, $game_initiator_commitment_hash, $game_opponent, $game_opponent_commitment_id, $game_opponent_commitment_hash, $move, $game_status, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -39216,7 +38872,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetSmartRollupRefuteOpsCount'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -39241,11 +38896,10 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetSmartRollupRefuteOpsCount'][0]
     ): PromiseInterface
     {
-        return $this->operationsGetSmartRollupRefuteOpsCountAsyncWithHttpInfo($anyof, $game_id, $game_initiator, $game_initiator_commitment_id, $game_initiator_commitment_hash, $game_opponent, $game_opponent_commitment_id, $game_opponent_commitment_hash, $move, $game_status, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $contentType)
+        return $this->operationsGetSmartRollupRefuteOpsCountAsyncWithHttpInfo($anyof, $game_id, $game_initiator, $game_initiator_commitment_id, $game_initiator_commitment_hash, $game_opponent, $game_opponent_commitment_id, $game_opponent_commitment_hash, $move, $game_status, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -39276,7 +38930,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetSmartRollupRefuteOpsCount'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -39301,12 +38954,11 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetSmartRollupRefuteOpsCount'][0]
     ): PromiseInterface
     {
         $returnType = 'int';
-        $request = $this->operationsGetSmartRollupRefuteOpsCountRequest($anyof, $game_id, $game_initiator, $game_initiator_commitment_id, $game_initiator_commitment_hash, $game_opponent, $game_opponent_commitment_id, $game_opponent_commitment_hash, $move, $game_status, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $contentType);
+        $request = $this->operationsGetSmartRollupRefuteOpsCountRequest($anyof, $game_id, $game_initiator, $game_initiator_commitment_id, $game_initiator_commitment_hash, $game_opponent, $game_opponent_commitment_id, $game_opponent_commitment_hash, $move, $game_status, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -39365,7 +39017,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetSmartRollupRefuteOpsCount'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -39390,11 +39041,9 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetSmartRollupRefuteOpsCount'][0]
     ): Request
     {
-
 
 
 
@@ -39584,15 +39233,6 @@ class OperationsApi
             true, // explode
             false // required
         ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $or_cols_and_vals,
-            'or.ColsAndVals', // param base name
-            'array', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
 
 
 
@@ -39666,7 +39306,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -39690,7 +39329,6 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -39699,7 +39337,7 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetStakingOps'][0]
     ): array
     {
-        list($response) = $this->operationsGetStakingOpsWithHttpInfo($anyof, $staker, $baker, $action, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote, $contentType);
+        list($response) = $this->operationsGetStakingOpsWithHttpInfo($anyof, $staker, $baker, $action, $id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote, $contentType);
         return $response;
     }
 
@@ -39719,7 +39357,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -39743,7 +39380,6 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -39752,7 +39388,7 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetStakingOps'][0]
     ): array
     {
-        $request = $this->operationsGetStakingOpsRequest($anyof, $staker, $baker, $action, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote, $contentType);
+        $request = $this->operationsGetStakingOpsRequest($anyof, $staker, $baker, $action, $id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -39879,7 +39515,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -39902,7 +39537,6 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -39911,7 +39545,7 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetStakingOps'][0]
     ): PromiseInterface
     {
-        return $this->operationsGetStakingOpsAsyncWithHttpInfo($anyof, $staker, $baker, $action, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote, $contentType)
+        return $this->operationsGetStakingOpsAsyncWithHttpInfo($anyof, $staker, $baker, $action, $id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -39935,7 +39569,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -39958,7 +39591,6 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -39968,7 +39600,7 @@ class OperationsApi
     ): PromiseInterface
     {
         $returnType = '\Tzkt\Model\StakingOperation[]';
-        $request = $this->operationsGetStakingOpsRequest($anyof, $staker, $baker, $action, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote, $contentType);
+        $request = $this->operationsGetStakingOpsRequest($anyof, $staker, $baker, $action, $id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -40020,7 +39652,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -40043,7 +39674,6 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -40052,7 +39682,6 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetStakingOps'][0]
     ): Request
     {
-
 
 
 
@@ -40185,15 +39814,6 @@ class OperationsApi
         ) ?? []);
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $or_cols_and_vals,
-            'or.ColsAndVals', // param base name
-            'array', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $sort,
             'sort', // param base name
             '\Tzkt\Model\SortParameter', // openApiType
@@ -40310,7 +39930,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetStakingOpsCount'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -40329,11 +39948,10 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetStakingOpsCount'][0]
     ): int
     {
-        list($response) = $this->operationsGetStakingOpsCountWithHttpInfo($anyof, $staker, $baker, $action, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $contentType);
+        list($response) = $this->operationsGetStakingOpsCountWithHttpInfo($anyof, $staker, $baker, $action, $id, $hash, $counter, $level, $timestamp, $status, $sender, $contentType);
         return $response;
     }
 
@@ -40353,7 +39971,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetStakingOpsCount'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -40372,11 +39989,10 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetStakingOpsCount'][0]
     ): array
     {
-        $request = $this->operationsGetStakingOpsCountRequest($anyof, $staker, $baker, $action, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $contentType);
+        $request = $this->operationsGetStakingOpsCountRequest($anyof, $staker, $baker, $action, $id, $hash, $counter, $level, $timestamp, $status, $sender, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -40503,7 +40119,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetStakingOpsCount'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -40521,11 +40136,10 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetStakingOpsCount'][0]
     ): PromiseInterface
     {
-        return $this->operationsGetStakingOpsCountAsyncWithHttpInfo($anyof, $staker, $baker, $action, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $contentType)
+        return $this->operationsGetStakingOpsCountAsyncWithHttpInfo($anyof, $staker, $baker, $action, $id, $hash, $counter, $level, $timestamp, $status, $sender, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -40549,7 +40163,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetStakingOpsCount'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -40567,12 +40180,11 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetStakingOpsCount'][0]
     ): PromiseInterface
     {
         $returnType = 'int';
-        $request = $this->operationsGetStakingOpsCountRequest($anyof, $staker, $baker, $action, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $contentType);
+        $request = $this->operationsGetStakingOpsCountRequest($anyof, $staker, $baker, $action, $id, $hash, $counter, $level, $timestamp, $status, $sender, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -40624,7 +40236,6 @@ class OperationsApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\OperationsGetDelegationsStatusParameter|null $status Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $sender Filter by operation sender address.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['operationsGetStakingOpsCount'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -40642,11 +40253,9 @@ class OperationsApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
         ?\Tzkt\Model\OperationsGetDelegationsStatusParameter $status = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $sender = null,
-        ?array $or_cols_and_vals = null,
         string $contentType = self::contentTypes['operationsGetStakingOpsCount'][0]
     ): Request
     {
-
 
 
 
@@ -40762,15 +40371,6 @@ class OperationsApi
             $sender,
             'sender', // param base name
             '\Tzkt\Model\AccountParameter', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $or_cols_and_vals,
-            'or.ColsAndVals', // param base name
-            'array', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -59170,6 +58770,7 @@ class OperationsApi
      * Get vdf revelations
      *
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $baker Filters by baker. Allowed fields for &#x60;.eqx&#x60; mode: none. (optional)
+     * @param  \Tzkt\Model\AccountsGetBalanceParameter|null $id Filters operations by internal TzKT id. (optional)
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $level Filters by level. (optional)
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $cycle Filters by cycle in which the operation was included. (optional)
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filters by timestamp. (optional)
@@ -59186,6 +58787,7 @@ class OperationsApi
      */
     public function operationsGetVdfRevelations(
         ?\Tzkt\Model\AccountsGetDelegateParameter $baker = null,
+        ?\Tzkt\Model\AccountsGetBalanceParameter $id = null,
         ?\Tzkt\Model\AccountsGetIdParameter $level = null,
         ?\Tzkt\Model\AccountsGetIdParameter $cycle = null,
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
@@ -59197,7 +58799,7 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetVdfRevelations'][0]
     ): array
     {
-        list($response) = $this->operationsGetVdfRevelationsWithHttpInfo($baker, $level, $cycle, $timestamp, $select, $sort, $offset, $limit, $quote, $contentType);
+        list($response) = $this->operationsGetVdfRevelationsWithHttpInfo($baker, $id, $level, $cycle, $timestamp, $select, $sort, $offset, $limit, $quote, $contentType);
         return $response;
     }
 
@@ -59207,6 +58809,7 @@ class OperationsApi
      * Get vdf revelations
      *
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $baker Filters by baker. Allowed fields for &#x60;.eqx&#x60; mode: none. (optional)
+     * @param  \Tzkt\Model\AccountsGetBalanceParameter|null $id Filters operations by internal TzKT id. (optional)
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $level Filters by level. (optional)
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $cycle Filters by cycle in which the operation was included. (optional)
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filters by timestamp. (optional)
@@ -59223,6 +58826,7 @@ class OperationsApi
      */
     public function operationsGetVdfRevelationsWithHttpInfo(
         ?\Tzkt\Model\AccountsGetDelegateParameter $baker = null,
+        ?\Tzkt\Model\AccountsGetBalanceParameter $id = null,
         ?\Tzkt\Model\AccountsGetIdParameter $level = null,
         ?\Tzkt\Model\AccountsGetIdParameter $cycle = null,
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
@@ -59234,7 +58838,7 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetVdfRevelations'][0]
     ): array
     {
-        $request = $this->operationsGetVdfRevelationsRequest($baker, $level, $cycle, $timestamp, $select, $sort, $offset, $limit, $quote, $contentType);
+        $request = $this->operationsGetVdfRevelationsRequest($baker, $id, $level, $cycle, $timestamp, $select, $sort, $offset, $limit, $quote, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -59351,6 +58955,7 @@ class OperationsApi
      * Get vdf revelations
      *
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $baker Filters by baker. Allowed fields for &#x60;.eqx&#x60; mode: none. (optional)
+     * @param  \Tzkt\Model\AccountsGetBalanceParameter|null $id Filters operations by internal TzKT id. (optional)
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $level Filters by level. (optional)
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $cycle Filters by cycle in which the operation was included. (optional)
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filters by timestamp. (optional)
@@ -59366,6 +58971,7 @@ class OperationsApi
      */
     public function operationsGetVdfRevelationsAsync(
         ?\Tzkt\Model\AccountsGetDelegateParameter $baker = null,
+        ?\Tzkt\Model\AccountsGetBalanceParameter $id = null,
         ?\Tzkt\Model\AccountsGetIdParameter $level = null,
         ?\Tzkt\Model\AccountsGetIdParameter $cycle = null,
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
@@ -59377,7 +58983,7 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetVdfRevelations'][0]
     ): PromiseInterface
     {
-        return $this->operationsGetVdfRevelationsAsyncWithHttpInfo($baker, $level, $cycle, $timestamp, $select, $sort, $offset, $limit, $quote, $contentType)
+        return $this->operationsGetVdfRevelationsAsyncWithHttpInfo($baker, $id, $level, $cycle, $timestamp, $select, $sort, $offset, $limit, $quote, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -59391,6 +58997,7 @@ class OperationsApi
      * Get vdf revelations
      *
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $baker Filters by baker. Allowed fields for &#x60;.eqx&#x60; mode: none. (optional)
+     * @param  \Tzkt\Model\AccountsGetBalanceParameter|null $id Filters operations by internal TzKT id. (optional)
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $level Filters by level. (optional)
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $cycle Filters by cycle in which the operation was included. (optional)
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filters by timestamp. (optional)
@@ -59406,6 +59013,7 @@ class OperationsApi
      */
     public function operationsGetVdfRevelationsAsyncWithHttpInfo(
         ?\Tzkt\Model\AccountsGetDelegateParameter $baker = null,
+        ?\Tzkt\Model\AccountsGetBalanceParameter $id = null,
         ?\Tzkt\Model\AccountsGetIdParameter $level = null,
         ?\Tzkt\Model\AccountsGetIdParameter $cycle = null,
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
@@ -59418,7 +59026,7 @@ class OperationsApi
     ): PromiseInterface
     {
         $returnType = '\Tzkt\Model\VdfRevelationOperation[]';
-        $request = $this->operationsGetVdfRevelationsRequest($baker, $level, $cycle, $timestamp, $select, $sort, $offset, $limit, $quote, $contentType);
+        $request = $this->operationsGetVdfRevelationsRequest($baker, $id, $level, $cycle, $timestamp, $select, $sort, $offset, $limit, $quote, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -59460,6 +59068,7 @@ class OperationsApi
      * Create request for operation 'operationsGetVdfRevelations'
      *
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $baker Filters by baker. Allowed fields for &#x60;.eqx&#x60; mode: none. (optional)
+     * @param  \Tzkt\Model\AccountsGetBalanceParameter|null $id Filters operations by internal TzKT id. (optional)
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $level Filters by level. (optional)
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $cycle Filters by cycle in which the operation was included. (optional)
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $timestamp Filters by timestamp. (optional)
@@ -59475,6 +59084,7 @@ class OperationsApi
      */
     public function operationsGetVdfRevelationsRequest(
         ?\Tzkt\Model\AccountsGetDelegateParameter $baker = null,
+        ?\Tzkt\Model\AccountsGetBalanceParameter $id = null,
         ?\Tzkt\Model\AccountsGetIdParameter $level = null,
         ?\Tzkt\Model\AccountsGetIdParameter $cycle = null,
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $timestamp = null,
@@ -59486,6 +59096,7 @@ class OperationsApi
         string $contentType = self::contentTypes['operationsGetVdfRevelations'][0]
     ): Request
     {
+
 
 
 
@@ -59515,6 +59126,15 @@ class OperationsApi
             $baker,
             'baker', // param base name
             '\Tzkt\Model\AccountParameter', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $id,
+            'id', // param base name
+            '\Tzkt\Model\Int64Parameter', // openApiType
             'form', // style
             true, // explode
             false // required

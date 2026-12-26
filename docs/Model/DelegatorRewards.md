@@ -5,11 +5,11 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **cycle** | **int** | Cycle in which rewards were or will be earned.   **[sortable]** | [optional]
-**baker** | [**\Tzkt\Model\DelegatorRewardsBaker**](DelegatorRewardsBaker.md) |  | [optional]
+**baker** | [**\Tzkt\Model\DelegatorRewardsBaker**](DelegatorRewardsBaker.md) |  |
 **delegated_balance** | **int** | Amount delegated to the baker at the snapshot time (micro tez). This amount doesn&#39;t include staked amount. | [optional]
 **staked_pseudotokens** | **string** | Amount of staked pseudotokens, representing staker&#39;s share within the baker&#39;s &#x60;externalStakedBalance&#x60; at the snapshot time. | [optional]
 **staked_balance** | **int** | Estimated amount staked to the baker at the snapshot time (micro tez). It&#39;s computed on-the-fly as &#x60;externalStakedBalance * stakedPseudotokens / issuedPseudotokens&#x60;. | [optional]
-**baker_rewards** | [**\Tzkt\Model\DelegatorRewardsBakerRewards**](DelegatorRewardsBakerRewards.md) |  | [optional]
+**baker_rewards** | [**\Tzkt\Model\DelegatorRewardsBakerRewards**](DelegatorRewardsBakerRewards.md) |  |
 **quote** | [**\Tzkt\Model\CycleQuote**](CycleQuote.md) |  | [optional]
 **baking_power** | **int** | **DEPRECATED** | [optional]
 **total_baking_power** | **int** | **DEPRECATED** | [optional]

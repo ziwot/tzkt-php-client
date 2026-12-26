@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**address** | **string** | Blinded address of the account | [optional]
+**address** | **string** | Blinded address of the account |
 **balance** | **int** | Account balance to be activated | [optional]
 **activated** | **bool** | Flag showing whether the account has been activated or not. | [optional]
 **activation_level** | **int** | Level of the block at which the account has been activated. &#x60;null&#x60; if the account is not activated yet. | [optional]

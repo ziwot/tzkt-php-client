@@ -6,9 +6,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **int** | Internal TzKT id | [optional]
 **type** | **string** | Type of the account | [optional]
-**address** | **string** | Address of the account | [optional]
+**address** | **string** | Address of the account |
 **alias** | **string** | Name of the account | [optional]
-**creator** | [**\Tzkt\Model\RollupAllOfCreator**](RollupAllOfCreator.md) |  | [optional]
+**creator** | [**\Tzkt\Model\RollupAllOfCreator**](RollupAllOfCreator.md) |  |
 **rollup_bonds** | **int** | Amount of mutez locked as bonds | [optional]
 **active_tokens_count** | **int** | Number of account tokens with non-zero balances | [optional]
 **token_balances_count** | **int** | Number of tokens the account ever had | [optional]

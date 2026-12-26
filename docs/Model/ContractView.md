@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**name** | **string** | Contract view name | [optional]
+**name** | **string** | Contract view name |
 **json_parameter_type** | **mixed** | Parameter type in human-readable JSON format | [optional]
 **json_return_type** | **mixed** | Return type in human-readable JSON format | [optional]
 **micheline_parameter_type** | [**\Tzkt\Model\ContractViewMichelineParameterType**](ContractViewMichelineParameterType.md) |  | [optional]

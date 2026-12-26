@@ -6,12 +6,12 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **int** | Internal TzKT id | [optional]
 **type** | **string** | Type of the account, &#x60;delegate&#x60; - account, registered as a delegate (baker) | [optional]
-**address** | **string** | Public key hash of the delegate&#39;s main key | [optional]
+**address** | **string** | Public key hash of the delegate&#39;s main key |
 **consensus_address** | **string** | Public key hash of the delegate&#39;s consensus key | [optional]
 **companion_address** | **string** | Public key hash of the delegate&#39;s companion key | [optional]
 **active** | **bool** | Delegation status (&#x60;true&#x60; - active, &#x60;false&#x60; - deactivated) | [optional]
 **alias** | **string** | Name of the baking service | [optional]
-**public_key** | **string** | Public key of the delegate (baker) | [optional]
+**public_key** | **string** | Public key of the delegate (baker) |
 **revealed** | **bool** | Public key revelation status. Unrevealed account can&#39;t send manager operation (transaction, origination etc.) | [optional]
 **balance** | **int** | Total balance of the delegate (baker), including spendable and frozen funds (micro tez) | [optional]
 **rollup_bonds** | **int** | Amount of tx rollup commitment bonds (micro tez) | [optional]

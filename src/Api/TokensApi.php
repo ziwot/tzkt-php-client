@@ -11,9 +11,9 @@
 /**
  * TzKT API
  *
- * # Introduction    TzKT is the most widely used tool in Tezos that provides you with convenient and flexible access to the Tezos blockchain data, processed and indexed by its own indexer.   You can fetch all historical data via REST API, or subscribe for real-time data via WebSocket API. TzKT was built by the joint efforts of the entire Tezos community   to help developers build more services and dapps on top of Tezos.    TzKT Indexer and API are [open-source](https://github.com/baking-bad/tzkt), so don't be afraid to depend on the third-party service,  because you can always clone, build and run it yourself to have full control over all the components.    Feel free to contact us if you have any questions or feature requests.  Your feedback is much appreciated!    - Discord: https://discord.gg/aG8XKuwsQd  - Telegram: https://t.me/baking_bad_chat  - X: https://x.com/TezosBakingBad  - Email: hello@bakingbad.dev    And don't forget to star TzKT [on GitHub](https://github.com/baking-bad/tzkt) if you like it 😊    # Get Started    There are two API services provided for public use:  - **Free TzKT API** with free anonymous access;  - **TzKT Pro** with paid subscriptions with increased rate limits, off-chain data, extended support and business-level SLA.    You can find more details about differences between available tiers [here](https://tzkt.io/api).    ## Free TzKT API    Free-tier TzKT API is the best way to get started and explore available Tezos data and API functionality.  It doesn't require authorization and is free for everyone and for both commercial and non-commercial use.    > #### Note: attribution required  If you use free-tier TzKT API, you **must** mention it on your website or application by placing the label  \"Powered by TzKT API\", or \"Built with TzKT API\", or \"Data provided by TzKT API\" with a direct link to [tzkt.io](https://tzkt.io).    It's available for the following Tezos networks with the following base URLs:    - Mainnet: `https://api.tzkt.io/` or `https://api.mainnet.tzkt.io/` ([view docs](https://api.tzkt.io))  - Ghostnet: `https://api.ghostnet.tzkt.io/` ([view docs](https://api.ghostnet.tzkt.io))  - Shadownet: `https://api.shadownet.tzkt.io/` ([view docs](https://api.shadownet.tzkt.io))  - Seoulnet: `https://api.seoulnet.tzkt.io/` ([view docs](https://api.seoulnet.tzkt.io))  - Tallinnnet: `https://api.tallinnnet.tzkt.io/` ([view docs](https://api.tallinnnet.tzkt.io))    ### Sending Requests    To send a request to Free TzKT API you need literally nothing. Just take the base URL of the particular network  (for example, Tezos mainnet: `https://api.tzkt.io`) and append the path of the particular endpoint  (for example, chain's head: `/v1/head`), that's pretty much it:     ```bash  curl https://api.tzkt.io/v1/head  ```    Read through this documentation to explore available endpoints, query parameters  (note, if you click on a query parameter, you will see available modes, such as `.eq`, `.in`, etc.)  and response models. If you have any questions, do not hesitate to ask for support, Tezos community has always been very friendly! 😉    ### Rate Limits    Please, refer to https://tzkt.io/api to check relevant rate limits.    If you exceed the limit, the API will respond with `HTTP 429` status code.    ## TzKT Pro    TzKT Pro is intended for professional use, for those who seek for extended capabilities, performance, reliability and business-level SLA.  TzKT Pro service is provided via paid subscriptions. Please, refer to [Pricing Plans](https://tzkt.io/api) to check available tiers.    It's available for the following Tezos networks with the following base URLs:    - Mainnet: `https://pro.tzkt.io/` ([view docs](https://api.tzkt.io))  - Testnets: *let us know if you need TzKT Pro for testnets*    ### Authorization    To access TzKT Pro you will need to authorize requests with your personal API key, that you will receive on your email after purchasing a subscription.  This can be done by adding the query string parameter `?apikey={your_key}` or by adding the HTTP header `apikey: {your_key}`.    Note that you can have multiple API keys within a single subscription.    Keep your API keys private, do not publish it anywhere and do not hardcode it, especially in public repositories.  If your key was compromised, just let us know and we will issue a new one.    Also note that passing the API key via HTTP headers is more secure, because in HTTPS headers are encrypted,  but query string is not, so the key can be unintentionally exposed to third parties.    ### Sending Requests    Sending a request with the API key passed as a query string parameter:    ```bash  curl https://pro.tzkt.io/v1/head?apikey={your_key}  ```    Sending a request with the API key passed via an HTTP header:    ```bash  curl https://pro.tzkt.io/v1/head \\      -H 'apikey: {your_key}'  ```    ### Rate Limits    Please, refer to https://tzkt.io/api to check relevant rate limits for different pricing plans.    Also, TzKT Pro provides you with the additional HTTP headers to show the allowed limits, number of available requests  and the time remaining (in seconds) until the quota is reset. Here's an example:    ```  RateLimit-Limit: 50  RateLimit-Remaining: 49  RateLimit-Reset: 1  ```    It also sends general information about your rate limits per second and per day:    ```  X-RateLimit-Limit-Second: 50  X-RateLimit-Remaining-Second: 49  X-RateLimit-Limit-Day: 3000000  X-RateLimit-Remaining-Day: 2994953  ```    If you exceed the limit, the API will respond with `HTTP 429` status code.
+ * # Introduction    TzKT is the most widely used tool in Tezos that provides you with convenient and flexible access to the Tezos blockchain data, processed and indexed by its own indexer.   You can fetch all historical data via REST API, or subscribe for real-time data via WebSocket API. TzKT was built by the joint efforts of the entire Tezos community   to help developers build more services and dapps on top of Tezos.    TzKT Indexer and API are [open-source](https://github.com/baking-bad/tzkt), so don't be afraid to depend on the third-party service,  because you can always clone, build and run it yourself to have full control over all the components.    Feel free to contact us if you have any questions or feature requests.  Your feedback is much appreciated!    - Discord: https://discord.gg/aG8XKuwsQd  - Telegram: https://t.me/baking_bad_chat  - X: https://x.com/TezosBakingBad  - Email: hello@bakingbad.dev    And don't forget to star TzKT [on GitHub](https://github.com/baking-bad/tzkt) if you like it 😊    # Get Started    There are two API services provided for public use:  - **Free TzKT API** with free anonymous access;  - **TzKT Pro** with paid subscriptions with increased rate limits, off-chain data, extended support and business-level SLA.    You can find more details about differences between available tiers [here](https://tzkt.io/api).    ## Free TzKT API    Free-tier TzKT API is the best way to get started and explore available Tezos data and API functionality.  It doesn't require authorization and is free for everyone and for both commercial and non-commercial use.    > #### Note: attribution required  If you use free-tier TzKT API, you **must** mention it on your website or application by placing the label  \"Powered by TzKT API\", or \"Built with TzKT API\", or \"Data provided by TzKT API\" with a direct link to [tzkt.io](https://tzkt.io).    It's available for the following Tezos networks with the following base URLs:    - Mainnet: `https://api.tzkt.io/` or `https://api.mainnet.tzkt.io/` ([view docs](https://api.tzkt.io))  - Shadownet: `https://api.shadownet.tzkt.io/` ([view docs](https://api.shadownet.tzkt.io))  - Ushuaianet: `https://api.ushuaianet.tzkt.io/` ([view docs](https://api.ushuaianet.tzkt.io))  - Bakingnet: `https://api.bakingnet.tzkt.io/` ([view docs](https://api.bakingnet.tzkt.io))    ### Sending Requests    To send a request to Free TzKT API you need literally nothing. Just take the base URL of the particular network  (for example, Tezos mainnet: `https://api.tzkt.io`) and append the path of the particular endpoint  (for example, chain's head: `/v1/head`), that's pretty much it:     ```bash  curl https://api.tzkt.io/v1/head  ```    Read through this documentation to explore available endpoints, query parameters  (note, if you click on a query parameter, you will see available modes, such as `.eq`, `.in`, etc.)  and response models. If you have any questions, do not hesitate to ask for support, Tezos community has always been very friendly! 😉    ### Rate Limits    Please, refer to https://tzkt.io/api to check relevant rate limits.    If you exceed the limit, the API will respond with `HTTP 429` status code.    ## TzKT Pro    TzKT Pro is intended for professional use, for those who seek for extended capabilities, performance, reliability and business-level SLA.  TzKT Pro service is provided via paid subscriptions. Please, refer to [Pricing Plans](https://tzkt.io/api) to check available tiers.    It's available for the following Tezos networks with the following base URLs:    - Mainnet: `https://pro.tzkt.io/` ([view docs](https://api.tzkt.io))  - Testnets: *let us know if you need TzKT Pro for testnets*    ### Authorization    To access TzKT Pro you will need to authorize requests with your personal API key, that you will receive on your email after purchasing a subscription.  This can be done by adding the query string parameter `?apikey={your_key}` or by adding the HTTP header `apikey: {your_key}`.    Note that you can have multiple API keys within a single subscription.    Keep your API keys private, do not publish it anywhere and do not hardcode it, especially in public repositories.  If your key was compromised, just let us know and we will issue a new one.    Also note that passing the API key via HTTP headers is more secure, because in HTTPS headers are encrypted,  but query string is not, so the key can be unintentionally exposed to third parties.    ### Sending Requests    Sending a request with the API key passed as a query string parameter:    ```bash  curl https://pro.tzkt.io/v1/head?apikey={your_key}  ```    Sending a request with the API key passed via an HTTP header:    ```bash  curl https://pro.tzkt.io/v1/head \\      -H 'apikey: {your_key}'  ```    ### Rate Limits    Please, refer to https://tzkt.io/api to check relevant rate limits for different pricing plans.    Also, TzKT Pro provides you with the additional HTTP headers to show the allowed limits, number of available requests  and the time remaining (in seconds) until the quota is reset. Here's an example:    ```  RateLimit-Limit: 50  RateLimit-Remaining: 49  RateLimit-Reset: 1  ```    It also sends general information about your rate limits per second and per day:    ```  X-RateLimit-Limit-Second: 50  X-RateLimit-Remaining-Second: 49  X-RateLimit-Limit-Day: 3000000  X-RateLimit-Remaining-Day: 2994953  ```    If you exceed the limit, the API will respond with `HTTP 429` status code.
  *
- * The version of the OpenAPI document: 1.17.1
+ * The version of the OpenAPI document: 1.17.6
  * Contact: hello@bakingbad.dev
  * @generated Generated by: https://openapi-generator.tech
  * Generator version: 7.12.0
@@ -147,7 +147,8 @@ class TokensApi
      * Get token balances
      *
      * @param  \Tzkt\Model\AccountsGetBalanceParameter|null $id Filter by internal TzKT id.   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $account Filter by account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountAccountParameter|null $account Filter by account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter|null $entrypoint Filter by account address entrypoint.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetBalanceParameter|null $token_id Filter by internal TzKT id. Note, this is not the same as &#x60;tokenId&#x60;.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $token_contract Filter by contract address.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter|null $token_token_id Filter by tokenId (for FA1.2 tokens tokenId is always &#x60;\&quot;0\&quot;&#x60;).   Click on the parameter to expand more details. (optional)
@@ -158,7 +159,6 @@ class TokensApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $first_time Filter by timestamp (ISO 8601) of the block where the balance was first changed.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $last_level Filter by level of the block where the balance was last seen.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $last_time Filter by timestamp (ISO 8601) of the block where the balance was last changed.   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\CommitmentsGetAllActivationLevelParameter|null $indexed_at indexed_at (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -171,7 +171,8 @@ class TokensApi
      */
     public function tokensGetTokenBalances(
         ?\Tzkt\Model\AccountsGetBalanceParameter $id = null,
-        ?\Tzkt\Model\AccountsGetDelegateParameter $account = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountAccountParameter $account = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter $entrypoint = null,
         ?\Tzkt\Model\AccountsGetBalanceParameter $token_id = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $token_contract = null,
         ?\Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter $token_token_id = null,
@@ -182,7 +183,6 @@ class TokensApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $first_time = null,
         ?\Tzkt\Model\AccountsGetIdParameter $last_level = null,
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $last_time = null,
-        ?\Tzkt\Model\CommitmentsGetAllActivationLevelParameter $indexed_at = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -190,7 +190,7 @@ class TokensApi
         string $contentType = self::contentTypes['tokensGetTokenBalances'][0]
     ): array
     {
-        list($response) = $this->tokensGetTokenBalancesWithHttpInfo($id, $account, $token_id, $token_contract, $token_token_id, $token_standard, $token_metadata, $balance, $first_level, $first_time, $last_level, $last_time, $indexed_at, $sort, $offset, $limit, $select, $contentType);
+        list($response) = $this->tokensGetTokenBalancesWithHttpInfo($id, $account, $entrypoint, $token_id, $token_contract, $token_token_id, $token_standard, $token_metadata, $balance, $first_level, $first_time, $last_level, $last_time, $sort, $offset, $limit, $select, $contentType);
         return $response;
     }
 
@@ -200,7 +200,8 @@ class TokensApi
      * Get token balances
      *
      * @param  \Tzkt\Model\AccountsGetBalanceParameter|null $id Filter by internal TzKT id.   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $account Filter by account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountAccountParameter|null $account Filter by account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter|null $entrypoint Filter by account address entrypoint.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetBalanceParameter|null $token_id Filter by internal TzKT id. Note, this is not the same as &#x60;tokenId&#x60;.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $token_contract Filter by contract address.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter|null $token_token_id Filter by tokenId (for FA1.2 tokens tokenId is always &#x60;\&quot;0\&quot;&#x60;).   Click on the parameter to expand more details. (optional)
@@ -211,7 +212,6 @@ class TokensApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $first_time Filter by timestamp (ISO 8601) of the block where the balance was first changed.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $last_level Filter by level of the block where the balance was last seen.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $last_time Filter by timestamp (ISO 8601) of the block where the balance was last changed.   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\CommitmentsGetAllActivationLevelParameter|null $indexed_at (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -224,7 +224,8 @@ class TokensApi
      */
     public function tokensGetTokenBalancesWithHttpInfo(
         ?\Tzkt\Model\AccountsGetBalanceParameter $id = null,
-        ?\Tzkt\Model\AccountsGetDelegateParameter $account = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountAccountParameter $account = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter $entrypoint = null,
         ?\Tzkt\Model\AccountsGetBalanceParameter $token_id = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $token_contract = null,
         ?\Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter $token_token_id = null,
@@ -235,7 +236,6 @@ class TokensApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $first_time = null,
         ?\Tzkt\Model\AccountsGetIdParameter $last_level = null,
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $last_time = null,
-        ?\Tzkt\Model\CommitmentsGetAllActivationLevelParameter $indexed_at = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -243,7 +243,7 @@ class TokensApi
         string $contentType = self::contentTypes['tokensGetTokenBalances'][0]
     ): array
     {
-        $request = $this->tokensGetTokenBalancesRequest($id, $account, $token_id, $token_contract, $token_token_id, $token_standard, $token_metadata, $balance, $first_level, $first_time, $last_level, $last_time, $indexed_at, $sort, $offset, $limit, $select, $contentType);
+        $request = $this->tokensGetTokenBalancesRequest($id, $account, $entrypoint, $token_id, $token_contract, $token_token_id, $token_standard, $token_metadata, $balance, $first_level, $first_time, $last_level, $last_time, $sort, $offset, $limit, $select, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -360,7 +360,8 @@ class TokensApi
      * Get token balances
      *
      * @param  \Tzkt\Model\AccountsGetBalanceParameter|null $id Filter by internal TzKT id.   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $account Filter by account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountAccountParameter|null $account Filter by account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter|null $entrypoint Filter by account address entrypoint.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetBalanceParameter|null $token_id Filter by internal TzKT id. Note, this is not the same as &#x60;tokenId&#x60;.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $token_contract Filter by contract address.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter|null $token_token_id Filter by tokenId (for FA1.2 tokens tokenId is always &#x60;\&quot;0\&quot;&#x60;).   Click on the parameter to expand more details. (optional)
@@ -371,7 +372,6 @@ class TokensApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $first_time Filter by timestamp (ISO 8601) of the block where the balance was first changed.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $last_level Filter by level of the block where the balance was last seen.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $last_time Filter by timestamp (ISO 8601) of the block where the balance was last changed.   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\CommitmentsGetAllActivationLevelParameter|null $indexed_at (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -383,7 +383,8 @@ class TokensApi
      */
     public function tokensGetTokenBalancesAsync(
         ?\Tzkt\Model\AccountsGetBalanceParameter $id = null,
-        ?\Tzkt\Model\AccountsGetDelegateParameter $account = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountAccountParameter $account = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter $entrypoint = null,
         ?\Tzkt\Model\AccountsGetBalanceParameter $token_id = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $token_contract = null,
         ?\Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter $token_token_id = null,
@@ -394,7 +395,6 @@ class TokensApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $first_time = null,
         ?\Tzkt\Model\AccountsGetIdParameter $last_level = null,
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $last_time = null,
-        ?\Tzkt\Model\CommitmentsGetAllActivationLevelParameter $indexed_at = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -402,7 +402,7 @@ class TokensApi
         string $contentType = self::contentTypes['tokensGetTokenBalances'][0]
     ): PromiseInterface
     {
-        return $this->tokensGetTokenBalancesAsyncWithHttpInfo($id, $account, $token_id, $token_contract, $token_token_id, $token_standard, $token_metadata, $balance, $first_level, $first_time, $last_level, $last_time, $indexed_at, $sort, $offset, $limit, $select, $contentType)
+        return $this->tokensGetTokenBalancesAsyncWithHttpInfo($id, $account, $entrypoint, $token_id, $token_contract, $token_token_id, $token_standard, $token_metadata, $balance, $first_level, $first_time, $last_level, $last_time, $sort, $offset, $limit, $select, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -416,7 +416,8 @@ class TokensApi
      * Get token balances
      *
      * @param  \Tzkt\Model\AccountsGetBalanceParameter|null $id Filter by internal TzKT id.   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $account Filter by account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountAccountParameter|null $account Filter by account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter|null $entrypoint Filter by account address entrypoint.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetBalanceParameter|null $token_id Filter by internal TzKT id. Note, this is not the same as &#x60;tokenId&#x60;.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $token_contract Filter by contract address.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter|null $token_token_id Filter by tokenId (for FA1.2 tokens tokenId is always &#x60;\&quot;0\&quot;&#x60;).   Click on the parameter to expand more details. (optional)
@@ -427,7 +428,6 @@ class TokensApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $first_time Filter by timestamp (ISO 8601) of the block where the balance was first changed.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $last_level Filter by level of the block where the balance was last seen.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $last_time Filter by timestamp (ISO 8601) of the block where the balance was last changed.   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\CommitmentsGetAllActivationLevelParameter|null $indexed_at (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -439,7 +439,8 @@ class TokensApi
      */
     public function tokensGetTokenBalancesAsyncWithHttpInfo(
         ?\Tzkt\Model\AccountsGetBalanceParameter $id = null,
-        ?\Tzkt\Model\AccountsGetDelegateParameter $account = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountAccountParameter $account = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter $entrypoint = null,
         ?\Tzkt\Model\AccountsGetBalanceParameter $token_id = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $token_contract = null,
         ?\Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter $token_token_id = null,
@@ -450,7 +451,6 @@ class TokensApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $first_time = null,
         ?\Tzkt\Model\AccountsGetIdParameter $last_level = null,
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $last_time = null,
-        ?\Tzkt\Model\CommitmentsGetAllActivationLevelParameter $indexed_at = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -459,7 +459,7 @@ class TokensApi
     ): PromiseInterface
     {
         $returnType = '\Tzkt\Model\TokenBalance[]';
-        $request = $this->tokensGetTokenBalancesRequest($id, $account, $token_id, $token_contract, $token_token_id, $token_standard, $token_metadata, $balance, $first_level, $first_time, $last_level, $last_time, $indexed_at, $sort, $offset, $limit, $select, $contentType);
+        $request = $this->tokensGetTokenBalancesRequest($id, $account, $entrypoint, $token_id, $token_contract, $token_token_id, $token_standard, $token_metadata, $balance, $first_level, $first_time, $last_level, $last_time, $sort, $offset, $limit, $select, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -501,7 +501,8 @@ class TokensApi
      * Create request for operation 'tokensGetTokenBalances'
      *
      * @param  \Tzkt\Model\AccountsGetBalanceParameter|null $id Filter by internal TzKT id.   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $account Filter by account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountAccountParameter|null $account Filter by account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter|null $entrypoint Filter by account address entrypoint.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetBalanceParameter|null $token_id Filter by internal TzKT id. Note, this is not the same as &#x60;tokenId&#x60;.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $token_contract Filter by contract address.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter|null $token_token_id Filter by tokenId (for FA1.2 tokens tokenId is always &#x60;\&quot;0\&quot;&#x60;).   Click on the parameter to expand more details. (optional)
@@ -512,7 +513,6 @@ class TokensApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $first_time Filter by timestamp (ISO 8601) of the block where the balance was first changed.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $last_level Filter by level of the block where the balance was last seen.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $last_time Filter by timestamp (ISO 8601) of the block where the balance was last changed.   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\CommitmentsGetAllActivationLevelParameter|null $indexed_at (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -524,7 +524,8 @@ class TokensApi
      */
     public function tokensGetTokenBalancesRequest(
         ?\Tzkt\Model\AccountsGetBalanceParameter $id = null,
-        ?\Tzkt\Model\AccountsGetDelegateParameter $account = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountAccountParameter $account = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter $entrypoint = null,
         ?\Tzkt\Model\AccountsGetBalanceParameter $token_id = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $token_contract = null,
         ?\Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter $token_token_id = null,
@@ -535,7 +536,6 @@ class TokensApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $first_time = null,
         ?\Tzkt\Model\AccountsGetIdParameter $last_level = null,
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $last_time = null,
-        ?\Tzkt\Model\CommitmentsGetAllActivationLevelParameter $indexed_at = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -588,7 +588,16 @@ class TokensApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $account,
             'account', // param base name
-            '\Tzkt\Model\AccountParameter', // openApiType
+            '\Tzkt\Model\AccountWithEntrypointParameter', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $entrypoint,
+            'entrypoint', // param base name
+            '\Tzkt\Model\Utf8BytesParameter', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -679,15 +688,6 @@ class TokensApi
             $last_time,
             'lastTime', // param base name
             '\Tzkt\Model\TimestampParameter', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $indexed_at,
-            'indexedAt', // param base name
-            '\Tzkt\Model\Int32NullParameter', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -791,7 +791,8 @@ class TokensApi
      * Get historical token balances
      *
      * @param  int $level Level of the block at the end of which historical balances must be calculated (required)
-     * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $account Filter by account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountAccountParameter|null $account Filter by account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter|null $entrypoint Filter by account address entrypoint.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetBalanceParameter|null $token_id Filter by internal TzKT id. Note, this is not the same as &#x60;tokenId&#x60;.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $token_contract Filter by contract address.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter|null $token_token_id Filter by tokenId (for FA1.2 tokens tokenId is always &#x60;\&quot;0\&quot;&#x60;).   Click on the parameter to expand more details. (optional)
@@ -810,7 +811,8 @@ class TokensApi
      */
     public function tokensGetTokenBalances2(
         int $level,
-        ?\Tzkt\Model\AccountsGetDelegateParameter $account = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountAccountParameter $account = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter $entrypoint = null,
         ?\Tzkt\Model\AccountsGetBalanceParameter $token_id = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $token_contract = null,
         ?\Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter $token_token_id = null,
@@ -824,7 +826,7 @@ class TokensApi
         string $contentType = self::contentTypes['tokensGetTokenBalances2'][0]
     ): array
     {
-        list($response) = $this->tokensGetTokenBalances2WithHttpInfo($level, $account, $token_id, $token_contract, $token_token_id, $token_standard, $token_metadata, $balance, $sort, $offset, $limit, $select, $contentType);
+        list($response) = $this->tokensGetTokenBalances2WithHttpInfo($level, $account, $entrypoint, $token_id, $token_contract, $token_token_id, $token_standard, $token_metadata, $balance, $sort, $offset, $limit, $select, $contentType);
         return $response;
     }
 
@@ -834,7 +836,8 @@ class TokensApi
      * Get historical token balances
      *
      * @param  int $level Level of the block at the end of which historical balances must be calculated (required)
-     * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $account Filter by account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountAccountParameter|null $account Filter by account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter|null $entrypoint Filter by account address entrypoint.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetBalanceParameter|null $token_id Filter by internal TzKT id. Note, this is not the same as &#x60;tokenId&#x60;.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $token_contract Filter by contract address.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter|null $token_token_id Filter by tokenId (for FA1.2 tokens tokenId is always &#x60;\&quot;0\&quot;&#x60;).   Click on the parameter to expand more details. (optional)
@@ -853,7 +856,8 @@ class TokensApi
      */
     public function tokensGetTokenBalances2WithHttpInfo(
         int $level,
-        ?\Tzkt\Model\AccountsGetDelegateParameter $account = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountAccountParameter $account = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter $entrypoint = null,
         ?\Tzkt\Model\AccountsGetBalanceParameter $token_id = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $token_contract = null,
         ?\Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter $token_token_id = null,
@@ -867,7 +871,7 @@ class TokensApi
         string $contentType = self::contentTypes['tokensGetTokenBalances2'][0]
     ): array
     {
-        $request = $this->tokensGetTokenBalances2Request($level, $account, $token_id, $token_contract, $token_token_id, $token_standard, $token_metadata, $balance, $sort, $offset, $limit, $select, $contentType);
+        $request = $this->tokensGetTokenBalances2Request($level, $account, $entrypoint, $token_id, $token_contract, $token_token_id, $token_standard, $token_metadata, $balance, $sort, $offset, $limit, $select, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -984,7 +988,8 @@ class TokensApi
      * Get historical token balances
      *
      * @param  int $level Level of the block at the end of which historical balances must be calculated (required)
-     * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $account Filter by account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountAccountParameter|null $account Filter by account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter|null $entrypoint Filter by account address entrypoint.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetBalanceParameter|null $token_id Filter by internal TzKT id. Note, this is not the same as &#x60;tokenId&#x60;.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $token_contract Filter by contract address.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter|null $token_token_id Filter by tokenId (for FA1.2 tokens tokenId is always &#x60;\&quot;0\&quot;&#x60;).   Click on the parameter to expand more details. (optional)
@@ -1002,7 +1007,8 @@ class TokensApi
      */
     public function tokensGetTokenBalances2Async(
         int $level,
-        ?\Tzkt\Model\AccountsGetDelegateParameter $account = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountAccountParameter $account = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter $entrypoint = null,
         ?\Tzkt\Model\AccountsGetBalanceParameter $token_id = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $token_contract = null,
         ?\Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter $token_token_id = null,
@@ -1016,7 +1022,7 @@ class TokensApi
         string $contentType = self::contentTypes['tokensGetTokenBalances2'][0]
     ): PromiseInterface
     {
-        return $this->tokensGetTokenBalances2AsyncWithHttpInfo($level, $account, $token_id, $token_contract, $token_token_id, $token_standard, $token_metadata, $balance, $sort, $offset, $limit, $select, $contentType)
+        return $this->tokensGetTokenBalances2AsyncWithHttpInfo($level, $account, $entrypoint, $token_id, $token_contract, $token_token_id, $token_standard, $token_metadata, $balance, $sort, $offset, $limit, $select, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1030,7 +1036,8 @@ class TokensApi
      * Get historical token balances
      *
      * @param  int $level Level of the block at the end of which historical balances must be calculated (required)
-     * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $account Filter by account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountAccountParameter|null $account Filter by account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter|null $entrypoint Filter by account address entrypoint.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetBalanceParameter|null $token_id Filter by internal TzKT id. Note, this is not the same as &#x60;tokenId&#x60;.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $token_contract Filter by contract address.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter|null $token_token_id Filter by tokenId (for FA1.2 tokens tokenId is always &#x60;\&quot;0\&quot;&#x60;).   Click on the parameter to expand more details. (optional)
@@ -1048,7 +1055,8 @@ class TokensApi
      */
     public function tokensGetTokenBalances2AsyncWithHttpInfo(
         int $level,
-        ?\Tzkt\Model\AccountsGetDelegateParameter $account = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountAccountParameter $account = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter $entrypoint = null,
         ?\Tzkt\Model\AccountsGetBalanceParameter $token_id = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $token_contract = null,
         ?\Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter $token_token_id = null,
@@ -1063,7 +1071,7 @@ class TokensApi
     ): PromiseInterface
     {
         $returnType = '\Tzkt\Model\TokenBalanceShort[]';
-        $request = $this->tokensGetTokenBalances2Request($level, $account, $token_id, $token_contract, $token_token_id, $token_standard, $token_metadata, $balance, $sort, $offset, $limit, $select, $contentType);
+        $request = $this->tokensGetTokenBalances2Request($level, $account, $entrypoint, $token_id, $token_contract, $token_token_id, $token_standard, $token_metadata, $balance, $sort, $offset, $limit, $select, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1105,7 +1113,8 @@ class TokensApi
      * Create request for operation 'tokensGetTokenBalances2'
      *
      * @param  int $level Level of the block at the end of which historical balances must be calculated (required)
-     * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $account Filter by account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountAccountParameter|null $account Filter by account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter|null $entrypoint Filter by account address entrypoint.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetBalanceParameter|null $token_id Filter by internal TzKT id. Note, this is not the same as &#x60;tokenId&#x60;.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $token_contract Filter by contract address.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter|null $token_token_id Filter by tokenId (for FA1.2 tokens tokenId is always &#x60;\&quot;0\&quot;&#x60;).   Click on the parameter to expand more details. (optional)
@@ -1123,7 +1132,8 @@ class TokensApi
      */
     public function tokensGetTokenBalances2Request(
         int $level,
-        ?\Tzkt\Model\AccountsGetDelegateParameter $account = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountAccountParameter $account = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter $entrypoint = null,
         ?\Tzkt\Model\AccountsGetBalanceParameter $token_id = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $token_contract = null,
         ?\Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter $token_token_id = null,
@@ -1154,6 +1164,7 @@ class TokensApi
 
 
 
+
         if ($limit !== null && $limit > 10000) {
             throw new InvalidArgumentException('invalid value for "$limit" when calling TokensApi.tokensGetTokenBalances2, must be smaller than or equal to 10000.');
         }
@@ -1174,7 +1185,16 @@ class TokensApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $account,
             'account', // param base name
-            '\Tzkt\Model\AccountParameter', // openApiType
+            '\Tzkt\Model\AccountWithEntrypointParameter', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $entrypoint,
+            'entrypoint', // param base name
+            '\Tzkt\Model\Utf8BytesParameter', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -1340,7 +1360,8 @@ class TokensApi
      * Get token balances count
      *
      * @param  \Tzkt\Model\AccountsGetBalanceParameter|null $id Filter by internal TzKT id.   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $account Filter by account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountAccountParameter|null $account Filter by account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter|null $entrypoint Filter by account address entrypoint.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetBalanceParameter|null $token_id Filter by internal TzKT id. Note, this is not the same as &#x60;tokenId&#x60;.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $token_contract Filter by contract address.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter|null $token_token_id Filter by tokenId (for FA1.2 tokens tokenId is always &#x60;\&quot;0\&quot;&#x60;).   Click on the parameter to expand more details. (optional)
@@ -1351,7 +1372,6 @@ class TokensApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $first_time Filter by timestamp (ISO 8601) of the block where the balance was first changed.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $last_level Filter by level of the block where the balance was last seen.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $last_time Filter by timestamp (ISO 8601) of the block where the balance was last changed.   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\CommitmentsGetAllActivationLevelParameter|null $indexed_at indexed_at (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tokensGetTokenBalancesCount'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -1360,7 +1380,8 @@ class TokensApi
      */
     public function tokensGetTokenBalancesCount(
         ?\Tzkt\Model\AccountsGetBalanceParameter $id = null,
-        ?\Tzkt\Model\AccountsGetDelegateParameter $account = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountAccountParameter $account = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter $entrypoint = null,
         ?\Tzkt\Model\AccountsGetBalanceParameter $token_id = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $token_contract = null,
         ?\Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter $token_token_id = null,
@@ -1371,11 +1392,10 @@ class TokensApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $first_time = null,
         ?\Tzkt\Model\AccountsGetIdParameter $last_level = null,
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $last_time = null,
-        ?\Tzkt\Model\CommitmentsGetAllActivationLevelParameter $indexed_at = null,
         string $contentType = self::contentTypes['tokensGetTokenBalancesCount'][0]
     ): int
     {
-        list($response) = $this->tokensGetTokenBalancesCountWithHttpInfo($id, $account, $token_id, $token_contract, $token_token_id, $token_standard, $token_metadata, $balance, $first_level, $first_time, $last_level, $last_time, $indexed_at, $contentType);
+        list($response) = $this->tokensGetTokenBalancesCountWithHttpInfo($id, $account, $entrypoint, $token_id, $token_contract, $token_token_id, $token_standard, $token_metadata, $balance, $first_level, $first_time, $last_level, $last_time, $contentType);
         return $response;
     }
 
@@ -1385,7 +1405,8 @@ class TokensApi
      * Get token balances count
      *
      * @param  \Tzkt\Model\AccountsGetBalanceParameter|null $id Filter by internal TzKT id.   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $account Filter by account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountAccountParameter|null $account Filter by account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter|null $entrypoint Filter by account address entrypoint.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetBalanceParameter|null $token_id Filter by internal TzKT id. Note, this is not the same as &#x60;tokenId&#x60;.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $token_contract Filter by contract address.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter|null $token_token_id Filter by tokenId (for FA1.2 tokens tokenId is always &#x60;\&quot;0\&quot;&#x60;).   Click on the parameter to expand more details. (optional)
@@ -1396,7 +1417,6 @@ class TokensApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $first_time Filter by timestamp (ISO 8601) of the block where the balance was first changed.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $last_level Filter by level of the block where the balance was last seen.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $last_time Filter by timestamp (ISO 8601) of the block where the balance was last changed.   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\CommitmentsGetAllActivationLevelParameter|null $indexed_at (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tokensGetTokenBalancesCount'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -1405,7 +1425,8 @@ class TokensApi
      */
     public function tokensGetTokenBalancesCountWithHttpInfo(
         ?\Tzkt\Model\AccountsGetBalanceParameter $id = null,
-        ?\Tzkt\Model\AccountsGetDelegateParameter $account = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountAccountParameter $account = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter $entrypoint = null,
         ?\Tzkt\Model\AccountsGetBalanceParameter $token_id = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $token_contract = null,
         ?\Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter $token_token_id = null,
@@ -1416,11 +1437,10 @@ class TokensApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $first_time = null,
         ?\Tzkt\Model\AccountsGetIdParameter $last_level = null,
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $last_time = null,
-        ?\Tzkt\Model\CommitmentsGetAllActivationLevelParameter $indexed_at = null,
         string $contentType = self::contentTypes['tokensGetTokenBalancesCount'][0]
     ): array
     {
-        $request = $this->tokensGetTokenBalancesCountRequest($id, $account, $token_id, $token_contract, $token_token_id, $token_standard, $token_metadata, $balance, $first_level, $first_time, $last_level, $last_time, $indexed_at, $contentType);
+        $request = $this->tokensGetTokenBalancesCountRequest($id, $account, $entrypoint, $token_id, $token_contract, $token_token_id, $token_standard, $token_metadata, $balance, $first_level, $first_time, $last_level, $last_time, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1537,7 +1557,8 @@ class TokensApi
      * Get token balances count
      *
      * @param  \Tzkt\Model\AccountsGetBalanceParameter|null $id Filter by internal TzKT id.   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $account Filter by account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountAccountParameter|null $account Filter by account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter|null $entrypoint Filter by account address entrypoint.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetBalanceParameter|null $token_id Filter by internal TzKT id. Note, this is not the same as &#x60;tokenId&#x60;.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $token_contract Filter by contract address.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter|null $token_token_id Filter by tokenId (for FA1.2 tokens tokenId is always &#x60;\&quot;0\&quot;&#x60;).   Click on the parameter to expand more details. (optional)
@@ -1548,7 +1569,6 @@ class TokensApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $first_time Filter by timestamp (ISO 8601) of the block where the balance was first changed.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $last_level Filter by level of the block where the balance was last seen.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $last_time Filter by timestamp (ISO 8601) of the block where the balance was last changed.   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\CommitmentsGetAllActivationLevelParameter|null $indexed_at (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tokensGetTokenBalancesCount'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -1556,7 +1576,8 @@ class TokensApi
      */
     public function tokensGetTokenBalancesCountAsync(
         ?\Tzkt\Model\AccountsGetBalanceParameter $id = null,
-        ?\Tzkt\Model\AccountsGetDelegateParameter $account = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountAccountParameter $account = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter $entrypoint = null,
         ?\Tzkt\Model\AccountsGetBalanceParameter $token_id = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $token_contract = null,
         ?\Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter $token_token_id = null,
@@ -1567,11 +1588,10 @@ class TokensApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $first_time = null,
         ?\Tzkt\Model\AccountsGetIdParameter $last_level = null,
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $last_time = null,
-        ?\Tzkt\Model\CommitmentsGetAllActivationLevelParameter $indexed_at = null,
         string $contentType = self::contentTypes['tokensGetTokenBalancesCount'][0]
     ): PromiseInterface
     {
-        return $this->tokensGetTokenBalancesCountAsyncWithHttpInfo($id, $account, $token_id, $token_contract, $token_token_id, $token_standard, $token_metadata, $balance, $first_level, $first_time, $last_level, $last_time, $indexed_at, $contentType)
+        return $this->tokensGetTokenBalancesCountAsyncWithHttpInfo($id, $account, $entrypoint, $token_id, $token_contract, $token_token_id, $token_standard, $token_metadata, $balance, $first_level, $first_time, $last_level, $last_time, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1585,7 +1605,8 @@ class TokensApi
      * Get token balances count
      *
      * @param  \Tzkt\Model\AccountsGetBalanceParameter|null $id Filter by internal TzKT id.   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $account Filter by account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountAccountParameter|null $account Filter by account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter|null $entrypoint Filter by account address entrypoint.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetBalanceParameter|null $token_id Filter by internal TzKT id. Note, this is not the same as &#x60;tokenId&#x60;.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $token_contract Filter by contract address.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter|null $token_token_id Filter by tokenId (for FA1.2 tokens tokenId is always &#x60;\&quot;0\&quot;&#x60;).   Click on the parameter to expand more details. (optional)
@@ -1596,7 +1617,6 @@ class TokensApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $first_time Filter by timestamp (ISO 8601) of the block where the balance was first changed.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $last_level Filter by level of the block where the balance was last seen.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $last_time Filter by timestamp (ISO 8601) of the block where the balance was last changed.   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\CommitmentsGetAllActivationLevelParameter|null $indexed_at (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tokensGetTokenBalancesCount'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -1604,7 +1624,8 @@ class TokensApi
      */
     public function tokensGetTokenBalancesCountAsyncWithHttpInfo(
         ?\Tzkt\Model\AccountsGetBalanceParameter $id = null,
-        ?\Tzkt\Model\AccountsGetDelegateParameter $account = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountAccountParameter $account = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter $entrypoint = null,
         ?\Tzkt\Model\AccountsGetBalanceParameter $token_id = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $token_contract = null,
         ?\Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter $token_token_id = null,
@@ -1615,12 +1636,11 @@ class TokensApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $first_time = null,
         ?\Tzkt\Model\AccountsGetIdParameter $last_level = null,
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $last_time = null,
-        ?\Tzkt\Model\CommitmentsGetAllActivationLevelParameter $indexed_at = null,
         string $contentType = self::contentTypes['tokensGetTokenBalancesCount'][0]
     ): PromiseInterface
     {
         $returnType = 'int';
-        $request = $this->tokensGetTokenBalancesCountRequest($id, $account, $token_id, $token_contract, $token_token_id, $token_standard, $token_metadata, $balance, $first_level, $first_time, $last_level, $last_time, $indexed_at, $contentType);
+        $request = $this->tokensGetTokenBalancesCountRequest($id, $account, $entrypoint, $token_id, $token_contract, $token_token_id, $token_standard, $token_metadata, $balance, $first_level, $first_time, $last_level, $last_time, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1662,7 +1682,8 @@ class TokensApi
      * Create request for operation 'tokensGetTokenBalancesCount'
      *
      * @param  \Tzkt\Model\AccountsGetBalanceParameter|null $id Filter by internal TzKT id.   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $account Filter by account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountAccountParameter|null $account Filter by account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter|null $entrypoint Filter by account address entrypoint.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetBalanceParameter|null $token_id Filter by internal TzKT id. Note, this is not the same as &#x60;tokenId&#x60;.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $token_contract Filter by contract address.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter|null $token_token_id Filter by tokenId (for FA1.2 tokens tokenId is always &#x60;\&quot;0\&quot;&#x60;).   Click on the parameter to expand more details. (optional)
@@ -1673,7 +1694,6 @@ class TokensApi
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $first_time Filter by timestamp (ISO 8601) of the block where the balance was first changed.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $last_level Filter by level of the block where the balance was last seen.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $last_time Filter by timestamp (ISO 8601) of the block where the balance was last changed.   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\CommitmentsGetAllActivationLevelParameter|null $indexed_at (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tokensGetTokenBalancesCount'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -1681,7 +1701,8 @@ class TokensApi
      */
     public function tokensGetTokenBalancesCountRequest(
         ?\Tzkt\Model\AccountsGetBalanceParameter $id = null,
-        ?\Tzkt\Model\AccountsGetDelegateParameter $account = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountAccountParameter $account = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter $entrypoint = null,
         ?\Tzkt\Model\AccountsGetBalanceParameter $token_id = null,
         ?\Tzkt\Model\AccountsGetDelegateParameter $token_contract = null,
         ?\Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter $token_token_id = null,
@@ -1692,7 +1713,6 @@ class TokensApi
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $first_time = null,
         ?\Tzkt\Model\AccountsGetIdParameter $last_level = null,
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $last_time = null,
-        ?\Tzkt\Model\CommitmentsGetAllActivationLevelParameter $indexed_at = null,
         string $contentType = self::contentTypes['tokensGetTokenBalancesCount'][0]
     ): Request
     {
@@ -1731,7 +1751,16 @@ class TokensApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $account,
             'account', // param base name
-            '\Tzkt\Model\AccountParameter', // openApiType
+            '\Tzkt\Model\AccountWithEntrypointParameter', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $entrypoint,
+            'entrypoint', // param base name
+            '\Tzkt\Model\Utf8BytesParameter', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -1826,15 +1855,6 @@ class TokensApi
             true, // explode
             false // required
         ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $indexed_at,
-            'indexedAt', // param base name
-            '\Tzkt\Model\Int32NullParameter', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
 
 
 
@@ -1905,15 +1925,15 @@ class TokensApi
      * @param  \Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter|null $token_token_id Filter by tokenId (for FA1.2 tokens tokenId is always &#x60;\&quot;0\&quot;&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\TokensGetTokensCountStandardParameter|null $token_standard Filter by token standard (&#x60;fa1.2&#x60; or &#x60;fa2&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\BigMapsGetBigMapKeysKeyParameter|null $token_metadata Filter by metadata. Note, this parameter supports the following format: &#x60;token.metadata{.path?}{.mode?}&#x3D;...&#x60;, so you can specify a path to a particular field to filter by, for example: &#x60;?token.metadata.symbol.in&#x3D;kUSD,uUSD&#x60;.   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\BlocksGetAnyofParameter|null $anyof Filter by any of the specified fields (&#x60;from&#x60; or &#x60;to&#x60;). Example: &#x60;anyof.from.to&#x3D;tz1...&#x60; will return transfers where &#x60;from&#x60; OR &#x60;to&#x60; is equal to the specified value. This parameter is useful when you need to get both incoming and outgoing transfers of the account at once.   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $from Filter by sender account address.   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $to Filter by target account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenTransfersCountAnyofParameter|null $anyof Filter by any of the specified fields (&#x60;from&#x60; or &#x60;to&#x60;). Example: &#x60;anyof.from.to&#x3D;tz1...&#x60; will return transfers where &#x60;from&#x60; OR &#x60;to&#x60; is equal to the specified value. This parameter is useful when you need to get both incoming and outgoing transfers of the account at once.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountAccountParameter|null $from Filter by sender account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter|null $from_entrypoint Filter by sender account address entrypoint.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountAccountParameter|null $to Filter by target account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter|null $to_entrypoint Filter by target account address entrypoint.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter|null $amount Filter by amount.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter|null $transaction_id Filter by id of the transaction, caused the token transfer.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter|null $origination_id Filter by id of the origination, caused the token transfer.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter|null $migration_id Filter by id of the migration, caused the token transfer.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals or_cols_and_vals (optional)
-     * @param  \Tzkt\Model\CommitmentsGetAllActivationLevelParameter|null $indexed_at indexed_at (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -1933,15 +1953,15 @@ class TokensApi
         ?\Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter $token_token_id = null,
         ?\Tzkt\Model\TokensGetTokensCountStandardParameter $token_standard = null,
         ?\Tzkt\Model\BigMapsGetBigMapKeysKeyParameter $token_metadata = null,
-        ?\Tzkt\Model\BlocksGetAnyofParameter $anyof = null,
-        ?\Tzkt\Model\AccountsGetDelegateParameter $from = null,
-        ?\Tzkt\Model\AccountsGetDelegateParameter $to = null,
+        ?\Tzkt\Model\TokensGetTokenTransfersCountAnyofParameter $anyof = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountAccountParameter $from = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter $from_entrypoint = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountAccountParameter $to = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter $to_entrypoint = null,
         ?\Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter $amount = null,
         ?\Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter $transaction_id = null,
         ?\Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter $origination_id = null,
         ?\Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter $migration_id = null,
-        ?array $or_cols_and_vals = null,
-        ?\Tzkt\Model\CommitmentsGetAllActivationLevelParameter $indexed_at = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -1949,7 +1969,7 @@ class TokensApi
         string $contentType = self::contentTypes['tokensGetTokenTransfers'][0]
     ): array
     {
-        list($response) = $this->tokensGetTokenTransfersWithHttpInfo($id, $level, $timestamp, $token_id, $token_contract, $token_token_id, $token_standard, $token_metadata, $anyof, $from, $to, $amount, $transaction_id, $origination_id, $migration_id, $or_cols_and_vals, $indexed_at, $sort, $offset, $limit, $select, $contentType);
+        list($response) = $this->tokensGetTokenTransfersWithHttpInfo($id, $level, $timestamp, $token_id, $token_contract, $token_token_id, $token_standard, $token_metadata, $anyof, $from, $from_entrypoint, $to, $to_entrypoint, $amount, $transaction_id, $origination_id, $migration_id, $sort, $offset, $limit, $select, $contentType);
         return $response;
     }
 
@@ -1966,15 +1986,15 @@ class TokensApi
      * @param  \Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter|null $token_token_id Filter by tokenId (for FA1.2 tokens tokenId is always &#x60;\&quot;0\&quot;&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\TokensGetTokensCountStandardParameter|null $token_standard Filter by token standard (&#x60;fa1.2&#x60; or &#x60;fa2&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\BigMapsGetBigMapKeysKeyParameter|null $token_metadata Filter by metadata. Note, this parameter supports the following format: &#x60;token.metadata{.path?}{.mode?}&#x3D;...&#x60;, so you can specify a path to a particular field to filter by, for example: &#x60;?token.metadata.symbol.in&#x3D;kUSD,uUSD&#x60;.   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\BlocksGetAnyofParameter|null $anyof Filter by any of the specified fields (&#x60;from&#x60; or &#x60;to&#x60;). Example: &#x60;anyof.from.to&#x3D;tz1...&#x60; will return transfers where &#x60;from&#x60; OR &#x60;to&#x60; is equal to the specified value. This parameter is useful when you need to get both incoming and outgoing transfers of the account at once.   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $from Filter by sender account address.   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $to Filter by target account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenTransfersCountAnyofParameter|null $anyof Filter by any of the specified fields (&#x60;from&#x60; or &#x60;to&#x60;). Example: &#x60;anyof.from.to&#x3D;tz1...&#x60; will return transfers where &#x60;from&#x60; OR &#x60;to&#x60; is equal to the specified value. This parameter is useful when you need to get both incoming and outgoing transfers of the account at once.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountAccountParameter|null $from Filter by sender account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter|null $from_entrypoint Filter by sender account address entrypoint.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountAccountParameter|null $to Filter by target account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter|null $to_entrypoint Filter by target account address entrypoint.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter|null $amount Filter by amount.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter|null $transaction_id Filter by id of the transaction, caused the token transfer.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter|null $origination_id Filter by id of the origination, caused the token transfer.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter|null $migration_id Filter by id of the migration, caused the token transfer.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
-     * @param  \Tzkt\Model\CommitmentsGetAllActivationLevelParameter|null $indexed_at (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -1994,15 +2014,15 @@ class TokensApi
         ?\Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter $token_token_id = null,
         ?\Tzkt\Model\TokensGetTokensCountStandardParameter $token_standard = null,
         ?\Tzkt\Model\BigMapsGetBigMapKeysKeyParameter $token_metadata = null,
-        ?\Tzkt\Model\BlocksGetAnyofParameter $anyof = null,
-        ?\Tzkt\Model\AccountsGetDelegateParameter $from = null,
-        ?\Tzkt\Model\AccountsGetDelegateParameter $to = null,
+        ?\Tzkt\Model\TokensGetTokenTransfersCountAnyofParameter $anyof = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountAccountParameter $from = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter $from_entrypoint = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountAccountParameter $to = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter $to_entrypoint = null,
         ?\Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter $amount = null,
         ?\Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter $transaction_id = null,
         ?\Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter $origination_id = null,
         ?\Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter $migration_id = null,
-        ?array $or_cols_and_vals = null,
-        ?\Tzkt\Model\CommitmentsGetAllActivationLevelParameter $indexed_at = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -2010,7 +2030,7 @@ class TokensApi
         string $contentType = self::contentTypes['tokensGetTokenTransfers'][0]
     ): array
     {
-        $request = $this->tokensGetTokenTransfersRequest($id, $level, $timestamp, $token_id, $token_contract, $token_token_id, $token_standard, $token_metadata, $anyof, $from, $to, $amount, $transaction_id, $origination_id, $migration_id, $or_cols_and_vals, $indexed_at, $sort, $offset, $limit, $select, $contentType);
+        $request = $this->tokensGetTokenTransfersRequest($id, $level, $timestamp, $token_id, $token_contract, $token_token_id, $token_standard, $token_metadata, $anyof, $from, $from_entrypoint, $to, $to_entrypoint, $amount, $transaction_id, $origination_id, $migration_id, $sort, $offset, $limit, $select, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2134,15 +2154,15 @@ class TokensApi
      * @param  \Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter|null $token_token_id Filter by tokenId (for FA1.2 tokens tokenId is always &#x60;\&quot;0\&quot;&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\TokensGetTokensCountStandardParameter|null $token_standard Filter by token standard (&#x60;fa1.2&#x60; or &#x60;fa2&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\BigMapsGetBigMapKeysKeyParameter|null $token_metadata Filter by metadata. Note, this parameter supports the following format: &#x60;token.metadata{.path?}{.mode?}&#x3D;...&#x60;, so you can specify a path to a particular field to filter by, for example: &#x60;?token.metadata.symbol.in&#x3D;kUSD,uUSD&#x60;.   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\BlocksGetAnyofParameter|null $anyof Filter by any of the specified fields (&#x60;from&#x60; or &#x60;to&#x60;). Example: &#x60;anyof.from.to&#x3D;tz1...&#x60; will return transfers where &#x60;from&#x60; OR &#x60;to&#x60; is equal to the specified value. This parameter is useful when you need to get both incoming and outgoing transfers of the account at once.   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $from Filter by sender account address.   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $to Filter by target account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenTransfersCountAnyofParameter|null $anyof Filter by any of the specified fields (&#x60;from&#x60; or &#x60;to&#x60;). Example: &#x60;anyof.from.to&#x3D;tz1...&#x60; will return transfers where &#x60;from&#x60; OR &#x60;to&#x60; is equal to the specified value. This parameter is useful when you need to get both incoming and outgoing transfers of the account at once.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountAccountParameter|null $from Filter by sender account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter|null $from_entrypoint Filter by sender account address entrypoint.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountAccountParameter|null $to Filter by target account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter|null $to_entrypoint Filter by target account address entrypoint.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter|null $amount Filter by amount.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter|null $transaction_id Filter by id of the transaction, caused the token transfer.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter|null $origination_id Filter by id of the origination, caused the token transfer.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter|null $migration_id Filter by id of the migration, caused the token transfer.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
-     * @param  \Tzkt\Model\CommitmentsGetAllActivationLevelParameter|null $indexed_at (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -2161,15 +2181,15 @@ class TokensApi
         ?\Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter $token_token_id = null,
         ?\Tzkt\Model\TokensGetTokensCountStandardParameter $token_standard = null,
         ?\Tzkt\Model\BigMapsGetBigMapKeysKeyParameter $token_metadata = null,
-        ?\Tzkt\Model\BlocksGetAnyofParameter $anyof = null,
-        ?\Tzkt\Model\AccountsGetDelegateParameter $from = null,
-        ?\Tzkt\Model\AccountsGetDelegateParameter $to = null,
+        ?\Tzkt\Model\TokensGetTokenTransfersCountAnyofParameter $anyof = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountAccountParameter $from = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter $from_entrypoint = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountAccountParameter $to = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter $to_entrypoint = null,
         ?\Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter $amount = null,
         ?\Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter $transaction_id = null,
         ?\Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter $origination_id = null,
         ?\Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter $migration_id = null,
-        ?array $or_cols_and_vals = null,
-        ?\Tzkt\Model\CommitmentsGetAllActivationLevelParameter $indexed_at = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -2177,7 +2197,7 @@ class TokensApi
         string $contentType = self::contentTypes['tokensGetTokenTransfers'][0]
     ): PromiseInterface
     {
-        return $this->tokensGetTokenTransfersAsyncWithHttpInfo($id, $level, $timestamp, $token_id, $token_contract, $token_token_id, $token_standard, $token_metadata, $anyof, $from, $to, $amount, $transaction_id, $origination_id, $migration_id, $or_cols_and_vals, $indexed_at, $sort, $offset, $limit, $select, $contentType)
+        return $this->tokensGetTokenTransfersAsyncWithHttpInfo($id, $level, $timestamp, $token_id, $token_contract, $token_token_id, $token_standard, $token_metadata, $anyof, $from, $from_entrypoint, $to, $to_entrypoint, $amount, $transaction_id, $origination_id, $migration_id, $sort, $offset, $limit, $select, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2198,15 +2218,15 @@ class TokensApi
      * @param  \Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter|null $token_token_id Filter by tokenId (for FA1.2 tokens tokenId is always &#x60;\&quot;0\&quot;&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\TokensGetTokensCountStandardParameter|null $token_standard Filter by token standard (&#x60;fa1.2&#x60; or &#x60;fa2&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\BigMapsGetBigMapKeysKeyParameter|null $token_metadata Filter by metadata. Note, this parameter supports the following format: &#x60;token.metadata{.path?}{.mode?}&#x3D;...&#x60;, so you can specify a path to a particular field to filter by, for example: &#x60;?token.metadata.symbol.in&#x3D;kUSD,uUSD&#x60;.   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\BlocksGetAnyofParameter|null $anyof Filter by any of the specified fields (&#x60;from&#x60; or &#x60;to&#x60;). Example: &#x60;anyof.from.to&#x3D;tz1...&#x60; will return transfers where &#x60;from&#x60; OR &#x60;to&#x60; is equal to the specified value. This parameter is useful when you need to get both incoming and outgoing transfers of the account at once.   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $from Filter by sender account address.   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $to Filter by target account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenTransfersCountAnyofParameter|null $anyof Filter by any of the specified fields (&#x60;from&#x60; or &#x60;to&#x60;). Example: &#x60;anyof.from.to&#x3D;tz1...&#x60; will return transfers where &#x60;from&#x60; OR &#x60;to&#x60; is equal to the specified value. This parameter is useful when you need to get both incoming and outgoing transfers of the account at once.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountAccountParameter|null $from Filter by sender account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter|null $from_entrypoint Filter by sender account address entrypoint.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountAccountParameter|null $to Filter by target account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter|null $to_entrypoint Filter by target account address entrypoint.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter|null $amount Filter by amount.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter|null $transaction_id Filter by id of the transaction, caused the token transfer.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter|null $origination_id Filter by id of the origination, caused the token transfer.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter|null $migration_id Filter by id of the migration, caused the token transfer.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
-     * @param  \Tzkt\Model\CommitmentsGetAllActivationLevelParameter|null $indexed_at (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -2225,15 +2245,15 @@ class TokensApi
         ?\Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter $token_token_id = null,
         ?\Tzkt\Model\TokensGetTokensCountStandardParameter $token_standard = null,
         ?\Tzkt\Model\BigMapsGetBigMapKeysKeyParameter $token_metadata = null,
-        ?\Tzkt\Model\BlocksGetAnyofParameter $anyof = null,
-        ?\Tzkt\Model\AccountsGetDelegateParameter $from = null,
-        ?\Tzkt\Model\AccountsGetDelegateParameter $to = null,
+        ?\Tzkt\Model\TokensGetTokenTransfersCountAnyofParameter $anyof = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountAccountParameter $from = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter $from_entrypoint = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountAccountParameter $to = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter $to_entrypoint = null,
         ?\Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter $amount = null,
         ?\Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter $transaction_id = null,
         ?\Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter $origination_id = null,
         ?\Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter $migration_id = null,
-        ?array $or_cols_and_vals = null,
-        ?\Tzkt\Model\CommitmentsGetAllActivationLevelParameter $indexed_at = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -2242,7 +2262,7 @@ class TokensApi
     ): PromiseInterface
     {
         $returnType = '\Tzkt\Model\TokenTransfer[]';
-        $request = $this->tokensGetTokenTransfersRequest($id, $level, $timestamp, $token_id, $token_contract, $token_token_id, $token_standard, $token_metadata, $anyof, $from, $to, $amount, $transaction_id, $origination_id, $migration_id, $or_cols_and_vals, $indexed_at, $sort, $offset, $limit, $select, $contentType);
+        $request = $this->tokensGetTokenTransfersRequest($id, $level, $timestamp, $token_id, $token_contract, $token_token_id, $token_standard, $token_metadata, $anyof, $from, $from_entrypoint, $to, $to_entrypoint, $amount, $transaction_id, $origination_id, $migration_id, $sort, $offset, $limit, $select, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2291,15 +2311,15 @@ class TokensApi
      * @param  \Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter|null $token_token_id Filter by tokenId (for FA1.2 tokens tokenId is always &#x60;\&quot;0\&quot;&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\TokensGetTokensCountStandardParameter|null $token_standard Filter by token standard (&#x60;fa1.2&#x60; or &#x60;fa2&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\BigMapsGetBigMapKeysKeyParameter|null $token_metadata Filter by metadata. Note, this parameter supports the following format: &#x60;token.metadata{.path?}{.mode?}&#x3D;...&#x60;, so you can specify a path to a particular field to filter by, for example: &#x60;?token.metadata.symbol.in&#x3D;kUSD,uUSD&#x60;.   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\BlocksGetAnyofParameter|null $anyof Filter by any of the specified fields (&#x60;from&#x60; or &#x60;to&#x60;). Example: &#x60;anyof.from.to&#x3D;tz1...&#x60; will return transfers where &#x60;from&#x60; OR &#x60;to&#x60; is equal to the specified value. This parameter is useful when you need to get both incoming and outgoing transfers of the account at once.   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $from Filter by sender account address.   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $to Filter by target account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenTransfersCountAnyofParameter|null $anyof Filter by any of the specified fields (&#x60;from&#x60; or &#x60;to&#x60;). Example: &#x60;anyof.from.to&#x3D;tz1...&#x60; will return transfers where &#x60;from&#x60; OR &#x60;to&#x60; is equal to the specified value. This parameter is useful when you need to get both incoming and outgoing transfers of the account at once.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountAccountParameter|null $from Filter by sender account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter|null $from_entrypoint Filter by sender account address entrypoint.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountAccountParameter|null $to Filter by target account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter|null $to_entrypoint Filter by target account address entrypoint.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter|null $amount Filter by amount.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter|null $transaction_id Filter by id of the transaction, caused the token transfer.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter|null $origination_id Filter by id of the origination, caused the token transfer.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter|null $migration_id Filter by id of the migration, caused the token transfer.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
-     * @param  \Tzkt\Model\CommitmentsGetAllActivationLevelParameter|null $indexed_at (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -2318,15 +2338,15 @@ class TokensApi
         ?\Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter $token_token_id = null,
         ?\Tzkt\Model\TokensGetTokensCountStandardParameter $token_standard = null,
         ?\Tzkt\Model\BigMapsGetBigMapKeysKeyParameter $token_metadata = null,
-        ?\Tzkt\Model\BlocksGetAnyofParameter $anyof = null,
-        ?\Tzkt\Model\AccountsGetDelegateParameter $from = null,
-        ?\Tzkt\Model\AccountsGetDelegateParameter $to = null,
+        ?\Tzkt\Model\TokensGetTokenTransfersCountAnyofParameter $anyof = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountAccountParameter $from = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter $from_entrypoint = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountAccountParameter $to = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter $to_entrypoint = null,
         ?\Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter $amount = null,
         ?\Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter $transaction_id = null,
         ?\Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter $origination_id = null,
         ?\Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter $migration_id = null,
-        ?array $or_cols_and_vals = null,
-        ?\Tzkt\Model\CommitmentsGetAllActivationLevelParameter $indexed_at = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -2446,7 +2466,7 @@ class TokensApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $anyof,
             'anyof', // param base name
-            '\Tzkt\Model\AnyOfParameter', // openApiType
+            '\Tzkt\Model\AnyOfWithEntrypointParameter', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -2455,7 +2475,16 @@ class TokensApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $from,
             'from', // param base name
-            '\Tzkt\Model\AccountParameter', // openApiType
+            '\Tzkt\Model\AccountWithEntrypointParameter', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $from_entrypoint,
+            'fromEntrypoint', // param base name
+            '\Tzkt\Model\Utf8BytesParameter', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -2464,7 +2493,16 @@ class TokensApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $to,
             'to', // param base name
-            '\Tzkt\Model\AccountParameter', // openApiType
+            '\Tzkt\Model\AccountWithEntrypointParameter', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $to_entrypoint,
+            'toEntrypoint', // param base name
+            '\Tzkt\Model\Utf8BytesParameter', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -2501,24 +2539,6 @@ class TokensApi
             $migration_id,
             'migrationId', // param base name
             '\Tzkt\Model\Int64NullParameter', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $or_cols_and_vals,
-            'or.ColsAndVals', // param base name
-            'array', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $indexed_at,
-            'indexedAt', // param base name
-            '\Tzkt\Model\Int32NullParameter', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -2629,15 +2649,15 @@ class TokensApi
      * @param  \Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter|null $token_token_id Filter by tokenId (for FA1.2 tokens tokenId is always &#x60;\&quot;0\&quot;&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\TokensGetTokensCountStandardParameter|null $token_standard Filter by token standard (&#x60;fa1.2&#x60; or &#x60;fa2&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\BigMapsGetBigMapKeysKeyParameter|null $token_metadata Filter by metadata. Note, this parameter supports the following format: &#x60;token.metadata{.path?}{.mode?}&#x3D;...&#x60;, so you can specify a path to a particular field to filter by, for example: &#x60;?token.metadata.symbol.in&#x3D;kUSD,uUSD&#x60;.   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\BlocksGetAnyofParameter|null $anyof Filter by any of the specified fields (&#x60;from&#x60; or &#x60;to&#x60;). Example: &#x60;anyof.from.to&#x3D;tz1...&#x60; will return transfers where &#x60;from&#x60; OR &#x60;to&#x60; is equal to the specified value. This parameter is useful when you need to get both incoming and outgoing transfers of the account at once.   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $from Filter by sender account address.   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $to Filter by target account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenTransfersCountAnyofParameter|null $anyof Filter by any of the specified fields (&#x60;from&#x60; or &#x60;to&#x60;). Example: &#x60;anyof.from.to&#x3D;tz1...&#x60; will return transfers where &#x60;from&#x60; OR &#x60;to&#x60; is equal to the specified value. This parameter is useful when you need to get both incoming and outgoing transfers of the account at once.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountAccountParameter|null $from Filter by sender account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter|null $from_entrypoint Filter by sender account address entrypoint.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountAccountParameter|null $to Filter by target account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter|null $to_entrypoint Filter by target account address entrypoint.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter|null $amount Filter by amount.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter|null $transaction_id Filter by id of the transaction, caused the token transfer.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter|null $origination_id Filter by id of the origination, caused the token transfer.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter|null $migration_id Filter by id of the migration, caused the token transfer.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals or_cols_and_vals (optional)
-     * @param  \Tzkt\Model\CommitmentsGetAllActivationLevelParameter|null $indexed_at indexed_at (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tokensGetTokenTransfersCount'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -2653,19 +2673,19 @@ class TokensApi
         ?\Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter $token_token_id = null,
         ?\Tzkt\Model\TokensGetTokensCountStandardParameter $token_standard = null,
         ?\Tzkt\Model\BigMapsGetBigMapKeysKeyParameter $token_metadata = null,
-        ?\Tzkt\Model\BlocksGetAnyofParameter $anyof = null,
-        ?\Tzkt\Model\AccountsGetDelegateParameter $from = null,
-        ?\Tzkt\Model\AccountsGetDelegateParameter $to = null,
+        ?\Tzkt\Model\TokensGetTokenTransfersCountAnyofParameter $anyof = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountAccountParameter $from = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter $from_entrypoint = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountAccountParameter $to = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter $to_entrypoint = null,
         ?\Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter $amount = null,
         ?\Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter $transaction_id = null,
         ?\Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter $origination_id = null,
         ?\Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter $migration_id = null,
-        ?array $or_cols_and_vals = null,
-        ?\Tzkt\Model\CommitmentsGetAllActivationLevelParameter $indexed_at = null,
         string $contentType = self::contentTypes['tokensGetTokenTransfersCount'][0]
     ): int
     {
-        list($response) = $this->tokensGetTokenTransfersCountWithHttpInfo($id, $level, $timestamp, $token_id, $token_contract, $token_token_id, $token_standard, $token_metadata, $anyof, $from, $to, $amount, $transaction_id, $origination_id, $migration_id, $or_cols_and_vals, $indexed_at, $contentType);
+        list($response) = $this->tokensGetTokenTransfersCountWithHttpInfo($id, $level, $timestamp, $token_id, $token_contract, $token_token_id, $token_standard, $token_metadata, $anyof, $from, $from_entrypoint, $to, $to_entrypoint, $amount, $transaction_id, $origination_id, $migration_id, $contentType);
         return $response;
     }
 
@@ -2682,15 +2702,15 @@ class TokensApi
      * @param  \Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter|null $token_token_id Filter by tokenId (for FA1.2 tokens tokenId is always &#x60;\&quot;0\&quot;&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\TokensGetTokensCountStandardParameter|null $token_standard Filter by token standard (&#x60;fa1.2&#x60; or &#x60;fa2&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\BigMapsGetBigMapKeysKeyParameter|null $token_metadata Filter by metadata. Note, this parameter supports the following format: &#x60;token.metadata{.path?}{.mode?}&#x3D;...&#x60;, so you can specify a path to a particular field to filter by, for example: &#x60;?token.metadata.symbol.in&#x3D;kUSD,uUSD&#x60;.   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\BlocksGetAnyofParameter|null $anyof Filter by any of the specified fields (&#x60;from&#x60; or &#x60;to&#x60;). Example: &#x60;anyof.from.to&#x3D;tz1...&#x60; will return transfers where &#x60;from&#x60; OR &#x60;to&#x60; is equal to the specified value. This parameter is useful when you need to get both incoming and outgoing transfers of the account at once.   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $from Filter by sender account address.   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $to Filter by target account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenTransfersCountAnyofParameter|null $anyof Filter by any of the specified fields (&#x60;from&#x60; or &#x60;to&#x60;). Example: &#x60;anyof.from.to&#x3D;tz1...&#x60; will return transfers where &#x60;from&#x60; OR &#x60;to&#x60; is equal to the specified value. This parameter is useful when you need to get both incoming and outgoing transfers of the account at once.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountAccountParameter|null $from Filter by sender account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter|null $from_entrypoint Filter by sender account address entrypoint.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountAccountParameter|null $to Filter by target account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter|null $to_entrypoint Filter by target account address entrypoint.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter|null $amount Filter by amount.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter|null $transaction_id Filter by id of the transaction, caused the token transfer.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter|null $origination_id Filter by id of the origination, caused the token transfer.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter|null $migration_id Filter by id of the migration, caused the token transfer.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
-     * @param  \Tzkt\Model\CommitmentsGetAllActivationLevelParameter|null $indexed_at (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tokensGetTokenTransfersCount'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -2706,19 +2726,19 @@ class TokensApi
         ?\Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter $token_token_id = null,
         ?\Tzkt\Model\TokensGetTokensCountStandardParameter $token_standard = null,
         ?\Tzkt\Model\BigMapsGetBigMapKeysKeyParameter $token_metadata = null,
-        ?\Tzkt\Model\BlocksGetAnyofParameter $anyof = null,
-        ?\Tzkt\Model\AccountsGetDelegateParameter $from = null,
-        ?\Tzkt\Model\AccountsGetDelegateParameter $to = null,
+        ?\Tzkt\Model\TokensGetTokenTransfersCountAnyofParameter $anyof = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountAccountParameter $from = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter $from_entrypoint = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountAccountParameter $to = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter $to_entrypoint = null,
         ?\Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter $amount = null,
         ?\Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter $transaction_id = null,
         ?\Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter $origination_id = null,
         ?\Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter $migration_id = null,
-        ?array $or_cols_and_vals = null,
-        ?\Tzkt\Model\CommitmentsGetAllActivationLevelParameter $indexed_at = null,
         string $contentType = self::contentTypes['tokensGetTokenTransfersCount'][0]
     ): array
     {
-        $request = $this->tokensGetTokenTransfersCountRequest($id, $level, $timestamp, $token_id, $token_contract, $token_token_id, $token_standard, $token_metadata, $anyof, $from, $to, $amount, $transaction_id, $origination_id, $migration_id, $or_cols_and_vals, $indexed_at, $contentType);
+        $request = $this->tokensGetTokenTransfersCountRequest($id, $level, $timestamp, $token_id, $token_contract, $token_token_id, $token_standard, $token_metadata, $anyof, $from, $from_entrypoint, $to, $to_entrypoint, $amount, $transaction_id, $origination_id, $migration_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2842,15 +2862,15 @@ class TokensApi
      * @param  \Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter|null $token_token_id Filter by tokenId (for FA1.2 tokens tokenId is always &#x60;\&quot;0\&quot;&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\TokensGetTokensCountStandardParameter|null $token_standard Filter by token standard (&#x60;fa1.2&#x60; or &#x60;fa2&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\BigMapsGetBigMapKeysKeyParameter|null $token_metadata Filter by metadata. Note, this parameter supports the following format: &#x60;token.metadata{.path?}{.mode?}&#x3D;...&#x60;, so you can specify a path to a particular field to filter by, for example: &#x60;?token.metadata.symbol.in&#x3D;kUSD,uUSD&#x60;.   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\BlocksGetAnyofParameter|null $anyof Filter by any of the specified fields (&#x60;from&#x60; or &#x60;to&#x60;). Example: &#x60;anyof.from.to&#x3D;tz1...&#x60; will return transfers where &#x60;from&#x60; OR &#x60;to&#x60; is equal to the specified value. This parameter is useful when you need to get both incoming and outgoing transfers of the account at once.   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $from Filter by sender account address.   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $to Filter by target account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenTransfersCountAnyofParameter|null $anyof Filter by any of the specified fields (&#x60;from&#x60; or &#x60;to&#x60;). Example: &#x60;anyof.from.to&#x3D;tz1...&#x60; will return transfers where &#x60;from&#x60; OR &#x60;to&#x60; is equal to the specified value. This parameter is useful when you need to get both incoming and outgoing transfers of the account at once.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountAccountParameter|null $from Filter by sender account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter|null $from_entrypoint Filter by sender account address entrypoint.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountAccountParameter|null $to Filter by target account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter|null $to_entrypoint Filter by target account address entrypoint.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter|null $amount Filter by amount.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter|null $transaction_id Filter by id of the transaction, caused the token transfer.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter|null $origination_id Filter by id of the origination, caused the token transfer.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter|null $migration_id Filter by id of the migration, caused the token transfer.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
-     * @param  \Tzkt\Model\CommitmentsGetAllActivationLevelParameter|null $indexed_at (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tokensGetTokenTransfersCount'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -2865,19 +2885,19 @@ class TokensApi
         ?\Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter $token_token_id = null,
         ?\Tzkt\Model\TokensGetTokensCountStandardParameter $token_standard = null,
         ?\Tzkt\Model\BigMapsGetBigMapKeysKeyParameter $token_metadata = null,
-        ?\Tzkt\Model\BlocksGetAnyofParameter $anyof = null,
-        ?\Tzkt\Model\AccountsGetDelegateParameter $from = null,
-        ?\Tzkt\Model\AccountsGetDelegateParameter $to = null,
+        ?\Tzkt\Model\TokensGetTokenTransfersCountAnyofParameter $anyof = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountAccountParameter $from = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter $from_entrypoint = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountAccountParameter $to = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter $to_entrypoint = null,
         ?\Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter $amount = null,
         ?\Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter $transaction_id = null,
         ?\Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter $origination_id = null,
         ?\Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter $migration_id = null,
-        ?array $or_cols_and_vals = null,
-        ?\Tzkt\Model\CommitmentsGetAllActivationLevelParameter $indexed_at = null,
         string $contentType = self::contentTypes['tokensGetTokenTransfersCount'][0]
     ): PromiseInterface
     {
-        return $this->tokensGetTokenTransfersCountAsyncWithHttpInfo($id, $level, $timestamp, $token_id, $token_contract, $token_token_id, $token_standard, $token_metadata, $anyof, $from, $to, $amount, $transaction_id, $origination_id, $migration_id, $or_cols_and_vals, $indexed_at, $contentType)
+        return $this->tokensGetTokenTransfersCountAsyncWithHttpInfo($id, $level, $timestamp, $token_id, $token_contract, $token_token_id, $token_standard, $token_metadata, $anyof, $from, $from_entrypoint, $to, $to_entrypoint, $amount, $transaction_id, $origination_id, $migration_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2898,15 +2918,15 @@ class TokensApi
      * @param  \Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter|null $token_token_id Filter by tokenId (for FA1.2 tokens tokenId is always &#x60;\&quot;0\&quot;&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\TokensGetTokensCountStandardParameter|null $token_standard Filter by token standard (&#x60;fa1.2&#x60; or &#x60;fa2&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\BigMapsGetBigMapKeysKeyParameter|null $token_metadata Filter by metadata. Note, this parameter supports the following format: &#x60;token.metadata{.path?}{.mode?}&#x3D;...&#x60;, so you can specify a path to a particular field to filter by, for example: &#x60;?token.metadata.symbol.in&#x3D;kUSD,uUSD&#x60;.   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\BlocksGetAnyofParameter|null $anyof Filter by any of the specified fields (&#x60;from&#x60; or &#x60;to&#x60;). Example: &#x60;anyof.from.to&#x3D;tz1...&#x60; will return transfers where &#x60;from&#x60; OR &#x60;to&#x60; is equal to the specified value. This parameter is useful when you need to get both incoming and outgoing transfers of the account at once.   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $from Filter by sender account address.   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $to Filter by target account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenTransfersCountAnyofParameter|null $anyof Filter by any of the specified fields (&#x60;from&#x60; or &#x60;to&#x60;). Example: &#x60;anyof.from.to&#x3D;tz1...&#x60; will return transfers where &#x60;from&#x60; OR &#x60;to&#x60; is equal to the specified value. This parameter is useful when you need to get both incoming and outgoing transfers of the account at once.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountAccountParameter|null $from Filter by sender account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter|null $from_entrypoint Filter by sender account address entrypoint.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountAccountParameter|null $to Filter by target account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter|null $to_entrypoint Filter by target account address entrypoint.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter|null $amount Filter by amount.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter|null $transaction_id Filter by id of the transaction, caused the token transfer.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter|null $origination_id Filter by id of the origination, caused the token transfer.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter|null $migration_id Filter by id of the migration, caused the token transfer.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
-     * @param  \Tzkt\Model\CommitmentsGetAllActivationLevelParameter|null $indexed_at (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tokensGetTokenTransfersCount'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -2921,20 +2941,20 @@ class TokensApi
         ?\Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter $token_token_id = null,
         ?\Tzkt\Model\TokensGetTokensCountStandardParameter $token_standard = null,
         ?\Tzkt\Model\BigMapsGetBigMapKeysKeyParameter $token_metadata = null,
-        ?\Tzkt\Model\BlocksGetAnyofParameter $anyof = null,
-        ?\Tzkt\Model\AccountsGetDelegateParameter $from = null,
-        ?\Tzkt\Model\AccountsGetDelegateParameter $to = null,
+        ?\Tzkt\Model\TokensGetTokenTransfersCountAnyofParameter $anyof = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountAccountParameter $from = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter $from_entrypoint = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountAccountParameter $to = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter $to_entrypoint = null,
         ?\Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter $amount = null,
         ?\Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter $transaction_id = null,
         ?\Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter $origination_id = null,
         ?\Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter $migration_id = null,
-        ?array $or_cols_and_vals = null,
-        ?\Tzkt\Model\CommitmentsGetAllActivationLevelParameter $indexed_at = null,
         string $contentType = self::contentTypes['tokensGetTokenTransfersCount'][0]
     ): PromiseInterface
     {
         $returnType = 'int';
-        $request = $this->tokensGetTokenTransfersCountRequest($id, $level, $timestamp, $token_id, $token_contract, $token_token_id, $token_standard, $token_metadata, $anyof, $from, $to, $amount, $transaction_id, $origination_id, $migration_id, $or_cols_and_vals, $indexed_at, $contentType);
+        $request = $this->tokensGetTokenTransfersCountRequest($id, $level, $timestamp, $token_id, $token_contract, $token_token_id, $token_standard, $token_metadata, $anyof, $from, $from_entrypoint, $to, $to_entrypoint, $amount, $transaction_id, $origination_id, $migration_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2983,15 +3003,15 @@ class TokensApi
      * @param  \Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter|null $token_token_id Filter by tokenId (for FA1.2 tokens tokenId is always &#x60;\&quot;0\&quot;&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\TokensGetTokensCountStandardParameter|null $token_standard Filter by token standard (&#x60;fa1.2&#x60; or &#x60;fa2&#x60;).   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\BigMapsGetBigMapKeysKeyParameter|null $token_metadata Filter by metadata. Note, this parameter supports the following format: &#x60;token.metadata{.path?}{.mode?}&#x3D;...&#x60;, so you can specify a path to a particular field to filter by, for example: &#x60;?token.metadata.symbol.in&#x3D;kUSD,uUSD&#x60;.   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\BlocksGetAnyofParameter|null $anyof Filter by any of the specified fields (&#x60;from&#x60; or &#x60;to&#x60;). Example: &#x60;anyof.from.to&#x3D;tz1...&#x60; will return transfers where &#x60;from&#x60; OR &#x60;to&#x60; is equal to the specified value. This parameter is useful when you need to get both incoming and outgoing transfers of the account at once.   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $from Filter by sender account address.   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\AccountsGetDelegateParameter|null $to Filter by target account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenTransfersCountAnyofParameter|null $anyof Filter by any of the specified fields (&#x60;from&#x60; or &#x60;to&#x60;). Example: &#x60;anyof.from.to&#x3D;tz1...&#x60; will return transfers where &#x60;from&#x60; OR &#x60;to&#x60; is equal to the specified value. This parameter is useful when you need to get both incoming and outgoing transfers of the account at once.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountAccountParameter|null $from Filter by sender account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter|null $from_entrypoint Filter by sender account address entrypoint.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountAccountParameter|null $to Filter by target account address.   Click on the parameter to expand more details. (optional)
+     * @param  \Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter|null $to_entrypoint Filter by target account address entrypoint.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter|null $amount Filter by amount.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter|null $transaction_id Filter by id of the transaction, caused the token transfer.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter|null $origination_id Filter by id of the origination, caused the token transfer.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter|null $migration_id Filter by id of the migration, caused the token transfer.   Click on the parameter to expand more details. (optional)
-     * @param  object[]|null $or_cols_and_vals (optional)
-     * @param  \Tzkt\Model\CommitmentsGetAllActivationLevelParameter|null $indexed_at (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tokensGetTokenTransfersCount'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -3006,15 +3026,15 @@ class TokensApi
         ?\Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter $token_token_id = null,
         ?\Tzkt\Model\TokensGetTokensCountStandardParameter $token_standard = null,
         ?\Tzkt\Model\BigMapsGetBigMapKeysKeyParameter $token_metadata = null,
-        ?\Tzkt\Model\BlocksGetAnyofParameter $anyof = null,
-        ?\Tzkt\Model\AccountsGetDelegateParameter $from = null,
-        ?\Tzkt\Model\AccountsGetDelegateParameter $to = null,
+        ?\Tzkt\Model\TokensGetTokenTransfersCountAnyofParameter $anyof = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountAccountParameter $from = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter $from_entrypoint = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountAccountParameter $to = null,
+        ?\Tzkt\Model\TokensGetTokenBalancesCountEntrypointParameter $to_entrypoint = null,
         ?\Tzkt\Model\TicketsGetTicketBalancesCountBalanceParameter $amount = null,
         ?\Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter $transaction_id = null,
         ?\Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter $origination_id = null,
         ?\Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter $migration_id = null,
-        ?array $or_cols_and_vals = null,
-        ?\Tzkt\Model\CommitmentsGetAllActivationLevelParameter $indexed_at = null,
         string $contentType = self::contentTypes['tokensGetTokenTransfersCount'][0]
     ): Request
     {
@@ -3120,7 +3140,7 @@ class TokensApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $anyof,
             'anyof', // param base name
-            '\Tzkt\Model\AnyOfParameter', // openApiType
+            '\Tzkt\Model\AnyOfWithEntrypointParameter', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -3129,7 +3149,16 @@ class TokensApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $from,
             'from', // param base name
-            '\Tzkt\Model\AccountParameter', // openApiType
+            '\Tzkt\Model\AccountWithEntrypointParameter', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $from_entrypoint,
+            'fromEntrypoint', // param base name
+            '\Tzkt\Model\Utf8BytesParameter', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -3138,7 +3167,16 @@ class TokensApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $to,
             'to', // param base name
-            '\Tzkt\Model\AccountParameter', // openApiType
+            '\Tzkt\Model\AccountWithEntrypointParameter', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $to_entrypoint,
+            'toEntrypoint', // param base name
+            '\Tzkt\Model\Utf8BytesParameter', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -3175,24 +3213,6 @@ class TokensApi
             $migration_id,
             'migrationId', // param base name
             '\Tzkt\Model\Int64NullParameter', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $or_cols_and_vals,
-            'or.ColsAndVals', // param base name
-            'array', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $indexed_at,
-            'indexedAt', // param base name
-            '\Tzkt\Model\Int32NullParameter', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -3273,7 +3293,6 @@ class TokensApi
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $last_level Filter by level of the block where the token was last seen.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $last_time Filter by timestamp (ISO 8601) of the block where the token was last seen.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\BigMapsGetBigMapKeysKeyParameter|null $metadata Filter by metadata.   Note, this parameter supports the following format: &#x60;metadata{.path?}{.mode?}&#x3D;...&#x60;, so you can specify a path to a particular field to filter by (for example, &#x60;?metadata.symbol.in&#x3D;kUSD,uUSD&#x60;).   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\CommitmentsGetAllActivationLevelParameter|null $indexed_at indexed_at (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -3299,7 +3318,6 @@ class TokensApi
         ?\Tzkt\Model\AccountsGetIdParameter $last_level = null,
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $last_time = null,
         ?\Tzkt\Model\BigMapsGetBigMapKeysKeyParameter $metadata = null,
-        ?\Tzkt\Model\CommitmentsGetAllActivationLevelParameter $indexed_at = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -3307,7 +3325,7 @@ class TokensApi
         string $contentType = self::contentTypes['tokensGetTokens'][0]
     ): array
     {
-        list($response) = $this->tokensGetTokensWithHttpInfo($id, $contract, $token_id, $global_id, $standard, $total_minted, $total_burned, $total_supply, $first_minter, $first_level, $first_time, $last_level, $last_time, $metadata, $indexed_at, $sort, $offset, $limit, $select, $contentType);
+        list($response) = $this->tokensGetTokensWithHttpInfo($id, $contract, $token_id, $global_id, $standard, $total_minted, $total_burned, $total_supply, $first_minter, $first_level, $first_time, $last_level, $last_time, $metadata, $sort, $offset, $limit, $select, $contentType);
         return $response;
     }
 
@@ -3330,7 +3348,6 @@ class TokensApi
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $last_level Filter by level of the block where the token was last seen.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $last_time Filter by timestamp (ISO 8601) of the block where the token was last seen.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\BigMapsGetBigMapKeysKeyParameter|null $metadata Filter by metadata.   Note, this parameter supports the following format: &#x60;metadata{.path?}{.mode?}&#x3D;...&#x60;, so you can specify a path to a particular field to filter by (for example, &#x60;?metadata.symbol.in&#x3D;kUSD,uUSD&#x60;).   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\CommitmentsGetAllActivationLevelParameter|null $indexed_at (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -3356,7 +3373,6 @@ class TokensApi
         ?\Tzkt\Model\AccountsGetIdParameter $last_level = null,
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $last_time = null,
         ?\Tzkt\Model\BigMapsGetBigMapKeysKeyParameter $metadata = null,
-        ?\Tzkt\Model\CommitmentsGetAllActivationLevelParameter $indexed_at = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -3364,7 +3380,7 @@ class TokensApi
         string $contentType = self::contentTypes['tokensGetTokens'][0]
     ): array
     {
-        $request = $this->tokensGetTokensRequest($id, $contract, $token_id, $global_id, $standard, $total_minted, $total_burned, $total_supply, $first_minter, $first_level, $first_time, $last_level, $last_time, $metadata, $indexed_at, $sort, $offset, $limit, $select, $contentType);
+        $request = $this->tokensGetTokensRequest($id, $contract, $token_id, $global_id, $standard, $total_minted, $total_burned, $total_supply, $first_minter, $first_level, $first_time, $last_level, $last_time, $metadata, $sort, $offset, $limit, $select, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3494,7 +3510,6 @@ class TokensApi
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $last_level Filter by level of the block where the token was last seen.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $last_time Filter by timestamp (ISO 8601) of the block where the token was last seen.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\BigMapsGetBigMapKeysKeyParameter|null $metadata Filter by metadata.   Note, this parameter supports the following format: &#x60;metadata{.path?}{.mode?}&#x3D;...&#x60;, so you can specify a path to a particular field to filter by (for example, &#x60;?metadata.symbol.in&#x3D;kUSD,uUSD&#x60;).   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\CommitmentsGetAllActivationLevelParameter|null $indexed_at (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -3519,7 +3534,6 @@ class TokensApi
         ?\Tzkt\Model\AccountsGetIdParameter $last_level = null,
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $last_time = null,
         ?\Tzkt\Model\BigMapsGetBigMapKeysKeyParameter $metadata = null,
-        ?\Tzkt\Model\CommitmentsGetAllActivationLevelParameter $indexed_at = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -3527,7 +3541,7 @@ class TokensApi
         string $contentType = self::contentTypes['tokensGetTokens'][0]
     ): PromiseInterface
     {
-        return $this->tokensGetTokensAsyncWithHttpInfo($id, $contract, $token_id, $global_id, $standard, $total_minted, $total_burned, $total_supply, $first_minter, $first_level, $first_time, $last_level, $last_time, $metadata, $indexed_at, $sort, $offset, $limit, $select, $contentType)
+        return $this->tokensGetTokensAsyncWithHttpInfo($id, $contract, $token_id, $global_id, $standard, $total_minted, $total_burned, $total_supply, $first_minter, $first_level, $first_time, $last_level, $last_time, $metadata, $sort, $offset, $limit, $select, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3554,7 +3568,6 @@ class TokensApi
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $last_level Filter by level of the block where the token was last seen.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $last_time Filter by timestamp (ISO 8601) of the block where the token was last seen.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\BigMapsGetBigMapKeysKeyParameter|null $metadata Filter by metadata.   Note, this parameter supports the following format: &#x60;metadata{.path?}{.mode?}&#x3D;...&#x60;, so you can specify a path to a particular field to filter by (for example, &#x60;?metadata.symbol.in&#x3D;kUSD,uUSD&#x60;).   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\CommitmentsGetAllActivationLevelParameter|null $indexed_at (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -3579,7 +3592,6 @@ class TokensApi
         ?\Tzkt\Model\AccountsGetIdParameter $last_level = null,
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $last_time = null,
         ?\Tzkt\Model\BigMapsGetBigMapKeysKeyParameter $metadata = null,
-        ?\Tzkt\Model\CommitmentsGetAllActivationLevelParameter $indexed_at = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -3588,7 +3600,7 @@ class TokensApi
     ): PromiseInterface
     {
         $returnType = '\Tzkt\Model\Token[]';
-        $request = $this->tokensGetTokensRequest($id, $contract, $token_id, $global_id, $standard, $total_minted, $total_burned, $total_supply, $first_minter, $first_level, $first_time, $last_level, $last_time, $metadata, $indexed_at, $sort, $offset, $limit, $select, $contentType);
+        $request = $this->tokensGetTokensRequest($id, $contract, $token_id, $global_id, $standard, $total_minted, $total_burned, $total_supply, $first_minter, $first_level, $first_time, $last_level, $last_time, $metadata, $sort, $offset, $limit, $select, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3643,7 +3655,6 @@ class TokensApi
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $last_level Filter by level of the block where the token was last seen.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $last_time Filter by timestamp (ISO 8601) of the block where the token was last seen.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\BigMapsGetBigMapKeysKeyParameter|null $metadata Filter by metadata.   Note, this parameter supports the following format: &#x60;metadata{.path?}{.mode?}&#x3D;...&#x60;, so you can specify a path to a particular field to filter by (for example, &#x60;?metadata.symbol.in&#x3D;kUSD,uUSD&#x60;).   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\CommitmentsGetAllActivationLevelParameter|null $indexed_at (optional)
      * @param  \Tzkt\Model\AccountsGetSortParameter|null $sort Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetOffsetParameter|null $offset Specifies which or how many items should be skipped.   Click on the parameter to expand more details. (optional)
      * @param  int|null $limit Maximum number of items to return. (optional)
@@ -3668,7 +3679,6 @@ class TokensApi
         ?\Tzkt\Model\AccountsGetIdParameter $last_level = null,
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $last_time = null,
         ?\Tzkt\Model\BigMapsGetBigMapKeysKeyParameter $metadata = null,
-        ?\Tzkt\Model\CommitmentsGetAllActivationLevelParameter $indexed_at = null,
         ?\Tzkt\Model\AccountsGetSortParameter $sort = null,
         ?\Tzkt\Model\AccountsGetOffsetParameter $offset = null,
         ?int $limit = null,
@@ -3676,7 +3686,6 @@ class TokensApi
         string $contentType = self::contentTypes['tokensGetTokens'][0]
     ): Request
     {
-
 
 
 
@@ -3838,15 +3847,6 @@ class TokensApi
         ) ?? []);
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $indexed_at,
-            'indexedAt', // param base name
-            '\Tzkt\Model\Int32NullParameter', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $sort,
             'sort', // param base name
             '\Tzkt\Model\SortParameter', // openApiType
@@ -3957,7 +3957,6 @@ class TokensApi
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $last_level Filter by level of the block where the token was last seen.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $last_time Filter by timestamp (ISO 8601) of the block where the token was last seen.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\BigMapsGetBigMapKeysKeyParameter|null $metadata Filter by metadata.   Note, this parameter supports the following format: &#x60;metadata{.path?}{.mode?}&#x3D;...&#x60;, so you can specify a path to a particular field to filter by (for example, &#x60;?metadata.symbol.in&#x3D;kUSD,uUSD&#x60;).   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\CommitmentsGetAllActivationLevelParameter|null $indexed_at indexed_at (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tokensGetTokensCount'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -3979,11 +3978,10 @@ class TokensApi
         ?\Tzkt\Model\AccountsGetIdParameter $last_level = null,
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $last_time = null,
         ?\Tzkt\Model\BigMapsGetBigMapKeysKeyParameter $metadata = null,
-        ?\Tzkt\Model\CommitmentsGetAllActivationLevelParameter $indexed_at = null,
         string $contentType = self::contentTypes['tokensGetTokensCount'][0]
     ): int
     {
-        list($response) = $this->tokensGetTokensCountWithHttpInfo($id, $contract, $token_id, $global_id, $standard, $total_minted, $total_burned, $total_supply, $first_minter, $first_level, $first_time, $last_level, $last_time, $metadata, $indexed_at, $contentType);
+        list($response) = $this->tokensGetTokensCountWithHttpInfo($id, $contract, $token_id, $global_id, $standard, $total_minted, $total_burned, $total_supply, $first_minter, $first_level, $first_time, $last_level, $last_time, $metadata, $contentType);
         return $response;
     }
 
@@ -4006,7 +4004,6 @@ class TokensApi
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $last_level Filter by level of the block where the token was last seen.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $last_time Filter by timestamp (ISO 8601) of the block where the token was last seen.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\BigMapsGetBigMapKeysKeyParameter|null $metadata Filter by metadata.   Note, this parameter supports the following format: &#x60;metadata{.path?}{.mode?}&#x3D;...&#x60;, so you can specify a path to a particular field to filter by (for example, &#x60;?metadata.symbol.in&#x3D;kUSD,uUSD&#x60;).   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\CommitmentsGetAllActivationLevelParameter|null $indexed_at (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tokensGetTokensCount'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -4028,11 +4025,10 @@ class TokensApi
         ?\Tzkt\Model\AccountsGetIdParameter $last_level = null,
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $last_time = null,
         ?\Tzkt\Model\BigMapsGetBigMapKeysKeyParameter $metadata = null,
-        ?\Tzkt\Model\CommitmentsGetAllActivationLevelParameter $indexed_at = null,
         string $contentType = self::contentTypes['tokensGetTokensCount'][0]
     ): array
     {
-        $request = $this->tokensGetTokensCountRequest($id, $contract, $token_id, $global_id, $standard, $total_minted, $total_burned, $total_supply, $first_minter, $first_level, $first_time, $last_level, $last_time, $metadata, $indexed_at, $contentType);
+        $request = $this->tokensGetTokensCountRequest($id, $contract, $token_id, $global_id, $standard, $total_minted, $total_burned, $total_supply, $first_minter, $first_level, $first_time, $last_level, $last_time, $metadata, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4162,7 +4158,6 @@ class TokensApi
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $last_level Filter by level of the block where the token was last seen.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $last_time Filter by timestamp (ISO 8601) of the block where the token was last seen.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\BigMapsGetBigMapKeysKeyParameter|null $metadata Filter by metadata.   Note, this parameter supports the following format: &#x60;metadata{.path?}{.mode?}&#x3D;...&#x60;, so you can specify a path to a particular field to filter by (for example, &#x60;?metadata.symbol.in&#x3D;kUSD,uUSD&#x60;).   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\CommitmentsGetAllActivationLevelParameter|null $indexed_at (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tokensGetTokensCount'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -4183,11 +4178,10 @@ class TokensApi
         ?\Tzkt\Model\AccountsGetIdParameter $last_level = null,
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $last_time = null,
         ?\Tzkt\Model\BigMapsGetBigMapKeysKeyParameter $metadata = null,
-        ?\Tzkt\Model\CommitmentsGetAllActivationLevelParameter $indexed_at = null,
         string $contentType = self::contentTypes['tokensGetTokensCount'][0]
     ): PromiseInterface
     {
-        return $this->tokensGetTokensCountAsyncWithHttpInfo($id, $contract, $token_id, $global_id, $standard, $total_minted, $total_burned, $total_supply, $first_minter, $first_level, $first_time, $last_level, $last_time, $metadata, $indexed_at, $contentType)
+        return $this->tokensGetTokensCountAsyncWithHttpInfo($id, $contract, $token_id, $global_id, $standard, $total_minted, $total_burned, $total_supply, $first_minter, $first_level, $first_time, $last_level, $last_time, $metadata, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4214,7 +4208,6 @@ class TokensApi
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $last_level Filter by level of the block where the token was last seen.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $last_time Filter by timestamp (ISO 8601) of the block where the token was last seen.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\BigMapsGetBigMapKeysKeyParameter|null $metadata Filter by metadata.   Note, this parameter supports the following format: &#x60;metadata{.path?}{.mode?}&#x3D;...&#x60;, so you can specify a path to a particular field to filter by (for example, &#x60;?metadata.symbol.in&#x3D;kUSD,uUSD&#x60;).   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\CommitmentsGetAllActivationLevelParameter|null $indexed_at (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tokensGetTokensCount'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -4235,12 +4228,11 @@ class TokensApi
         ?\Tzkt\Model\AccountsGetIdParameter $last_level = null,
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $last_time = null,
         ?\Tzkt\Model\BigMapsGetBigMapKeysKeyParameter $metadata = null,
-        ?\Tzkt\Model\CommitmentsGetAllActivationLevelParameter $indexed_at = null,
         string $contentType = self::contentTypes['tokensGetTokensCount'][0]
     ): PromiseInterface
     {
         $returnType = 'int';
-        $request = $this->tokensGetTokensCountRequest($id, $contract, $token_id, $global_id, $standard, $total_minted, $total_burned, $total_supply, $first_minter, $first_level, $first_time, $last_level, $last_time, $metadata, $indexed_at, $contentType);
+        $request = $this->tokensGetTokensCountRequest($id, $contract, $token_id, $global_id, $standard, $total_minted, $total_burned, $total_supply, $first_minter, $first_level, $first_time, $last_level, $last_time, $metadata, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4295,7 +4287,6 @@ class TokensApi
      * @param  \Tzkt\Model\AccountsGetIdParameter|null $last_level Filter by level of the block where the token was last seen.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\AccountsGetActivityTimestampParameter|null $last_time Filter by timestamp (ISO 8601) of the block where the token was last seen.   Click on the parameter to expand more details. (optional)
      * @param  \Tzkt\Model\BigMapsGetBigMapKeysKeyParameter|null $metadata Filter by metadata.   Note, this parameter supports the following format: &#x60;metadata{.path?}{.mode?}&#x3D;...&#x60;, so you can specify a path to a particular field to filter by (for example, &#x60;?metadata.symbol.in&#x3D;kUSD,uUSD&#x60;).   Click on the parameter to expand more details. (optional)
-     * @param  \Tzkt\Model\CommitmentsGetAllActivationLevelParameter|null $indexed_at (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tokensGetTokensCount'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -4316,11 +4307,9 @@ class TokensApi
         ?\Tzkt\Model\AccountsGetIdParameter $last_level = null,
         ?\Tzkt\Model\AccountsGetActivityTimestampParameter $last_time = null,
         ?\Tzkt\Model\BigMapsGetBigMapKeysKeyParameter $metadata = null,
-        ?\Tzkt\Model\CommitmentsGetAllActivationLevelParameter $indexed_at = null,
         string $contentType = self::contentTypes['tokensGetTokensCount'][0]
     ): Request
     {
-
 
 
 
@@ -4466,15 +4455,6 @@ class TokensApi
             $metadata,
             'metadata', // param base name
             '\Tzkt\Model\JsonParameter', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $indexed_at,
-            'indexedAt', // param base name
-            '\Tzkt\Model\Int32NullParameter', // openApiType
             'form', // style
             true, // explode
             false // required

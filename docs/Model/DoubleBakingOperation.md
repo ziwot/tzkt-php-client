@@ -8,13 +8,13 @@ Name | Type | Description | Notes
 **id** | **int** | Unique ID of the operation, stored in the TzKT indexer database | [optional]
 **level** | **int** | Height of the block from the genesis block, in which the operation was included | [optional]
 **timestamp** | **\DateTime** | Datetime of the block, in which the operation was included (ISO 8601, e.g. &#x60;2020-02-20T02:40:57Z&#x60;) | [optional]
-**block** | **string** | Hash of the block, in which the operation was included | [optional]
-**hash** | **string** | Hash of the operation | [optional]
+**block** | **string** | Hash of the block, in which the operation was included |
+**hash** | **string** | Hash of the operation |
 **accused_level** | **int** | Height of the block from the genesis, which was double baked | [optional]
 **slashed_level** | **int** | Height of the block from the genesis, at which the offender was slashed | [optional]
-**accuser** | [**\Tzkt\Model\DoubleBakingOperationAllOfAccuser**](DoubleBakingOperationAllOfAccuser.md) |  | [optional]
+**accuser** | [**\Tzkt\Model\DoubleBakingOperationAllOfAccuser**](DoubleBakingOperationAllOfAccuser.md) |  |
 **reward** | **int** | Reward of the baker, produced the block, in which the accusation was included | [optional]
-**offender** | [**\Tzkt\Model\DoubleBakingOperationAllOfOffender**](DoubleBakingOperationAllOfOffender.md) |  | [optional]
+**offender** | [**\Tzkt\Model\DoubleBakingOperationAllOfOffender**](DoubleBakingOperationAllOfOffender.md) |  |
 **lost_staked** | **int** | Amount slashed from baker&#39;s own staked balance | [optional]
 **lost_unstaked** | **int** | Amount slashed from baker&#39;s own unstaked balance | [optional]
 **lost_external_staked** | **int** | Amount slashed from baker&#39;s external staked balance | [optional]

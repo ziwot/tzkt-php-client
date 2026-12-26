@@ -20,9 +20,9 @@ Name | Type | Description | Notes
 **minimal_stake** | **int** | Required number of tokens to get 1 roll (micro tez) | [optional]
 **minimal_frozen_stake** | **int** | Required number of tokens to be frozen by bakers (micro tez) | [optional]
 **block_deposit** | **int** | Security deposit for baking (producing) a block (micro tez) | [optional]
-**block_reward** | **int[]** | Reward for baking (producing) a block (micro tez) | [optional]
+**block_reward** | **int[]** | Reward for baking (producing) a block (micro tez) |
 **attestation_deposit** | **int** | Security deposit for sending an attestation operation (micro tez) | [optional]
-**attestation_reward** | **int[]** | Reward for sending an attestation operation (micro tez) | [optional]
+**attestation_reward** | **int[]** | Reward for sending an attestation operation (micro tez) |
 **origination_size** | **int** | Initial storage size of an originated (created) account (bytes) | [optional]
 **byte_cost** | **int** | Cost of one storage byte in the blockchain (micro tez) | [optional]
 **proposal_quorum** | **float** | Percentage of the total number of voting power required to select a proposal on the proposal period | [optional]

@@ -583,7 +583,7 @@ No authorization required
 ## `operationsGetAttestations()`
 
 ```php
-operationsGetAttestations($delegate, $level, $timestamp, $select, $sort, $offset, $limit, $quote): \Tzkt\Model\AttestationOperation[]
+operationsGetAttestations($delegate, $id, $level, $timestamp, $select, $sort, $offset, $limit, $quote): \Tzkt\Model\AttestationOperation[]
 ```
 
 Get attestations
@@ -604,6 +604,7 @@ $apiInstance = new Tzkt\Api\OperationsApi(
     new GuzzleHttp\Client()
 );
 $delegate = new \Tzkt\Model\\Tzkt\Model\AccountsGetDelegateParameter(); // \Tzkt\Model\AccountsGetDelegateParameter | Filters attestations by delegate. Allowed fields for `.eqx` mode: none.
+$id = new \Tzkt\Model\\Tzkt\Model\AccountsGetBalanceParameter(); // \Tzkt\Model\AccountsGetBalanceParameter | Filters operations by internal TzKT id.
 $level = new \Tzkt\Model\\Tzkt\Model\AccountsGetIdParameter(); // \Tzkt\Model\AccountsGetIdParameter | Filters attestations by level.
 $timestamp = new \Tzkt\Model\\Tzkt\Model\AccountsGetActivityTimestampParameter(); // \Tzkt\Model\AccountsGetActivityTimestampParameter | Filters attestations by timestamp.
 $select = new \Tzkt\Model\\Tzkt\Model\AccountsGetSelectParameter(); // \Tzkt\Model\AccountsGetSelectParameter | Specify comma-separated list of fields to include into response or leave it undefined to return full object. If you select single field, response will be an array of values in both `.fields` and `.values` modes.
@@ -613,7 +614,7 @@ $limit = 100; // int | Maximum number of items to return
 $quote = new \Tzkt\Model\\Tzkt\Model\AccountsGetActivityQuoteParameter(); // \Tzkt\Model\AccountsGetActivityQuoteParameter | Comma-separated list of ticker symbols to inject historical prices into response
 
 try {
-    $result = $apiInstance->operationsGetAttestations($delegate, $level, $timestamp, $select, $sort, $offset, $limit, $quote);
+    $result = $apiInstance->operationsGetAttestations($delegate, $id, $level, $timestamp, $select, $sort, $offset, $limit, $quote);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OperationsApi->operationsGetAttestations: ', $e->getMessage(), PHP_EOL;
@@ -625,6 +626,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **delegate** | [**\Tzkt\Model\AccountsGetDelegateParameter**](../Model/.md)| Filters attestations by delegate. Allowed fields for &#x60;.eqx&#x60; mode: none. | [optional] |
+| **id** | [**\Tzkt\Model\AccountsGetBalanceParameter**](../Model/.md)| Filters operations by internal TzKT id. | [optional] |
 | **level** | [**\Tzkt\Model\AccountsGetIdParameter**](../Model/.md)| Filters attestations by level. | [optional] |
 | **timestamp** | [**\Tzkt\Model\AccountsGetActivityTimestampParameter**](../Model/.md)| Filters attestations by timestamp. | [optional] |
 | **select** | [**\Tzkt\Model\AccountsGetSelectParameter**](../Model/.md)| Specify comma-separated list of fields to include into response or leave it undefined to return full object. If you select single field, response will be an array of values in both &#x60;.fields&#x60; and &#x60;.values&#x60; modes. | [optional] |
@@ -711,7 +713,7 @@ No authorization required
 ## `operationsGetAutostakingOps()`
 
 ```php
-operationsGetAutostakingOps($id, $level, $timestamp, $baker, $action, $amount, $staking_updates_count, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote): \Tzkt\Model\AutostakingOperation[]
+operationsGetAutostakingOps($id, $level, $timestamp, $baker, $action, $amount, $staking_updates_count, $sort, $offset, $limit, $select, $quote): \Tzkt\Model\AutostakingOperation[]
 ```
 
 Get autostaking ops
@@ -738,7 +740,6 @@ $baker = new \Tzkt\Model\\Tzkt\Model\AccountsGetDelegateParameter(); // \Tzkt\Mo
 $action = new \Tzkt\Model\\Tzkt\Model\OperationsGetStakingOpsActionParameter(); // \Tzkt\Model\OperationsGetStakingOpsActionParameter | Filter by autostaking action.   Click on the parameter to expand more details.
 $amount = new \Tzkt\Model\\Tzkt\Model\AccountsGetBalanceParameter(); // \Tzkt\Model\AccountsGetBalanceParameter | Filter by amount.   Click on the parameter to expand more details.
 $staking_updates_count = new \Tzkt\Model\\Tzkt\Model\AccountsGetIdParameter(); // \Tzkt\Model\AccountsGetIdParameter | Filter by number of staking updates.   Click on the parameter to expand more details.
-$or_cols_and_vals = array(new \stdClass); // object[]
 $sort = new \Tzkt\Model\\Tzkt\Model\AccountsGetSortParameter(); // \Tzkt\Model\AccountsGetSortParameter | Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details.
 $offset = new \Tzkt\Model\\Tzkt\Model\AccountsGetOffsetParameter(); // \Tzkt\Model\AccountsGetOffsetParameter | Specifies which or how many items should be skipped.   Click on the parameter to expand more details.
 $limit = 56; // int | Maximum number of items to return.
@@ -746,7 +747,7 @@ $select = new \Tzkt\Model\\Tzkt\Model\BigMapsGetBigMapKeysSelectParameter(); // 
 $quote = new \Tzkt\Model\\Tzkt\Model\AccountsGetActivityQuoteParameter(); // \Tzkt\Model\AccountsGetActivityQuoteParameter | Comma-separated list of ticker symbols to inject historical prices into response
 
 try {
-    $result = $apiInstance->operationsGetAutostakingOps($id, $level, $timestamp, $baker, $action, $amount, $staking_updates_count, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote);
+    $result = $apiInstance->operationsGetAutostakingOps($id, $level, $timestamp, $baker, $action, $amount, $staking_updates_count, $sort, $offset, $limit, $select, $quote);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OperationsApi->operationsGetAutostakingOps: ', $e->getMessage(), PHP_EOL;
@@ -764,7 +765,6 @@ try {
 | **action** | [**\Tzkt\Model\OperationsGetStakingOpsActionParameter**](../Model/.md)| Filter by autostaking action.   Click on the parameter to expand more details. | [optional] |
 | **amount** | [**\Tzkt\Model\AccountsGetBalanceParameter**](../Model/.md)| Filter by amount.   Click on the parameter to expand more details. | [optional] |
 | **staking_updates_count** | [**\Tzkt\Model\AccountsGetIdParameter**](../Model/.md)| Filter by number of staking updates.   Click on the parameter to expand more details. | [optional] |
-| **or_cols_and_vals** | [**object[]**](../Model/object.md)|  | [optional] |
 | **sort** | [**\Tzkt\Model\AccountsGetSortParameter**](../Model/.md)| Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. | [optional] |
 | **offset** | [**\Tzkt\Model\AccountsGetOffsetParameter**](../Model/.md)| Specifies which or how many items should be skipped.   Click on the parameter to expand more details. | [optional] |
 | **limit** | **int**| Maximum number of items to return. | [optional] |
@@ -791,7 +791,7 @@ No authorization required
 ## `operationsGetAutostakingOpsCount()`
 
 ```php
-operationsGetAutostakingOpsCount($id, $level, $timestamp, $baker, $action, $amount, $staking_updates_count, $or_cols_and_vals): int
+operationsGetAutostakingOpsCount($id, $level, $timestamp, $baker, $action, $amount, $staking_updates_count): int
 ```
 
 Get autostaking ops count
@@ -818,10 +818,9 @@ $baker = new \Tzkt\Model\\Tzkt\Model\AccountsGetDelegateParameter(); // \Tzkt\Mo
 $action = new \Tzkt\Model\\Tzkt\Model\OperationsGetStakingOpsActionParameter(); // \Tzkt\Model\OperationsGetStakingOpsActionParameter | Filter by autostaking action.   Click on the parameter to expand more details.
 $amount = new \Tzkt\Model\\Tzkt\Model\AccountsGetBalanceParameter(); // \Tzkt\Model\AccountsGetBalanceParameter | Filter by amount.   Click on the parameter to expand more details.
 $staking_updates_count = new \Tzkt\Model\\Tzkt\Model\AccountsGetIdParameter(); // \Tzkt\Model\AccountsGetIdParameter | Filter by number of staking updates.   Click on the parameter to expand more details.
-$or_cols_and_vals = array(new \stdClass); // object[]
 
 try {
-    $result = $apiInstance->operationsGetAutostakingOpsCount($id, $level, $timestamp, $baker, $action, $amount, $staking_updates_count, $or_cols_and_vals);
+    $result = $apiInstance->operationsGetAutostakingOpsCount($id, $level, $timestamp, $baker, $action, $amount, $staking_updates_count);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OperationsApi->operationsGetAutostakingOpsCount: ', $e->getMessage(), PHP_EOL;
@@ -839,7 +838,6 @@ try {
 | **action** | [**\Tzkt\Model\OperationsGetStakingOpsActionParameter**](../Model/.md)| Filter by autostaking action.   Click on the parameter to expand more details. | [optional] |
 | **amount** | [**\Tzkt\Model\AccountsGetBalanceParameter**](../Model/.md)| Filter by amount.   Click on the parameter to expand more details. | [optional] |
 | **staking_updates_count** | [**\Tzkt\Model\AccountsGetIdParameter**](../Model/.md)| Filter by number of staking updates.   Click on the parameter to expand more details. | [optional] |
-| **or_cols_and_vals** | [**object[]**](../Model/object.md)|  | [optional] |
 
 ### Return type
 
@@ -1813,7 +1811,7 @@ No authorization required
 ## `operationsGetDalPublishCommitmentOps()`
 
 ```php
-operationsGetDalPublishCommitmentOps($id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote): \Tzkt\Model\DalPublishCommitmentOperation[]
+operationsGetDalPublishCommitmentOps($id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote): \Tzkt\Model\DalPublishCommitmentOperation[]
 ```
 
 Get dal_publish_commitment ops
@@ -1840,7 +1838,6 @@ $level = new \Tzkt\Model\\Tzkt\Model\AccountsGetIdParameter(); // \Tzkt\Model\Ac
 $timestamp = new \Tzkt\Model\\Tzkt\Model\AccountsGetActivityTimestampParameter(); // \Tzkt\Model\AccountsGetActivityTimestampParameter | Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details.
 $status = new \Tzkt\Model\\Tzkt\Model\OperationsGetDelegationsStatusParameter(); // \Tzkt\Model\OperationsGetDelegationsStatusParameter | Filter by operation status (`applied`, `failed`, `backtracked`, `skipped`).   Click on the parameter to expand more details.
 $sender = new \Tzkt\Model\\Tzkt\Model\AccountsGetDelegateParameter(); // \Tzkt\Model\AccountsGetDelegateParameter | Filter by operation sender address.   Click on the parameter to expand more details.
-$or_cols_and_vals = array(new \stdClass); // object[]
 $sort = new \Tzkt\Model\\Tzkt\Model\AccountsGetSortParameter(); // \Tzkt\Model\AccountsGetSortParameter | Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details.
 $offset = new \Tzkt\Model\\Tzkt\Model\AccountsGetOffsetParameter(); // \Tzkt\Model\AccountsGetOffsetParameter | Specifies which or how many items should be skipped.   Click on the parameter to expand more details.
 $limit = 56; // int | Maximum number of items to return.
@@ -1848,7 +1845,7 @@ $select = new \Tzkt\Model\\Tzkt\Model\BigMapsGetBigMapKeysSelectParameter(); // 
 $quote = new \Tzkt\Model\\Tzkt\Model\AccountsGetActivityQuoteParameter(); // \Tzkt\Model\AccountsGetActivityQuoteParameter | Comma-separated list of ticker symbols to inject historical prices into response
 
 try {
-    $result = $apiInstance->operationsGetDalPublishCommitmentOps($id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote);
+    $result = $apiInstance->operationsGetDalPublishCommitmentOps($id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OperationsApi->operationsGetDalPublishCommitmentOps: ', $e->getMessage(), PHP_EOL;
@@ -1866,7 +1863,6 @@ try {
 | **timestamp** | [**\Tzkt\Model\AccountsGetActivityTimestampParameter**](../Model/.md)| Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. | [optional] |
 | **status** | [**\Tzkt\Model\OperationsGetDelegationsStatusParameter**](../Model/.md)| Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. | [optional] |
 | **sender** | [**\Tzkt\Model\AccountsGetDelegateParameter**](../Model/.md)| Filter by operation sender address.   Click on the parameter to expand more details. | [optional] |
-| **or_cols_and_vals** | [**object[]**](../Model/object.md)|  | [optional] |
 | **sort** | [**\Tzkt\Model\AccountsGetSortParameter**](../Model/.md)| Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. | [optional] |
 | **offset** | [**\Tzkt\Model\AccountsGetOffsetParameter**](../Model/.md)| Specifies which or how many items should be skipped.   Click on the parameter to expand more details. | [optional] |
 | **limit** | **int**| Maximum number of items to return. | [optional] |
@@ -1893,7 +1889,7 @@ No authorization required
 ## `operationsGetDalPublishCommitmentOpsCount()`
 
 ```php
-operationsGetDalPublishCommitmentOpsCount($id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals): int
+operationsGetDalPublishCommitmentOpsCount($id, $hash, $counter, $level, $timestamp, $status, $sender): int
 ```
 
 Get dal_publish_commitment ops count
@@ -1920,10 +1916,9 @@ $level = new \Tzkt\Model\\Tzkt\Model\AccountsGetIdParameter(); // \Tzkt\Model\Ac
 $timestamp = new \Tzkt\Model\\Tzkt\Model\AccountsGetActivityTimestampParameter(); // \Tzkt\Model\AccountsGetActivityTimestampParameter | Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details.
 $status = new \Tzkt\Model\\Tzkt\Model\OperationsGetDelegationsStatusParameter(); // \Tzkt\Model\OperationsGetDelegationsStatusParameter | Filter by operation status (`applied`, `failed`, `backtracked`, `skipped`).   Click on the parameter to expand more details.
 $sender = new \Tzkt\Model\\Tzkt\Model\AccountsGetDelegateParameter(); // \Tzkt\Model\AccountsGetDelegateParameter | Filter by operation sender address.   Click on the parameter to expand more details.
-$or_cols_and_vals = array(new \stdClass); // object[]
 
 try {
-    $result = $apiInstance->operationsGetDalPublishCommitmentOpsCount($id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals);
+    $result = $apiInstance->operationsGetDalPublishCommitmentOpsCount($id, $hash, $counter, $level, $timestamp, $status, $sender);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OperationsApi->operationsGetDalPublishCommitmentOpsCount: ', $e->getMessage(), PHP_EOL;
@@ -1941,7 +1936,6 @@ try {
 | **timestamp** | [**\Tzkt\Model\AccountsGetActivityTimestampParameter**](../Model/.md)| Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. | [optional] |
 | **status** | [**\Tzkt\Model\OperationsGetDelegationsStatusParameter**](../Model/.md)| Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. | [optional] |
 | **sender** | [**\Tzkt\Model\AccountsGetDelegateParameter**](../Model/.md)| Filter by operation sender address.   Click on the parameter to expand more details. | [optional] |
-| **or_cols_and_vals** | [**object[]**](../Model/object.md)|  | [optional] |
 
 ### Return type
 
@@ -3241,7 +3235,7 @@ No authorization required
 ## `operationsGetNonceRevelations()`
 
 ```php
-operationsGetNonceRevelations($anyof, $baker, $sender, $level, $revealed_cycle, $timestamp, $select, $sort, $offset, $limit, $quote): \Tzkt\Model\NonceRevelationOperation[]
+operationsGetNonceRevelations($anyof, $baker, $sender, $id, $level, $revealed_cycle, $timestamp, $select, $sort, $offset, $limit, $quote): \Tzkt\Model\NonceRevelationOperation[]
 ```
 
 Get nonce revelations
@@ -3264,6 +3258,7 @@ $apiInstance = new Tzkt\Api\OperationsApi(
 $anyof = new \Tzkt\Model\\Tzkt\Model\BlocksGetAnyofParameter(); // \Tzkt\Model\BlocksGetAnyofParameter | Filters nonce revelation operations by any of the specified fields. Example: `anyof.baker.sender=tz1...` will return operations where `baker` OR `sender` is equal to the specified value. This parameter is useful when you need to retrieve all operations associated with a specified account.
 $baker = new \Tzkt\Model\\Tzkt\Model\AccountsGetDelegateParameter(); // \Tzkt\Model\AccountsGetDelegateParameter | Filters nonce revelation operations by baker. Allowed fields for `.eqx` mode: `sender`.
 $sender = new \Tzkt\Model\\Tzkt\Model\AccountsGetDelegateParameter(); // \Tzkt\Model\AccountsGetDelegateParameter | Filters nonce revelation operations by sender. Allowed fields for `.eqx` mode: `baker`.
+$id = new \Tzkt\Model\\Tzkt\Model\AccountsGetBalanceParameter(); // \Tzkt\Model\AccountsGetBalanceParameter | Filters operations by internal TzKT id.
 $level = new \Tzkt\Model\\Tzkt\Model\AccountsGetIdParameter(); // \Tzkt\Model\AccountsGetIdParameter | Filters nonce revelation operations by level.
 $revealed_cycle = new \Tzkt\Model\\Tzkt\Model\AccountsGetIdParameter(); // \Tzkt\Model\AccountsGetIdParameter | Filters by cycle for which the nonce was revealed.
 $timestamp = new \Tzkt\Model\\Tzkt\Model\AccountsGetActivityTimestampParameter(); // \Tzkt\Model\AccountsGetActivityTimestampParameter | Filters nonce revelation operations by timestamp.
@@ -3274,7 +3269,7 @@ $limit = 100; // int | Maximum number of items to return
 $quote = new \Tzkt\Model\\Tzkt\Model\AccountsGetActivityQuoteParameter(); // \Tzkt\Model\AccountsGetActivityQuoteParameter | Comma-separated list of ticker symbols to inject historical prices into response
 
 try {
-    $result = $apiInstance->operationsGetNonceRevelations($anyof, $baker, $sender, $level, $revealed_cycle, $timestamp, $select, $sort, $offset, $limit, $quote);
+    $result = $apiInstance->operationsGetNonceRevelations($anyof, $baker, $sender, $id, $level, $revealed_cycle, $timestamp, $select, $sort, $offset, $limit, $quote);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OperationsApi->operationsGetNonceRevelations: ', $e->getMessage(), PHP_EOL;
@@ -3288,6 +3283,7 @@ try {
 | **anyof** | [**\Tzkt\Model\BlocksGetAnyofParameter**](../Model/.md)| Filters nonce revelation operations by any of the specified fields. Example: &#x60;anyof.baker.sender&#x3D;tz1...&#x60; will return operations where &#x60;baker&#x60; OR &#x60;sender&#x60; is equal to the specified value. This parameter is useful when you need to retrieve all operations associated with a specified account. | [optional] |
 | **baker** | [**\Tzkt\Model\AccountsGetDelegateParameter**](../Model/.md)| Filters nonce revelation operations by baker. Allowed fields for &#x60;.eqx&#x60; mode: &#x60;sender&#x60;. | [optional] |
 | **sender** | [**\Tzkt\Model\AccountsGetDelegateParameter**](../Model/.md)| Filters nonce revelation operations by sender. Allowed fields for &#x60;.eqx&#x60; mode: &#x60;baker&#x60;. | [optional] |
+| **id** | [**\Tzkt\Model\AccountsGetBalanceParameter**](../Model/.md)| Filters operations by internal TzKT id. | [optional] |
 | **level** | [**\Tzkt\Model\AccountsGetIdParameter**](../Model/.md)| Filters nonce revelation operations by level. | [optional] |
 | **revealed_cycle** | [**\Tzkt\Model\AccountsGetIdParameter**](../Model/.md)| Filters by cycle for which the nonce was revealed. | [optional] |
 | **timestamp** | [**\Tzkt\Model\AccountsGetActivityTimestampParameter**](../Model/.md)| Filters nonce revelation operations by timestamp. | [optional] |
@@ -4703,7 +4699,7 @@ No authorization required
 ## `operationsGetSetDelegateParametersOps()`
 
 ```php
-operationsGetSetDelegateParametersOps($id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote): \Tzkt\Model\SetDelegateParametersOperation[]
+operationsGetSetDelegateParametersOps($id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote): \Tzkt\Model\SetDelegateParametersOperation[]
 ```
 
 Get set_delegate_parameters ops
@@ -4730,7 +4726,6 @@ $level = new \Tzkt\Model\\Tzkt\Model\AccountsGetIdParameter(); // \Tzkt\Model\Ac
 $timestamp = new \Tzkt\Model\\Tzkt\Model\AccountsGetActivityTimestampParameter(); // \Tzkt\Model\AccountsGetActivityTimestampParameter | Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details.
 $status = new \Tzkt\Model\\Tzkt\Model\OperationsGetDelegationsStatusParameter(); // \Tzkt\Model\OperationsGetDelegationsStatusParameter | Filter by operation status (`applied`, `failed`, `backtracked`, `skipped`).   Click on the parameter to expand more details.
 $sender = new \Tzkt\Model\\Tzkt\Model\AccountsGetDelegateParameter(); // \Tzkt\Model\AccountsGetDelegateParameter | Filter by operation sender address.   Click on the parameter to expand more details.
-$or_cols_and_vals = array(new \stdClass); // object[]
 $sort = new \Tzkt\Model\\Tzkt\Model\AccountsGetSortParameter(); // \Tzkt\Model\AccountsGetSortParameter | Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details.
 $offset = new \Tzkt\Model\\Tzkt\Model\AccountsGetOffsetParameter(); // \Tzkt\Model\AccountsGetOffsetParameter | Specifies which or how many items should be skipped.   Click on the parameter to expand more details.
 $limit = 56; // int | Maximum number of items to return.
@@ -4738,7 +4733,7 @@ $select = new \Tzkt\Model\\Tzkt\Model\BigMapsGetBigMapKeysSelectParameter(); // 
 $quote = new \Tzkt\Model\\Tzkt\Model\AccountsGetActivityQuoteParameter(); // \Tzkt\Model\AccountsGetActivityQuoteParameter | Comma-separated list of ticker symbols to inject historical prices into response
 
 try {
-    $result = $apiInstance->operationsGetSetDelegateParametersOps($id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote);
+    $result = $apiInstance->operationsGetSetDelegateParametersOps($id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OperationsApi->operationsGetSetDelegateParametersOps: ', $e->getMessage(), PHP_EOL;
@@ -4756,7 +4751,6 @@ try {
 | **timestamp** | [**\Tzkt\Model\AccountsGetActivityTimestampParameter**](../Model/.md)| Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. | [optional] |
 | **status** | [**\Tzkt\Model\OperationsGetDelegationsStatusParameter**](../Model/.md)| Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. | [optional] |
 | **sender** | [**\Tzkt\Model\AccountsGetDelegateParameter**](../Model/.md)| Filter by operation sender address.   Click on the parameter to expand more details. | [optional] |
-| **or_cols_and_vals** | [**object[]**](../Model/object.md)|  | [optional] |
 | **sort** | [**\Tzkt\Model\AccountsGetSortParameter**](../Model/.md)| Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. | [optional] |
 | **offset** | [**\Tzkt\Model\AccountsGetOffsetParameter**](../Model/.md)| Specifies which or how many items should be skipped.   Click on the parameter to expand more details. | [optional] |
 | **limit** | **int**| Maximum number of items to return. | [optional] |
@@ -4783,7 +4777,7 @@ No authorization required
 ## `operationsGetSetDelegateParametersOpsCount()`
 
 ```php
-operationsGetSetDelegateParametersOpsCount($id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals): int
+operationsGetSetDelegateParametersOpsCount($id, $hash, $counter, $level, $timestamp, $status, $sender): int
 ```
 
 Get set_delegate_parameters ops count
@@ -4810,10 +4804,9 @@ $level = new \Tzkt\Model\\Tzkt\Model\AccountsGetIdParameter(); // \Tzkt\Model\Ac
 $timestamp = new \Tzkt\Model\\Tzkt\Model\AccountsGetActivityTimestampParameter(); // \Tzkt\Model\AccountsGetActivityTimestampParameter | Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details.
 $status = new \Tzkt\Model\\Tzkt\Model\OperationsGetDelegationsStatusParameter(); // \Tzkt\Model\OperationsGetDelegationsStatusParameter | Filter by operation status (`applied`, `failed`, `backtracked`, `skipped`).   Click on the parameter to expand more details.
 $sender = new \Tzkt\Model\\Tzkt\Model\AccountsGetDelegateParameter(); // \Tzkt\Model\AccountsGetDelegateParameter | Filter by operation sender address.   Click on the parameter to expand more details.
-$or_cols_and_vals = array(new \stdClass); // object[]
 
 try {
-    $result = $apiInstance->operationsGetSetDelegateParametersOpsCount($id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals);
+    $result = $apiInstance->operationsGetSetDelegateParametersOpsCount($id, $hash, $counter, $level, $timestamp, $status, $sender);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OperationsApi->operationsGetSetDelegateParametersOpsCount: ', $e->getMessage(), PHP_EOL;
@@ -4831,7 +4824,6 @@ try {
 | **timestamp** | [**\Tzkt\Model\AccountsGetActivityTimestampParameter**](../Model/.md)| Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. | [optional] |
 | **status** | [**\Tzkt\Model\OperationsGetDelegationsStatusParameter**](../Model/.md)| Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. | [optional] |
 | **sender** | [**\Tzkt\Model\AccountsGetDelegateParameter**](../Model/.md)| Filter by operation sender address.   Click on the parameter to expand more details. | [optional] |
-| **or_cols_and_vals** | [**object[]**](../Model/object.md)|  | [optional] |
 
 ### Return type
 
@@ -5097,7 +5089,7 @@ No authorization required
 ## `operationsGetSmartRollupAddMessagesOps()`
 
 ```php
-operationsGetSmartRollupAddMessagesOps($id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote): \Tzkt\Model\SmartRollupAddMessagesOperation[]
+operationsGetSmartRollupAddMessagesOps($id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote): \Tzkt\Model\SmartRollupAddMessagesOperation[]
 ```
 
 Get smart rollup add messages
@@ -5124,7 +5116,6 @@ $level = new \Tzkt\Model\\Tzkt\Model\AccountsGetIdParameter(); // \Tzkt\Model\Ac
 $timestamp = new \Tzkt\Model\\Tzkt\Model\AccountsGetActivityTimestampParameter(); // \Tzkt\Model\AccountsGetActivityTimestampParameter | Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details.
 $status = new \Tzkt\Model\\Tzkt\Model\OperationsGetDelegationsStatusParameter(); // \Tzkt\Model\OperationsGetDelegationsStatusParameter | Filter by operation status (`applied`, `failed`, `backtracked`, `skipped`).   Click on the parameter to expand more details.
 $sender = new \Tzkt\Model\\Tzkt\Model\AccountsGetDelegateParameter(); // \Tzkt\Model\AccountsGetDelegateParameter | Filter by operation sender address.   Click on the parameter to expand more details.
-$or_cols_and_vals = array(new \stdClass); // object[]
 $sort = new \Tzkt\Model\\Tzkt\Model\AccountsGetSortParameter(); // \Tzkt\Model\AccountsGetSortParameter | Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details.
 $offset = new \Tzkt\Model\\Tzkt\Model\AccountsGetOffsetParameter(); // \Tzkt\Model\AccountsGetOffsetParameter | Specifies which or how many items should be skipped.   Click on the parameter to expand more details.
 $limit = 56; // int | Maximum number of items to return.
@@ -5132,7 +5123,7 @@ $select = new \Tzkt\Model\\Tzkt\Model\BigMapsGetBigMapKeysSelectParameter(); // 
 $quote = new \Tzkt\Model\\Tzkt\Model\AccountsGetActivityQuoteParameter(); // \Tzkt\Model\AccountsGetActivityQuoteParameter | Comma-separated list of ticker symbols to inject historical prices into response
 
 try {
-    $result = $apiInstance->operationsGetSmartRollupAddMessagesOps($id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote);
+    $result = $apiInstance->operationsGetSmartRollupAddMessagesOps($id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OperationsApi->operationsGetSmartRollupAddMessagesOps: ', $e->getMessage(), PHP_EOL;
@@ -5150,7 +5141,6 @@ try {
 | **timestamp** | [**\Tzkt\Model\AccountsGetActivityTimestampParameter**](../Model/.md)| Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. | [optional] |
 | **status** | [**\Tzkt\Model\OperationsGetDelegationsStatusParameter**](../Model/.md)| Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. | [optional] |
 | **sender** | [**\Tzkt\Model\AccountsGetDelegateParameter**](../Model/.md)| Filter by operation sender address.   Click on the parameter to expand more details. | [optional] |
-| **or_cols_and_vals** | [**object[]**](../Model/object.md)|  | [optional] |
 | **sort** | [**\Tzkt\Model\AccountsGetSortParameter**](../Model/.md)| Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. | [optional] |
 | **offset** | [**\Tzkt\Model\AccountsGetOffsetParameter**](../Model/.md)| Specifies which or how many items should be skipped.   Click on the parameter to expand more details. | [optional] |
 | **limit** | **int**| Maximum number of items to return. | [optional] |
@@ -5177,7 +5167,7 @@ No authorization required
 ## `operationsGetSmartRollupAddMessagesOpsCount()`
 
 ```php
-operationsGetSmartRollupAddMessagesOpsCount($id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals): int
+operationsGetSmartRollupAddMessagesOpsCount($id, $hash, $counter, $level, $timestamp, $status, $sender): int
 ```
 
 Get smart rollup add messages count
@@ -5204,10 +5194,9 @@ $level = new \Tzkt\Model\\Tzkt\Model\AccountsGetIdParameter(); // \Tzkt\Model\Ac
 $timestamp = new \Tzkt\Model\\Tzkt\Model\AccountsGetActivityTimestampParameter(); // \Tzkt\Model\AccountsGetActivityTimestampParameter | Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details.
 $status = new \Tzkt\Model\\Tzkt\Model\OperationsGetDelegationsStatusParameter(); // \Tzkt\Model\OperationsGetDelegationsStatusParameter | Filter by operation status (`applied`, `failed`, `backtracked`, `skipped`).   Click on the parameter to expand more details.
 $sender = new \Tzkt\Model\\Tzkt\Model\AccountsGetDelegateParameter(); // \Tzkt\Model\AccountsGetDelegateParameter | Filter by operation sender address.   Click on the parameter to expand more details.
-$or_cols_and_vals = array(new \stdClass); // object[]
 
 try {
-    $result = $apiInstance->operationsGetSmartRollupAddMessagesOpsCount($id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals);
+    $result = $apiInstance->operationsGetSmartRollupAddMessagesOpsCount($id, $hash, $counter, $level, $timestamp, $status, $sender);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OperationsApi->operationsGetSmartRollupAddMessagesOpsCount: ', $e->getMessage(), PHP_EOL;
@@ -5225,7 +5214,6 @@ try {
 | **timestamp** | [**\Tzkt\Model\AccountsGetActivityTimestampParameter**](../Model/.md)| Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. | [optional] |
 | **status** | [**\Tzkt\Model\OperationsGetDelegationsStatusParameter**](../Model/.md)| Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. | [optional] |
 | **sender** | [**\Tzkt\Model\AccountsGetDelegateParameter**](../Model/.md)| Filter by operation sender address.   Click on the parameter to expand more details. | [optional] |
-| **or_cols_and_vals** | [**object[]**](../Model/object.md)|  | [optional] |
 
 ### Return type
 
@@ -5247,7 +5235,7 @@ No authorization required
 ## `operationsGetSmartRollupCementOps()`
 
 ```php
-operationsGetSmartRollupCementOps($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote): \Tzkt\Model\SmartRollupCementOperation[]
+operationsGetSmartRollupCementOps($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote): \Tzkt\Model\SmartRollupCementOperation[]
 ```
 
 Get smart rollup cement
@@ -5275,7 +5263,6 @@ $level = new \Tzkt\Model\\Tzkt\Model\AccountsGetIdParameter(); // \Tzkt\Model\Ac
 $timestamp = new \Tzkt\Model\\Tzkt\Model\AccountsGetActivityTimestampParameter(); // \Tzkt\Model\AccountsGetActivityTimestampParameter | Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details.
 $status = new \Tzkt\Model\\Tzkt\Model\OperationsGetDelegationsStatusParameter(); // \Tzkt\Model\OperationsGetDelegationsStatusParameter | Filter by operation status (`applied`, `failed`, `backtracked`, `skipped`).   Click on the parameter to expand more details.
 $sender = new \Tzkt\Model\\Tzkt\Model\AccountsGetDelegateParameter(); // \Tzkt\Model\AccountsGetDelegateParameter | Filter by operation sender address.   Click on the parameter to expand more details.
-$or_cols_and_vals = array(new \stdClass); // object[]
 $sort = new \Tzkt\Model\\Tzkt\Model\AccountsGetSortParameter(); // \Tzkt\Model\AccountsGetSortParameter | Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details.
 $offset = new \Tzkt\Model\\Tzkt\Model\AccountsGetOffsetParameter(); // \Tzkt\Model\AccountsGetOffsetParameter | Specifies which or how many items should be skipped.   Click on the parameter to expand more details.
 $limit = 56; // int | Maximum number of items to return.
@@ -5283,7 +5270,7 @@ $select = new \Tzkt\Model\\Tzkt\Model\BigMapsGetBigMapKeysSelectParameter(); // 
 $quote = new \Tzkt\Model\\Tzkt\Model\AccountsGetActivityQuoteParameter(); // \Tzkt\Model\AccountsGetActivityQuoteParameter | Comma-separated list of ticker symbols to inject historical prices into response
 
 try {
-    $result = $apiInstance->operationsGetSmartRollupCementOps($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote);
+    $result = $apiInstance->operationsGetSmartRollupCementOps($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OperationsApi->operationsGetSmartRollupCementOps: ', $e->getMessage(), PHP_EOL;
@@ -5302,7 +5289,6 @@ try {
 | **timestamp** | [**\Tzkt\Model\AccountsGetActivityTimestampParameter**](../Model/.md)| Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. | [optional] |
 | **status** | [**\Tzkt\Model\OperationsGetDelegationsStatusParameter**](../Model/.md)| Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. | [optional] |
 | **sender** | [**\Tzkt\Model\AccountsGetDelegateParameter**](../Model/.md)| Filter by operation sender address.   Click on the parameter to expand more details. | [optional] |
-| **or_cols_and_vals** | [**object[]**](../Model/object.md)|  | [optional] |
 | **sort** | [**\Tzkt\Model\AccountsGetSortParameter**](../Model/.md)| Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. | [optional] |
 | **offset** | [**\Tzkt\Model\AccountsGetOffsetParameter**](../Model/.md)| Specifies which or how many items should be skipped.   Click on the parameter to expand more details. | [optional] |
 | **limit** | **int**| Maximum number of items to return. | [optional] |
@@ -5329,7 +5315,7 @@ No authorization required
 ## `operationsGetSmartRollupCementOpsCount()`
 
 ```php
-operationsGetSmartRollupCementOpsCount($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals): int
+operationsGetSmartRollupCementOpsCount($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender): int
 ```
 
 Get smart rollup cement count
@@ -5357,10 +5343,9 @@ $level = new \Tzkt\Model\\Tzkt\Model\AccountsGetIdParameter(); // \Tzkt\Model\Ac
 $timestamp = new \Tzkt\Model\\Tzkt\Model\AccountsGetActivityTimestampParameter(); // \Tzkt\Model\AccountsGetActivityTimestampParameter | Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details.
 $status = new \Tzkt\Model\\Tzkt\Model\OperationsGetDelegationsStatusParameter(); // \Tzkt\Model\OperationsGetDelegationsStatusParameter | Filter by operation status (`applied`, `failed`, `backtracked`, `skipped`).   Click on the parameter to expand more details.
 $sender = new \Tzkt\Model\\Tzkt\Model\AccountsGetDelegateParameter(); // \Tzkt\Model\AccountsGetDelegateParameter | Filter by operation sender address.   Click on the parameter to expand more details.
-$or_cols_and_vals = array(new \stdClass); // object[]
 
 try {
-    $result = $apiInstance->operationsGetSmartRollupCementOpsCount($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals);
+    $result = $apiInstance->operationsGetSmartRollupCementOpsCount($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OperationsApi->operationsGetSmartRollupCementOpsCount: ', $e->getMessage(), PHP_EOL;
@@ -5379,7 +5364,6 @@ try {
 | **timestamp** | [**\Tzkt\Model\AccountsGetActivityTimestampParameter**](../Model/.md)| Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. | [optional] |
 | **status** | [**\Tzkt\Model\OperationsGetDelegationsStatusParameter**](../Model/.md)| Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. | [optional] |
 | **sender** | [**\Tzkt\Model\AccountsGetDelegateParameter**](../Model/.md)| Filter by operation sender address.   Click on the parameter to expand more details. | [optional] |
-| **or_cols_and_vals** | [**object[]**](../Model/object.md)|  | [optional] |
 
 ### Return type
 
@@ -5401,7 +5385,7 @@ No authorization required
 ## `operationsGetSmartRollupExecuteOps()`
 
 ```php
-operationsGetSmartRollupExecuteOps($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote): \Tzkt\Model\SmartRollupExecuteOperation[]
+operationsGetSmartRollupExecuteOps($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote): \Tzkt\Model\SmartRollupExecuteOperation[]
 ```
 
 Get smart rollup execute
@@ -5429,7 +5413,6 @@ $level = new \Tzkt\Model\\Tzkt\Model\AccountsGetIdParameter(); // \Tzkt\Model\Ac
 $timestamp = new \Tzkt\Model\\Tzkt\Model\AccountsGetActivityTimestampParameter(); // \Tzkt\Model\AccountsGetActivityTimestampParameter | Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details.
 $status = new \Tzkt\Model\\Tzkt\Model\OperationsGetDelegationsStatusParameter(); // \Tzkt\Model\OperationsGetDelegationsStatusParameter | Filter by operation status (`applied`, `failed`, `backtracked`, `skipped`).   Click on the parameter to expand more details.
 $sender = new \Tzkt\Model\\Tzkt\Model\AccountsGetDelegateParameter(); // \Tzkt\Model\AccountsGetDelegateParameter | Filter by operation sender address.   Click on the parameter to expand more details.
-$or_cols_and_vals = array(new \stdClass); // object[]
 $sort = new \Tzkt\Model\\Tzkt\Model\AccountsGetSortParameter(); // \Tzkt\Model\AccountsGetSortParameter | Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details.
 $offset = new \Tzkt\Model\\Tzkt\Model\AccountsGetOffsetParameter(); // \Tzkt\Model\AccountsGetOffsetParameter | Specifies which or how many items should be skipped.   Click on the parameter to expand more details.
 $limit = 56; // int | Maximum number of items to return.
@@ -5437,7 +5420,7 @@ $select = new \Tzkt\Model\\Tzkt\Model\BigMapsGetBigMapKeysSelectParameter(); // 
 $quote = new \Tzkt\Model\\Tzkt\Model\AccountsGetActivityQuoteParameter(); // \Tzkt\Model\AccountsGetActivityQuoteParameter | Comma-separated list of ticker symbols to inject historical prices into response
 
 try {
-    $result = $apiInstance->operationsGetSmartRollupExecuteOps($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote);
+    $result = $apiInstance->operationsGetSmartRollupExecuteOps($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OperationsApi->operationsGetSmartRollupExecuteOps: ', $e->getMessage(), PHP_EOL;
@@ -5456,7 +5439,6 @@ try {
 | **timestamp** | [**\Tzkt\Model\AccountsGetActivityTimestampParameter**](../Model/.md)| Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. | [optional] |
 | **status** | [**\Tzkt\Model\OperationsGetDelegationsStatusParameter**](../Model/.md)| Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. | [optional] |
 | **sender** | [**\Tzkt\Model\AccountsGetDelegateParameter**](../Model/.md)| Filter by operation sender address.   Click on the parameter to expand more details. | [optional] |
-| **or_cols_and_vals** | [**object[]**](../Model/object.md)|  | [optional] |
 | **sort** | [**\Tzkt\Model\AccountsGetSortParameter**](../Model/.md)| Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. | [optional] |
 | **offset** | [**\Tzkt\Model\AccountsGetOffsetParameter**](../Model/.md)| Specifies which or how many items should be skipped.   Click on the parameter to expand more details. | [optional] |
 | **limit** | **int**| Maximum number of items to return. | [optional] |
@@ -5483,7 +5465,7 @@ No authorization required
 ## `operationsGetSmartRollupExecuteOpsCount()`
 
 ```php
-operationsGetSmartRollupExecuteOpsCount($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals): int
+operationsGetSmartRollupExecuteOpsCount($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender): int
 ```
 
 Get smart rollup execute count
@@ -5511,10 +5493,9 @@ $level = new \Tzkt\Model\\Tzkt\Model\AccountsGetIdParameter(); // \Tzkt\Model\Ac
 $timestamp = new \Tzkt\Model\\Tzkt\Model\AccountsGetActivityTimestampParameter(); // \Tzkt\Model\AccountsGetActivityTimestampParameter | Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details.
 $status = new \Tzkt\Model\\Tzkt\Model\OperationsGetDelegationsStatusParameter(); // \Tzkt\Model\OperationsGetDelegationsStatusParameter | Filter by operation status (`applied`, `failed`, `backtracked`, `skipped`).   Click on the parameter to expand more details.
 $sender = new \Tzkt\Model\\Tzkt\Model\AccountsGetDelegateParameter(); // \Tzkt\Model\AccountsGetDelegateParameter | Filter by operation sender address.   Click on the parameter to expand more details.
-$or_cols_and_vals = array(new \stdClass); // object[]
 
 try {
-    $result = $apiInstance->operationsGetSmartRollupExecuteOpsCount($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals);
+    $result = $apiInstance->operationsGetSmartRollupExecuteOpsCount($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OperationsApi->operationsGetSmartRollupExecuteOpsCount: ', $e->getMessage(), PHP_EOL;
@@ -5533,7 +5514,6 @@ try {
 | **timestamp** | [**\Tzkt\Model\AccountsGetActivityTimestampParameter**](../Model/.md)| Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. | [optional] |
 | **status** | [**\Tzkt\Model\OperationsGetDelegationsStatusParameter**](../Model/.md)| Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. | [optional] |
 | **sender** | [**\Tzkt\Model\AccountsGetDelegateParameter**](../Model/.md)| Filter by operation sender address.   Click on the parameter to expand more details. | [optional] |
-| **or_cols_and_vals** | [**object[]**](../Model/object.md)|  | [optional] |
 
 ### Return type
 
@@ -5555,7 +5535,7 @@ No authorization required
 ## `operationsGetSmartRollupOriginateOps()`
 
 ```php
-operationsGetSmartRollupOriginateOps($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote, $micheline): \Tzkt\Model\SmartRollupOriginateOperation[]
+operationsGetSmartRollupOriginateOps($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote, $micheline): \Tzkt\Model\SmartRollupOriginateOperation[]
 ```
 
 Get smart rollup originate
@@ -5583,7 +5563,6 @@ $level = new \Tzkt\Model\\Tzkt\Model\AccountsGetIdParameter(); // \Tzkt\Model\Ac
 $timestamp = new \Tzkt\Model\\Tzkt\Model\AccountsGetActivityTimestampParameter(); // \Tzkt\Model\AccountsGetActivityTimestampParameter | Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details.
 $status = new \Tzkt\Model\\Tzkt\Model\OperationsGetDelegationsStatusParameter(); // \Tzkt\Model\OperationsGetDelegationsStatusParameter | Filter by operation status (`applied`, `failed`, `backtracked`, `skipped`).   Click on the parameter to expand more details.
 $sender = new \Tzkt\Model\\Tzkt\Model\AccountsGetDelegateParameter(); // \Tzkt\Model\AccountsGetDelegateParameter | Filter by operation sender address.   Click on the parameter to expand more details.
-$or_cols_and_vals = array(new \stdClass); // object[]
 $sort = new \Tzkt\Model\\Tzkt\Model\AccountsGetSortParameter(); // \Tzkt\Model\AccountsGetSortParameter | Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details.
 $offset = new \Tzkt\Model\\Tzkt\Model\AccountsGetOffsetParameter(); // \Tzkt\Model\AccountsGetOffsetParameter | Specifies which or how many items should be skipped.   Click on the parameter to expand more details.
 $limit = 56; // int | Maximum number of items to return.
@@ -5592,7 +5571,7 @@ $quote = new \Tzkt\Model\\Tzkt\Model\AccountsGetActivityQuoteParameter(); // \Tz
 $micheline = new \Tzkt\Model\\Tzkt\Model\AccountsGetActivityMichelineParameter(); // \Tzkt\Model\AccountsGetActivityMichelineParameter | Format of the parameter type value: `0` - JSON, `1` - JSON string, `2` - raw micheline, `3` - raw micheline string
 
 try {
-    $result = $apiInstance->operationsGetSmartRollupOriginateOps($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote, $micheline);
+    $result = $apiInstance->operationsGetSmartRollupOriginateOps($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote, $micheline);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OperationsApi->operationsGetSmartRollupOriginateOps: ', $e->getMessage(), PHP_EOL;
@@ -5611,7 +5590,6 @@ try {
 | **timestamp** | [**\Tzkt\Model\AccountsGetActivityTimestampParameter**](../Model/.md)| Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. | [optional] |
 | **status** | [**\Tzkt\Model\OperationsGetDelegationsStatusParameter**](../Model/.md)| Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. | [optional] |
 | **sender** | [**\Tzkt\Model\AccountsGetDelegateParameter**](../Model/.md)| Filter by operation sender address.   Click on the parameter to expand more details. | [optional] |
-| **or_cols_and_vals** | [**object[]**](../Model/object.md)|  | [optional] |
 | **sort** | [**\Tzkt\Model\AccountsGetSortParameter**](../Model/.md)| Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. | [optional] |
 | **offset** | [**\Tzkt\Model\AccountsGetOffsetParameter**](../Model/.md)| Specifies which or how many items should be skipped.   Click on the parameter to expand more details. | [optional] |
 | **limit** | **int**| Maximum number of items to return. | [optional] |
@@ -5639,7 +5617,7 @@ No authorization required
 ## `operationsGetSmartRollupOriginateOpsCount()`
 
 ```php
-operationsGetSmartRollupOriginateOpsCount($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals): int
+operationsGetSmartRollupOriginateOpsCount($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender): int
 ```
 
 Get smart rollup originate count
@@ -5667,10 +5645,9 @@ $level = new \Tzkt\Model\\Tzkt\Model\AccountsGetIdParameter(); // \Tzkt\Model\Ac
 $timestamp = new \Tzkt\Model\\Tzkt\Model\AccountsGetActivityTimestampParameter(); // \Tzkt\Model\AccountsGetActivityTimestampParameter | Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details.
 $status = new \Tzkt\Model\\Tzkt\Model\OperationsGetDelegationsStatusParameter(); // \Tzkt\Model\OperationsGetDelegationsStatusParameter | Filter by operation status (`applied`, `failed`, `backtracked`, `skipped`).   Click on the parameter to expand more details.
 $sender = new \Tzkt\Model\\Tzkt\Model\AccountsGetDelegateParameter(); // \Tzkt\Model\AccountsGetDelegateParameter | Filter by operation sender address.   Click on the parameter to expand more details.
-$or_cols_and_vals = array(new \stdClass); // object[]
 
 try {
-    $result = $apiInstance->operationsGetSmartRollupOriginateOpsCount($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals);
+    $result = $apiInstance->operationsGetSmartRollupOriginateOpsCount($rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OperationsApi->operationsGetSmartRollupOriginateOpsCount: ', $e->getMessage(), PHP_EOL;
@@ -5689,7 +5666,6 @@ try {
 | **timestamp** | [**\Tzkt\Model\AccountsGetActivityTimestampParameter**](../Model/.md)| Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. | [optional] |
 | **status** | [**\Tzkt\Model\OperationsGetDelegationsStatusParameter**](../Model/.md)| Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. | [optional] |
 | **sender** | [**\Tzkt\Model\AccountsGetDelegateParameter**](../Model/.md)| Filter by operation sender address.   Click on the parameter to expand more details. | [optional] |
-| **or_cols_and_vals** | [**object[]**](../Model/object.md)|  | [optional] |
 
 ### Return type
 
@@ -5711,7 +5687,7 @@ No authorization required
 ## `operationsGetSmartRollupPublishOps()`
 
 ```php
-operationsGetSmartRollupPublishOps($commitment_id, $commitment_hash, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote): \Tzkt\Model\SmartRollupPublishOperation[]
+operationsGetSmartRollupPublishOps($commitment_id, $commitment_hash, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote): \Tzkt\Model\SmartRollupPublishOperation[]
 ```
 
 Get smart rollup publish
@@ -5741,7 +5717,6 @@ $level = new \Tzkt\Model\\Tzkt\Model\AccountsGetIdParameter(); // \Tzkt\Model\Ac
 $timestamp = new \Tzkt\Model\\Tzkt\Model\AccountsGetActivityTimestampParameter(); // \Tzkt\Model\AccountsGetActivityTimestampParameter | Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details.
 $status = new \Tzkt\Model\\Tzkt\Model\OperationsGetDelegationsStatusParameter(); // \Tzkt\Model\OperationsGetDelegationsStatusParameter | Filter by operation status (`applied`, `failed`, `backtracked`, `skipped`).   Click on the parameter to expand more details.
 $sender = new \Tzkt\Model\\Tzkt\Model\AccountsGetDelegateParameter(); // \Tzkt\Model\AccountsGetDelegateParameter | Filter by operation sender address.   Click on the parameter to expand more details.
-$or_cols_and_vals = array(new \stdClass); // object[]
 $sort = new \Tzkt\Model\\Tzkt\Model\AccountsGetSortParameter(); // \Tzkt\Model\AccountsGetSortParameter | Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details.
 $offset = new \Tzkt\Model\\Tzkt\Model\AccountsGetOffsetParameter(); // \Tzkt\Model\AccountsGetOffsetParameter | Specifies which or how many items should be skipped.   Click on the parameter to expand more details.
 $limit = 56; // int | Maximum number of items to return.
@@ -5749,7 +5724,7 @@ $select = new \Tzkt\Model\\Tzkt\Model\BigMapsGetBigMapKeysSelectParameter(); // 
 $quote = new \Tzkt\Model\\Tzkt\Model\AccountsGetActivityQuoteParameter(); // \Tzkt\Model\AccountsGetActivityQuoteParameter | Comma-separated list of ticker symbols to inject historical prices into response
 
 try {
-    $result = $apiInstance->operationsGetSmartRollupPublishOps($commitment_id, $commitment_hash, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote);
+    $result = $apiInstance->operationsGetSmartRollupPublishOps($commitment_id, $commitment_hash, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OperationsApi->operationsGetSmartRollupPublishOps: ', $e->getMessage(), PHP_EOL;
@@ -5770,7 +5745,6 @@ try {
 | **timestamp** | [**\Tzkt\Model\AccountsGetActivityTimestampParameter**](../Model/.md)| Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. | [optional] |
 | **status** | [**\Tzkt\Model\OperationsGetDelegationsStatusParameter**](../Model/.md)| Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. | [optional] |
 | **sender** | [**\Tzkt\Model\AccountsGetDelegateParameter**](../Model/.md)| Filter by operation sender address.   Click on the parameter to expand more details. | [optional] |
-| **or_cols_and_vals** | [**object[]**](../Model/object.md)|  | [optional] |
 | **sort** | [**\Tzkt\Model\AccountsGetSortParameter**](../Model/.md)| Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. | [optional] |
 | **offset** | [**\Tzkt\Model\AccountsGetOffsetParameter**](../Model/.md)| Specifies which or how many items should be skipped.   Click on the parameter to expand more details. | [optional] |
 | **limit** | **int**| Maximum number of items to return. | [optional] |
@@ -5797,7 +5771,7 @@ No authorization required
 ## `operationsGetSmartRollupPublishOpsCount()`
 
 ```php
-operationsGetSmartRollupPublishOpsCount($commitment_id, $commitment_hash, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals): int
+operationsGetSmartRollupPublishOpsCount($commitment_id, $commitment_hash, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender): int
 ```
 
 Get smart rollup publish count
@@ -5827,10 +5801,9 @@ $level = new \Tzkt\Model\\Tzkt\Model\AccountsGetIdParameter(); // \Tzkt\Model\Ac
 $timestamp = new \Tzkt\Model\\Tzkt\Model\AccountsGetActivityTimestampParameter(); // \Tzkt\Model\AccountsGetActivityTimestampParameter | Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details.
 $status = new \Tzkt\Model\\Tzkt\Model\OperationsGetDelegationsStatusParameter(); // \Tzkt\Model\OperationsGetDelegationsStatusParameter | Filter by operation status (`applied`, `failed`, `backtracked`, `skipped`).   Click on the parameter to expand more details.
 $sender = new \Tzkt\Model\\Tzkt\Model\AccountsGetDelegateParameter(); // \Tzkt\Model\AccountsGetDelegateParameter | Filter by operation sender address.   Click on the parameter to expand more details.
-$or_cols_and_vals = array(new \stdClass); // object[]
 
 try {
-    $result = $apiInstance->operationsGetSmartRollupPublishOpsCount($commitment_id, $commitment_hash, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals);
+    $result = $apiInstance->operationsGetSmartRollupPublishOpsCount($commitment_id, $commitment_hash, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OperationsApi->operationsGetSmartRollupPublishOpsCount: ', $e->getMessage(), PHP_EOL;
@@ -5851,7 +5824,6 @@ try {
 | **timestamp** | [**\Tzkt\Model\AccountsGetActivityTimestampParameter**](../Model/.md)| Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. | [optional] |
 | **status** | [**\Tzkt\Model\OperationsGetDelegationsStatusParameter**](../Model/.md)| Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. | [optional] |
 | **sender** | [**\Tzkt\Model\AccountsGetDelegateParameter**](../Model/.md)| Filter by operation sender address.   Click on the parameter to expand more details. | [optional] |
-| **or_cols_and_vals** | [**object[]**](../Model/object.md)|  | [optional] |
 
 ### Return type
 
@@ -5873,7 +5845,7 @@ No authorization required
 ## `operationsGetSmartRollupRecoverBondOps()`
 
 ```php
-operationsGetSmartRollupRecoverBondOps($anyof, $staker, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote): \Tzkt\Model\SmartRollupRecoverBondOperation[]
+operationsGetSmartRollupRecoverBondOps($anyof, $staker, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote): \Tzkt\Model\SmartRollupRecoverBondOperation[]
 ```
 
 Get smart rollup recover bond
@@ -5903,7 +5875,6 @@ $level = new \Tzkt\Model\\Tzkt\Model\AccountsGetIdParameter(); // \Tzkt\Model\Ac
 $timestamp = new \Tzkt\Model\\Tzkt\Model\AccountsGetActivityTimestampParameter(); // \Tzkt\Model\AccountsGetActivityTimestampParameter | Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details.
 $status = new \Tzkt\Model\\Tzkt\Model\OperationsGetDelegationsStatusParameter(); // \Tzkt\Model\OperationsGetDelegationsStatusParameter | Filter by operation status (`applied`, `failed`, `backtracked`, `skipped`).   Click on the parameter to expand more details.
 $sender = new \Tzkt\Model\\Tzkt\Model\AccountsGetDelegateParameter(); // \Tzkt\Model\AccountsGetDelegateParameter | Filter by operation sender address.   Click on the parameter to expand more details.
-$or_cols_and_vals = array(new \stdClass); // object[]
 $sort = new \Tzkt\Model\\Tzkt\Model\AccountsGetSortParameter(); // \Tzkt\Model\AccountsGetSortParameter | Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details.
 $offset = new \Tzkt\Model\\Tzkt\Model\AccountsGetOffsetParameter(); // \Tzkt\Model\AccountsGetOffsetParameter | Specifies which or how many items should be skipped.   Click on the parameter to expand more details.
 $limit = 56; // int | Maximum number of items to return.
@@ -5911,7 +5882,7 @@ $select = new \Tzkt\Model\\Tzkt\Model\BigMapsGetBigMapKeysSelectParameter(); // 
 $quote = new \Tzkt\Model\\Tzkt\Model\AccountsGetActivityQuoteParameter(); // \Tzkt\Model\AccountsGetActivityQuoteParameter | Comma-separated list of ticker symbols to inject historical prices into response
 
 try {
-    $result = $apiInstance->operationsGetSmartRollupRecoverBondOps($anyof, $staker, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote);
+    $result = $apiInstance->operationsGetSmartRollupRecoverBondOps($anyof, $staker, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OperationsApi->operationsGetSmartRollupRecoverBondOps: ', $e->getMessage(), PHP_EOL;
@@ -5932,7 +5903,6 @@ try {
 | **timestamp** | [**\Tzkt\Model\AccountsGetActivityTimestampParameter**](../Model/.md)| Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. | [optional] |
 | **status** | [**\Tzkt\Model\OperationsGetDelegationsStatusParameter**](../Model/.md)| Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. | [optional] |
 | **sender** | [**\Tzkt\Model\AccountsGetDelegateParameter**](../Model/.md)| Filter by operation sender address.   Click on the parameter to expand more details. | [optional] |
-| **or_cols_and_vals** | [**object[]**](../Model/object.md)|  | [optional] |
 | **sort** | [**\Tzkt\Model\AccountsGetSortParameter**](../Model/.md)| Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. | [optional] |
 | **offset** | [**\Tzkt\Model\AccountsGetOffsetParameter**](../Model/.md)| Specifies which or how many items should be skipped.   Click on the parameter to expand more details. | [optional] |
 | **limit** | **int**| Maximum number of items to return. | [optional] |
@@ -5959,7 +5929,7 @@ No authorization required
 ## `operationsGetSmartRollupRecoverBondOpsCount()`
 
 ```php
-operationsGetSmartRollupRecoverBondOpsCount($anyof, $staker, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals): int
+operationsGetSmartRollupRecoverBondOpsCount($anyof, $staker, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender): int
 ```
 
 Get smart rollup recover bond count
@@ -5989,10 +5959,9 @@ $level = new \Tzkt\Model\\Tzkt\Model\AccountsGetIdParameter(); // \Tzkt\Model\Ac
 $timestamp = new \Tzkt\Model\\Tzkt\Model\AccountsGetActivityTimestampParameter(); // \Tzkt\Model\AccountsGetActivityTimestampParameter | Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details.
 $status = new \Tzkt\Model\\Tzkt\Model\OperationsGetDelegationsStatusParameter(); // \Tzkt\Model\OperationsGetDelegationsStatusParameter | Filter by operation status (`applied`, `failed`, `backtracked`, `skipped`).   Click on the parameter to expand more details.
 $sender = new \Tzkt\Model\\Tzkt\Model\AccountsGetDelegateParameter(); // \Tzkt\Model\AccountsGetDelegateParameter | Filter by operation sender address.   Click on the parameter to expand more details.
-$or_cols_and_vals = array(new \stdClass); // object[]
 
 try {
-    $result = $apiInstance->operationsGetSmartRollupRecoverBondOpsCount($anyof, $staker, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals);
+    $result = $apiInstance->operationsGetSmartRollupRecoverBondOpsCount($anyof, $staker, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OperationsApi->operationsGetSmartRollupRecoverBondOpsCount: ', $e->getMessage(), PHP_EOL;
@@ -6013,7 +5982,6 @@ try {
 | **timestamp** | [**\Tzkt\Model\AccountsGetActivityTimestampParameter**](../Model/.md)| Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. | [optional] |
 | **status** | [**\Tzkt\Model\OperationsGetDelegationsStatusParameter**](../Model/.md)| Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. | [optional] |
 | **sender** | [**\Tzkt\Model\AccountsGetDelegateParameter**](../Model/.md)| Filter by operation sender address.   Click on the parameter to expand more details. | [optional] |
-| **or_cols_and_vals** | [**object[]**](../Model/object.md)|  | [optional] |
 
 ### Return type
 
@@ -6035,7 +6003,7 @@ No authorization required
 ## `operationsGetSmartRollupRefuteOps()`
 
 ```php
-operationsGetSmartRollupRefuteOps($anyof, $game_id, $game_initiator, $game_initiator_commitment_id, $game_initiator_commitment_hash, $game_opponent, $game_opponent_commitment_id, $game_opponent_commitment_hash, $move, $game_status, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote): \Tzkt\Model\SmartRollupRefuteOperation[]
+operationsGetSmartRollupRefuteOps($anyof, $game_id, $game_initiator, $game_initiator_commitment_id, $game_initiator_commitment_hash, $game_opponent, $game_opponent_commitment_id, $game_opponent_commitment_hash, $move, $game_status, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote): \Tzkt\Model\SmartRollupRefuteOperation[]
 ```
 
 Get smart rollup refute
@@ -6073,7 +6041,6 @@ $level = new \Tzkt\Model\\Tzkt\Model\AccountsGetIdParameter(); // \Tzkt\Model\Ac
 $timestamp = new \Tzkt\Model\\Tzkt\Model\AccountsGetActivityTimestampParameter(); // \Tzkt\Model\AccountsGetActivityTimestampParameter | Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details.
 $status = new \Tzkt\Model\\Tzkt\Model\OperationsGetDelegationsStatusParameter(); // \Tzkt\Model\OperationsGetDelegationsStatusParameter | Filter by operation status (`applied`, `failed`, `backtracked`, `skipped`).   Click on the parameter to expand more details.
 $sender = new \Tzkt\Model\\Tzkt\Model\AccountsGetDelegateParameter(); // \Tzkt\Model\AccountsGetDelegateParameter | Filter by operation sender address.   Click on the parameter to expand more details.
-$or_cols_and_vals = array(new \stdClass); // object[]
 $sort = new \Tzkt\Model\\Tzkt\Model\AccountsGetSortParameter(); // \Tzkt\Model\AccountsGetSortParameter | Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details.
 $offset = new \Tzkt\Model\\Tzkt\Model\AccountsGetOffsetParameter(); // \Tzkt\Model\AccountsGetOffsetParameter | Specifies which or how many items should be skipped.   Click on the parameter to expand more details.
 $limit = 56; // int | Maximum number of items to return.
@@ -6081,7 +6048,7 @@ $select = new \Tzkt\Model\\Tzkt\Model\BigMapsGetBigMapKeysSelectParameter(); // 
 $quote = new \Tzkt\Model\\Tzkt\Model\AccountsGetActivityQuoteParameter(); // \Tzkt\Model\AccountsGetActivityQuoteParameter | Comma-separated list of ticker symbols to inject historical prices into response
 
 try {
-    $result = $apiInstance->operationsGetSmartRollupRefuteOps($anyof, $game_id, $game_initiator, $game_initiator_commitment_id, $game_initiator_commitment_hash, $game_opponent, $game_opponent_commitment_id, $game_opponent_commitment_hash, $move, $game_status, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote);
+    $result = $apiInstance->operationsGetSmartRollupRefuteOps($anyof, $game_id, $game_initiator, $game_initiator_commitment_id, $game_initiator_commitment_hash, $game_opponent, $game_opponent_commitment_id, $game_opponent_commitment_hash, $move, $game_status, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OperationsApi->operationsGetSmartRollupRefuteOps: ', $e->getMessage(), PHP_EOL;
@@ -6110,7 +6077,6 @@ try {
 | **timestamp** | [**\Tzkt\Model\AccountsGetActivityTimestampParameter**](../Model/.md)| Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. | [optional] |
 | **status** | [**\Tzkt\Model\OperationsGetDelegationsStatusParameter**](../Model/.md)| Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. | [optional] |
 | **sender** | [**\Tzkt\Model\AccountsGetDelegateParameter**](../Model/.md)| Filter by operation sender address.   Click on the parameter to expand more details. | [optional] |
-| **or_cols_and_vals** | [**object[]**](../Model/object.md)|  | [optional] |
 | **sort** | [**\Tzkt\Model\AccountsGetSortParameter**](../Model/.md)| Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. | [optional] |
 | **offset** | [**\Tzkt\Model\AccountsGetOffsetParameter**](../Model/.md)| Specifies which or how many items should be skipped.   Click on the parameter to expand more details. | [optional] |
 | **limit** | **int**| Maximum number of items to return. | [optional] |
@@ -6137,7 +6103,7 @@ No authorization required
 ## `operationsGetSmartRollupRefuteOpsCount()`
 
 ```php
-operationsGetSmartRollupRefuteOpsCount($anyof, $game_id, $game_initiator, $game_initiator_commitment_id, $game_initiator_commitment_hash, $game_opponent, $game_opponent_commitment_id, $game_opponent_commitment_hash, $move, $game_status, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals): int
+operationsGetSmartRollupRefuteOpsCount($anyof, $game_id, $game_initiator, $game_initiator_commitment_id, $game_initiator_commitment_hash, $game_opponent, $game_opponent_commitment_id, $game_opponent_commitment_hash, $move, $game_status, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender): int
 ```
 
 Get smart rollup refute count
@@ -6175,10 +6141,9 @@ $level = new \Tzkt\Model\\Tzkt\Model\AccountsGetIdParameter(); // \Tzkt\Model\Ac
 $timestamp = new \Tzkt\Model\\Tzkt\Model\AccountsGetActivityTimestampParameter(); // \Tzkt\Model\AccountsGetActivityTimestampParameter | Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details.
 $status = new \Tzkt\Model\\Tzkt\Model\OperationsGetDelegationsStatusParameter(); // \Tzkt\Model\OperationsGetDelegationsStatusParameter | Filter by operation status (`applied`, `failed`, `backtracked`, `skipped`).   Click on the parameter to expand more details.
 $sender = new \Tzkt\Model\\Tzkt\Model\AccountsGetDelegateParameter(); // \Tzkt\Model\AccountsGetDelegateParameter | Filter by operation sender address.   Click on the parameter to expand more details.
-$or_cols_and_vals = array(new \stdClass); // object[]
 
 try {
-    $result = $apiInstance->operationsGetSmartRollupRefuteOpsCount($anyof, $game_id, $game_initiator, $game_initiator_commitment_id, $game_initiator_commitment_hash, $game_opponent, $game_opponent_commitment_id, $game_opponent_commitment_hash, $move, $game_status, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals);
+    $result = $apiInstance->operationsGetSmartRollupRefuteOpsCount($anyof, $game_id, $game_initiator, $game_initiator_commitment_id, $game_initiator_commitment_hash, $game_opponent, $game_opponent_commitment_id, $game_opponent_commitment_hash, $move, $game_status, $rollup, $id, $hash, $counter, $level, $timestamp, $status, $sender);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OperationsApi->operationsGetSmartRollupRefuteOpsCount: ', $e->getMessage(), PHP_EOL;
@@ -6207,7 +6172,6 @@ try {
 | **timestamp** | [**\Tzkt\Model\AccountsGetActivityTimestampParameter**](../Model/.md)| Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. | [optional] |
 | **status** | [**\Tzkt\Model\OperationsGetDelegationsStatusParameter**](../Model/.md)| Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. | [optional] |
 | **sender** | [**\Tzkt\Model\AccountsGetDelegateParameter**](../Model/.md)| Filter by operation sender address.   Click on the parameter to expand more details. | [optional] |
-| **or_cols_and_vals** | [**object[]**](../Model/object.md)|  | [optional] |
 
 ### Return type
 
@@ -6229,7 +6193,7 @@ No authorization required
 ## `operationsGetStakingOps()`
 
 ```php
-operationsGetStakingOps($anyof, $staker, $baker, $action, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote): \Tzkt\Model\StakingOperation[]
+operationsGetStakingOps($anyof, $staker, $baker, $action, $id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote): \Tzkt\Model\StakingOperation[]
 ```
 
 Get staking ops
@@ -6260,7 +6224,6 @@ $level = new \Tzkt\Model\\Tzkt\Model\AccountsGetIdParameter(); // \Tzkt\Model\Ac
 $timestamp = new \Tzkt\Model\\Tzkt\Model\AccountsGetActivityTimestampParameter(); // \Tzkt\Model\AccountsGetActivityTimestampParameter | Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details.
 $status = new \Tzkt\Model\\Tzkt\Model\OperationsGetDelegationsStatusParameter(); // \Tzkt\Model\OperationsGetDelegationsStatusParameter | Filter by operation status (`applied`, `failed`, `backtracked`, `skipped`).   Click on the parameter to expand more details.
 $sender = new \Tzkt\Model\\Tzkt\Model\AccountsGetDelegateParameter(); // \Tzkt\Model\AccountsGetDelegateParameter | Filter by operation sender address.   Click on the parameter to expand more details.
-$or_cols_and_vals = array(new \stdClass); // object[]
 $sort = new \Tzkt\Model\\Tzkt\Model\AccountsGetSortParameter(); // \Tzkt\Model\AccountsGetSortParameter | Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details.
 $offset = new \Tzkt\Model\\Tzkt\Model\AccountsGetOffsetParameter(); // \Tzkt\Model\AccountsGetOffsetParameter | Specifies which or how many items should be skipped.   Click on the parameter to expand more details.
 $limit = 56; // int | Maximum number of items to return.
@@ -6268,7 +6231,7 @@ $select = new \Tzkt\Model\\Tzkt\Model\BigMapsGetBigMapKeysSelectParameter(); // 
 $quote = new \Tzkt\Model\\Tzkt\Model\AccountsGetActivityQuoteParameter(); // \Tzkt\Model\AccountsGetActivityQuoteParameter | Comma-separated list of ticker symbols to inject historical prices into response
 
 try {
-    $result = $apiInstance->operationsGetStakingOps($anyof, $staker, $baker, $action, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals, $sort, $offset, $limit, $select, $quote);
+    $result = $apiInstance->operationsGetStakingOps($anyof, $staker, $baker, $action, $id, $hash, $counter, $level, $timestamp, $status, $sender, $sort, $offset, $limit, $select, $quote);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OperationsApi->operationsGetStakingOps: ', $e->getMessage(), PHP_EOL;
@@ -6290,7 +6253,6 @@ try {
 | **timestamp** | [**\Tzkt\Model\AccountsGetActivityTimestampParameter**](../Model/.md)| Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. | [optional] |
 | **status** | [**\Tzkt\Model\OperationsGetDelegationsStatusParameter**](../Model/.md)| Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. | [optional] |
 | **sender** | [**\Tzkt\Model\AccountsGetDelegateParameter**](../Model/.md)| Filter by operation sender address.   Click on the parameter to expand more details. | [optional] |
-| **or_cols_and_vals** | [**object[]**](../Model/object.md)|  | [optional] |
 | **sort** | [**\Tzkt\Model\AccountsGetSortParameter**](../Model/.md)| Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. | [optional] |
 | **offset** | [**\Tzkt\Model\AccountsGetOffsetParameter**](../Model/.md)| Specifies which or how many items should be skipped.   Click on the parameter to expand more details. | [optional] |
 | **limit** | **int**| Maximum number of items to return. | [optional] |
@@ -6317,7 +6279,7 @@ No authorization required
 ## `operationsGetStakingOpsCount()`
 
 ```php
-operationsGetStakingOpsCount($anyof, $staker, $baker, $action, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals): int
+operationsGetStakingOpsCount($anyof, $staker, $baker, $action, $id, $hash, $counter, $level, $timestamp, $status, $sender): int
 ```
 
 Get staking ops count
@@ -6348,10 +6310,9 @@ $level = new \Tzkt\Model\\Tzkt\Model\AccountsGetIdParameter(); // \Tzkt\Model\Ac
 $timestamp = new \Tzkt\Model\\Tzkt\Model\AccountsGetActivityTimestampParameter(); // \Tzkt\Model\AccountsGetActivityTimestampParameter | Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details.
 $status = new \Tzkt\Model\\Tzkt\Model\OperationsGetDelegationsStatusParameter(); // \Tzkt\Model\OperationsGetDelegationsStatusParameter | Filter by operation status (`applied`, `failed`, `backtracked`, `skipped`).   Click on the parameter to expand more details.
 $sender = new \Tzkt\Model\\Tzkt\Model\AccountsGetDelegateParameter(); // \Tzkt\Model\AccountsGetDelegateParameter | Filter by operation sender address.   Click on the parameter to expand more details.
-$or_cols_and_vals = array(new \stdClass); // object[]
 
 try {
-    $result = $apiInstance->operationsGetStakingOpsCount($anyof, $staker, $baker, $action, $id, $hash, $counter, $level, $timestamp, $status, $sender, $or_cols_and_vals);
+    $result = $apiInstance->operationsGetStakingOpsCount($anyof, $staker, $baker, $action, $id, $hash, $counter, $level, $timestamp, $status, $sender);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OperationsApi->operationsGetStakingOpsCount: ', $e->getMessage(), PHP_EOL;
@@ -6373,7 +6334,6 @@ try {
 | **timestamp** | [**\Tzkt\Model\AccountsGetActivityTimestampParameter**](../Model/.md)| Filter by timestamp (ISO 8601) of the operation.   Click on the parameter to expand more details. | [optional] |
 | **status** | [**\Tzkt\Model\OperationsGetDelegationsStatusParameter**](../Model/.md)| Filter by operation status (&#x60;applied&#x60;, &#x60;failed&#x60;, &#x60;backtracked&#x60;, &#x60;skipped&#x60;).   Click on the parameter to expand more details. | [optional] |
 | **sender** | [**\Tzkt\Model\AccountsGetDelegateParameter**](../Model/.md)| Filter by operation sender address.   Click on the parameter to expand more details. | [optional] |
-| **or_cols_and_vals** | [**object[]**](../Model/object.md)|  | [optional] |
 
 ### Return type
 
@@ -9345,7 +9305,7 @@ No authorization required
 ## `operationsGetVdfRevelations()`
 
 ```php
-operationsGetVdfRevelations($baker, $level, $cycle, $timestamp, $select, $sort, $offset, $limit, $quote): \Tzkt\Model\VdfRevelationOperation[]
+operationsGetVdfRevelations($baker, $id, $level, $cycle, $timestamp, $select, $sort, $offset, $limit, $quote): \Tzkt\Model\VdfRevelationOperation[]
 ```
 
 Get vdf revelations
@@ -9366,6 +9326,7 @@ $apiInstance = new Tzkt\Api\OperationsApi(
     new GuzzleHttp\Client()
 );
 $baker = new \Tzkt\Model\\Tzkt\Model\AccountsGetDelegateParameter(); // \Tzkt\Model\AccountsGetDelegateParameter | Filters by baker. Allowed fields for `.eqx` mode: none.
+$id = new \Tzkt\Model\\Tzkt\Model\AccountsGetBalanceParameter(); // \Tzkt\Model\AccountsGetBalanceParameter | Filters operations by internal TzKT id.
 $level = new \Tzkt\Model\\Tzkt\Model\AccountsGetIdParameter(); // \Tzkt\Model\AccountsGetIdParameter | Filters by level.
 $cycle = new \Tzkt\Model\\Tzkt\Model\AccountsGetIdParameter(); // \Tzkt\Model\AccountsGetIdParameter | Filters by cycle in which the operation was included.
 $timestamp = new \Tzkt\Model\\Tzkt\Model\AccountsGetActivityTimestampParameter(); // \Tzkt\Model\AccountsGetActivityTimestampParameter | Filters by timestamp.
@@ -9376,7 +9337,7 @@ $limit = 100; // int | Maximum number of items to return
 $quote = new \Tzkt\Model\\Tzkt\Model\AccountsGetActivityQuoteParameter(); // \Tzkt\Model\AccountsGetActivityQuoteParameter | Comma-separated list of ticker symbols to inject historical prices into response
 
 try {
-    $result = $apiInstance->operationsGetVdfRevelations($baker, $level, $cycle, $timestamp, $select, $sort, $offset, $limit, $quote);
+    $result = $apiInstance->operationsGetVdfRevelations($baker, $id, $level, $cycle, $timestamp, $select, $sort, $offset, $limit, $quote);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OperationsApi->operationsGetVdfRevelations: ', $e->getMessage(), PHP_EOL;
@@ -9388,6 +9349,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **baker** | [**\Tzkt\Model\AccountsGetDelegateParameter**](../Model/.md)| Filters by baker. Allowed fields for &#x60;.eqx&#x60; mode: none. | [optional] |
+| **id** | [**\Tzkt\Model\AccountsGetBalanceParameter**](../Model/.md)| Filters operations by internal TzKT id. | [optional] |
 | **level** | [**\Tzkt\Model\AccountsGetIdParameter**](../Model/.md)| Filters by level. | [optional] |
 | **cycle** | [**\Tzkt\Model\AccountsGetIdParameter**](../Model/.md)| Filters by cycle in which the operation was included. | [optional] |
 | **timestamp** | [**\Tzkt\Model\AccountsGetActivityTimestampParameter**](../Model/.md)| Filters by timestamp. | [optional] |

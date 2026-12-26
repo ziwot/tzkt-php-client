@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**kind** | **string** | Kind of the contract (&#x60;delegator_contract&#x60; or &#x60;smart_contract&#x60;), where &#x60;delegator_contract&#x60; - manager.tz smart contract for delegation purpose only | [optional]
+**kind** | **string** | Kind of the contract (&#x60;delegator_contract&#x60; or &#x60;smart_contract&#x60;), where &#x60;delegator_contract&#x60; - manager.tz smart contract for delegation purpose only |
 **alias** | **string** | Name of the project behind the contract or contract description | [optional]
-**address** | **string** | Public key hash of the contract | [optional]
+**address** | **string** | Public key hash of the contract |
 **balance** | **int** | Contract balance (micro tez) | [optional]
 **delegate** | [**\Tzkt\Model\RelatedContractDelegate**](RelatedContractDelegate.md) |  | [optional]
 **creation_level** | **int** | Height of the block where the contract was created | [optional]

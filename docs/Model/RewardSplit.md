@@ -84,8 +84,8 @@ Name | Type | Description | Notes
 **double_preendorsing_lost_unstaked** | **int** | **DEPRECATED** | [optional]
 **double_preendorsing_lost_external_staked** | **int** | **DEPRECATED** | [optional]
 **double_preendorsing_lost_external_unstaked** | **int** | **DEPRECATED** | [optional]
-**delegators** | [**\Tzkt\Model\SplitDelegator[]**](SplitDelegator.md) | List of delegators, forming baker&#39;s baking power. This list includes \&quot;unstakers\&quot; (delegators who left the baker, but still had locked unstaked balance delegated to the baker), therefore its length shouldn&#39;t necessarily match the &#x60;delegatorsCount&#x60; value. | [optional]
-**stakers** | [**\Tzkt\Model\SplitStaker[]**](SplitStaker.md) | List of stakers, forming baker&#39;s baking power. | [optional]
-**actual_stakers** | [**\Tzkt\Model\SplitActualStaker[]**](SplitActualStaker.md) | List of actual stakers, receiving staking rewards regardless of contribution to the baker&#39;s baking power. | [optional]
+**delegators** | [**\Tzkt\Model\SplitDelegator[]**](SplitDelegator.md) | List of delegators, forming baker&#39;s baking power. This list includes \&quot;unstakers\&quot; (delegators who left the baker, but still had locked unstaked balance delegated to the baker), therefore its length shouldn&#39;t necessarily match the &#x60;delegatorsCount&#x60; value. |
+**stakers** | [**\Tzkt\Model\SplitStaker[]**](SplitStaker.md) | List of stakers, forming baker&#39;s baking power. |
+**actual_stakers** | [**\Tzkt\Model\SplitActualStaker[]**](SplitActualStaker.md) | List of actual stakers, receiving staking rewards regardless of contribution to the baker&#39;s baking power. |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

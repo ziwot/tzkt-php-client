@@ -266,7 +266,7 @@ No authorization required
 ## `ticketsGetTicketTransfers()`
 
 ```php
-ticketsGetTicketTransfers($id, $level, $timestamp, $ticket_id, $ticket_ticketer, $ticket_raw_type, $ticket_raw_content, $ticket_content, $ticket_type_hash, $ticket_content_hash, $anyof, $from, $to, $amount, $transaction_id, $transfer_ticket_id, $smart_rollup_execute_id, $or_cols_and_vals, $sort, $offset, $limit, $select): \Tzkt\Model\TicketTransfer[]
+ticketsGetTicketTransfers($id, $level, $timestamp, $ticket_id, $ticket_ticketer, $ticket_raw_type, $ticket_raw_content, $ticket_content, $ticket_type_hash, $ticket_content_hash, $anyof, $from, $to, $amount, $transaction_id, $transfer_ticket_id, $smart_rollup_execute_id, $sort, $offset, $limit, $select): \Tzkt\Model\TicketTransfer[]
 ```
 
 Get ticket transfers
@@ -303,14 +303,13 @@ $amount = new \Tzkt\Model\\Tzkt\Model\TicketsGetTicketBalancesCountBalanceParame
 $transaction_id = new \Tzkt\Model\\Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter(); // \Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter | Filter by id of the transaction, caused the ticket transfer.   Click on the parameter to expand more details.
 $transfer_ticket_id = new \Tzkt\Model\\Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter(); // \Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter | Filter by id of the transfer_ticket operation, caused the ticket transfer.   Click on the parameter to expand more details.
 $smart_rollup_execute_id = new \Tzkt\Model\\Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter(); // \Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter | Filter by id of the smart_rollup_execute operation, caused the ticket transfer.   Click on the parameter to expand more details.
-$or_cols_and_vals = array(new \stdClass); // object[]
 $sort = new \Tzkt\Model\\Tzkt\Model\AccountsGetSortParameter(); // \Tzkt\Model\AccountsGetSortParameter | Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details.
 $offset = new \Tzkt\Model\\Tzkt\Model\AccountsGetOffsetParameter(); // \Tzkt\Model\AccountsGetOffsetParameter | Specifies which or how many items should be skipped.   Click on the parameter to expand more details.
 $limit = 56; // int | Maximum number of items to return.
 $select = new \Tzkt\Model\\Tzkt\Model\BigMapsGetBigMapKeysSelectParameter(); // \Tzkt\Model\BigMapsGetBigMapKeysSelectParameter | Specify a comma-separated list of fields to include into response or leave it undefined to get default set of fields. This parameter accepts values of the following format: `{field}{path?}{as alias?}`, so you can do deep selection (for example, `?select=balance,token.metadata.symbol as token,...`).   Note, if you select just one field, the response will be flatten into a simple array of values.   Click on the parameter to expand the details.
 
 try {
-    $result = $apiInstance->ticketsGetTicketTransfers($id, $level, $timestamp, $ticket_id, $ticket_ticketer, $ticket_raw_type, $ticket_raw_content, $ticket_content, $ticket_type_hash, $ticket_content_hash, $anyof, $from, $to, $amount, $transaction_id, $transfer_ticket_id, $smart_rollup_execute_id, $or_cols_and_vals, $sort, $offset, $limit, $select);
+    $result = $apiInstance->ticketsGetTicketTransfers($id, $level, $timestamp, $ticket_id, $ticket_ticketer, $ticket_raw_type, $ticket_raw_content, $ticket_content, $ticket_type_hash, $ticket_content_hash, $anyof, $from, $to, $amount, $transaction_id, $transfer_ticket_id, $smart_rollup_execute_id, $sort, $offset, $limit, $select);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling TicketsApi->ticketsGetTicketTransfers: ', $e->getMessage(), PHP_EOL;
@@ -338,7 +337,6 @@ try {
 | **transaction_id** | [**\Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter**](../Model/.md)| Filter by id of the transaction, caused the ticket transfer.   Click on the parameter to expand more details. | [optional] |
 | **transfer_ticket_id** | [**\Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter**](../Model/.md)| Filter by id of the transfer_ticket operation, caused the ticket transfer.   Click on the parameter to expand more details. | [optional] |
 | **smart_rollup_execute_id** | [**\Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter**](../Model/.md)| Filter by id of the smart_rollup_execute operation, caused the ticket transfer.   Click on the parameter to expand more details. | [optional] |
-| **or_cols_and_vals** | [**object[]**](../Model/object.md)|  | [optional] |
 | **sort** | [**\Tzkt\Model\AccountsGetSortParameter**](../Model/.md)| Sorts items (asc or desc) by the specified field. You can see what fields can be used for sorting in the response description, below.   Click on the parameter to expand more details. | [optional] |
 | **offset** | [**\Tzkt\Model\AccountsGetOffsetParameter**](../Model/.md)| Specifies which or how many items should be skipped.   Click on the parameter to expand more details. | [optional] |
 | **limit** | **int**| Maximum number of items to return. | [optional] |
@@ -364,7 +362,7 @@ No authorization required
 ## `ticketsGetTicketTransfersCount()`
 
 ```php
-ticketsGetTicketTransfersCount($id, $level, $timestamp, $ticket_id, $ticket_ticketer, $ticket_raw_type, $ticket_raw_content, $ticket_content, $ticket_type_hash, $ticket_content_hash, $anyof, $from, $to, $amount, $transaction_id, $transfer_ticket_id, $smart_rollup_execute_id, $or_cols_and_vals): int
+ticketsGetTicketTransfersCount($id, $level, $timestamp, $ticket_id, $ticket_ticketer, $ticket_raw_type, $ticket_raw_content, $ticket_content, $ticket_type_hash, $ticket_content_hash, $anyof, $from, $to, $amount, $transaction_id, $transfer_ticket_id, $smart_rollup_execute_id): int
 ```
 
 Get ticket transfers count
@@ -401,10 +399,9 @@ $amount = new \Tzkt\Model\\Tzkt\Model\TicketsGetTicketBalancesCountBalanceParame
 $transaction_id = new \Tzkt\Model\\Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter(); // \Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter | Filter by id of the transaction, caused the ticket transfer.   Click on the parameter to expand more details.
 $transfer_ticket_id = new \Tzkt\Model\\Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter(); // \Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter | Filter by id of the transfer_ticket operation, caused the ticket transfer.   Click on the parameter to expand more details.
 $smart_rollup_execute_id = new \Tzkt\Model\\Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter(); // \Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter | Filter by id of the smart_rollup_execute operation, caused the ticket transfer.   Click on the parameter to expand more details.
-$or_cols_and_vals = array(new \stdClass); // object[]
 
 try {
-    $result = $apiInstance->ticketsGetTicketTransfersCount($id, $level, $timestamp, $ticket_id, $ticket_ticketer, $ticket_raw_type, $ticket_raw_content, $ticket_content, $ticket_type_hash, $ticket_content_hash, $anyof, $from, $to, $amount, $transaction_id, $transfer_ticket_id, $smart_rollup_execute_id, $or_cols_and_vals);
+    $result = $apiInstance->ticketsGetTicketTransfersCount($id, $level, $timestamp, $ticket_id, $ticket_ticketer, $ticket_raw_type, $ticket_raw_content, $ticket_content, $ticket_type_hash, $ticket_content_hash, $anyof, $from, $to, $amount, $transaction_id, $transfer_ticket_id, $smart_rollup_execute_id);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling TicketsApi->ticketsGetTicketTransfersCount: ', $e->getMessage(), PHP_EOL;
@@ -432,7 +429,6 @@ try {
 | **transaction_id** | [**\Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter**](../Model/.md)| Filter by id of the transaction, caused the ticket transfer.   Click on the parameter to expand more details. | [optional] |
 | **transfer_ticket_id** | [**\Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter**](../Model/.md)| Filter by id of the transfer_ticket operation, caused the ticket transfer.   Click on the parameter to expand more details. | [optional] |
 | **smart_rollup_execute_id** | [**\Tzkt\Model\StakingGetStakingUpdatesCountRoundingErrorParameter**](../Model/.md)| Filter by id of the smart_rollup_execute operation, caused the ticket transfer.   Click on the parameter to expand more details. | [optional] |
-| **or_cols_and_vals** | [**object[]**](../Model/object.md)|  | [optional] |
 
 ### Return type
 

@@ -5,12 +5,12 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **int** | Internal TzKT id.   **[sortable]** | [optional]
-**rollup** | [**\Tzkt\Model\SrGameRollup**](SrGameRollup.md) |  | [optional]
-**initiator** | [**\Tzkt\Model\SrGameInfoInitiator**](SrGameInfoInitiator.md) |  | [optional]
-**initiator_commitment** | [**\Tzkt\Model\SrGameInfoInitiatorCommitment**](SrGameInfoInitiatorCommitment.md) |  | [optional]
-**opponent** | [**\Tzkt\Model\SrGameInfoOpponent**](SrGameInfoOpponent.md) |  | [optional]
-**opponent_commitment** | [**\Tzkt\Model\SrGameInfoOpponentCommitment**](SrGameInfoOpponentCommitment.md) |  | [optional]
-**last_move** | [**\Tzkt\Model\SrGameLastMove**](SrGameLastMove.md) |  | [optional]
+**rollup** | [**\Tzkt\Model\SrGameRollup**](SrGameRollup.md) |  |
+**initiator** | [**\Tzkt\Model\SrGameInfoInitiator**](SrGameInfoInitiator.md) |  |
+**initiator_commitment** | [**\Tzkt\Model\SrGameInfoInitiatorCommitment**](SrGameInfoInitiatorCommitment.md) |  |
+**opponent** | [**\Tzkt\Model\SrGameInfoOpponent**](SrGameInfoOpponent.md) |  |
+**opponent_commitment** | [**\Tzkt\Model\SrGameInfoOpponentCommitment**](SrGameInfoOpponentCommitment.md) |  |
+**last_move** | [**\Tzkt\Model\SrGameLastMove**](SrGameLastMove.md) |  |
 **first_level** | **int** | Level of the block where the refutation game was started.   **[sortable]** | [optional]
 **first_time** | **\DateTime** | Timestamp of the block where the refutation game was started. | [optional]
 **last_level** | **int** | Level of the block where the refutation game was last updated.   **[sortable]** | [optional]

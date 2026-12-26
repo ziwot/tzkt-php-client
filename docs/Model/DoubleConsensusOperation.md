@@ -8,14 +8,14 @@ Name | Type | Description | Notes
 **id** | **int** | Unique ID of the operation, stored in the TzKT indexer database | [optional]
 **level** | **int** | Height of the block from the genesis block, in which the operation was included | [optional]
 **timestamp** | **\DateTime** | Datetime of the block, in which the operation was included (ISO 8601, e.g. &#x60;2020-02-20T02:40:57Z&#x60;) | [optional]
-**block** | **string** | Hash of the block, in which the operation was included | [optional]
-**hash** | **string** | Hash of the operation | [optional]
+**block** | **string** | Hash of the block, in which the operation was included |
+**hash** | **string** | Hash of the operation |
 **accused_level** | **int** | Height of the block from the genesis, at which double (pre)attestation occurred | [optional]
 **slashed_level** | **int** | Height of the block from the genesis, at which the offender was slashed | [optional]
-**kind** | **string** | Kind of misbehaviour (&#x60;double_attestation&#x60; or &#x60;double_preattestation&#x60;) | [optional]
-**accuser** | [**\Tzkt\Model\DoubleConsensusOperationAllOfAccuser**](DoubleConsensusOperationAllOfAccuser.md) |  | [optional]
+**kind** | **string** | Kind of misbehaviour (&#x60;double_attestation&#x60; or &#x60;double_preattestation&#x60;) |
+**accuser** | [**\Tzkt\Model\DoubleConsensusOperationAllOfAccuser**](DoubleConsensusOperationAllOfAccuser.md) |  |
 **reward** | **int** | Reward of the baker, produced the block, in which the accusation was included | [optional]
-**offender** | [**\Tzkt\Model\DoubleConsensusOperationAllOfOffender**](DoubleConsensusOperationAllOfOffender.md) |  | [optional]
+**offender** | [**\Tzkt\Model\DoubleConsensusOperationAllOfOffender**](DoubleConsensusOperationAllOfOffender.md) |  |
 **lost_staked** | **int** | Amount slashed from baker&#39;s own staked balance | [optional]
 **lost_unstaked** | **int** | Amount slashed from baker&#39;s own unstaked balance | [optional]
 **lost_external_staked** | **int** | Amount slashed from baker&#39;s external staked balance | [optional]

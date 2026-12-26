@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**short_hash** | **string** | Software ID (short commit hash) | [optional]
+**short_hash** | **string** | Software ID (short commit hash) |
 **first_level** | **int** | Level of the first block baked with this software | [optional]
 **first_time** | **\DateTime** | Datetime of the first block baked with this software | [optional]
 **last_level** | **int** | Level of the last block baked with this software | [optional]

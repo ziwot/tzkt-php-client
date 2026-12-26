@@ -6,8 +6,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **int** | Internal TzKT id.   **[sortable]** | [optional]
 **level** | **int** | Domain level (i.e. tez has level&#x3D;1, domain.tez has level&#x3D;2, subdomain.domain.tez has level&#x3D;3, etc.). | [optional]
-**name** | **string** | Domain record name.   **[sortable]** | [optional]
-**owner** | [**\Tzkt\Model\DomainOwner**](DomainOwner.md) |  | [optional]
+**name** | **string** | Domain record name.   **[sortable]** |
+**owner** | [**\Tzkt\Model\DomainOwner**](DomainOwner.md) |  |
 **address** | [**\Tzkt\Model\DomainAddress**](DomainAddress.md) |  | [optional]
 **reverse** | **bool** | Whether or not the domain is on the reverse records list | [optional]
 **expiration** | **\DateTime** | Expiration datetime | [optional]

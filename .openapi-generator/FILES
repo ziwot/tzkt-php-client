@@ -31,6 +31,7 @@ docs/Api/VotingApi.md
 docs/Model/Account.md
 docs/Model/AccountParameter.md
 docs/Model/AccountTypeParameter.md
+docs/Model/AccountWithEntrypointParameter.md
 docs/Model/AccountsGetActivityMichelineParameter.md
 docs/Model/AccountsGetActivityQuoteParameter.md
 docs/Model/AccountsGetActivitySortParameter.md
@@ -55,6 +56,7 @@ docs/Model/AddressParameter.md
 docs/Model/Alias.md
 docs/Model/AnnotationType.md
 docs/Model/AnyOfParameter.md
+docs/Model/AnyOfWithEntrypointParameter.md
 docs/Model/AttestationOperation.md
 docs/Model/AttestationOperationAllOfDelegate.md
 docs/Model/AttestationOperationAllOfQuote.md
@@ -405,6 +407,9 @@ docs/Model/TokenTransferActivity.md
 docs/Model/TokenTransferActivityAllOfFrom.md
 docs/Model/TokenTransferActivityAllOfTo.md
 docs/Model/TokenTransferActivityAllOfToken.md
+docs/Model/TokensGetTokenBalancesCountAccountParameter.md
+docs/Model/TokensGetTokenBalancesCountEntrypointParameter.md
+docs/Model/TokensGetTokenTransfersCountAnyofParameter.md
 docs/Model/TokensGetTokensCountGlobalIdParameter.md
 docs/Model/TokensGetTokensCountStandardParameter.md
 docs/Model/TransactionOperation.md
@@ -462,6 +467,7 @@ docs/Model/UpdateSecondaryKeyOperationAllOfSender.md
 docs/Model/User.md
 docs/Model/UserAllOfDelegate.md
 docs/Model/UserAllOfUnstakedBaker.md
+docs/Model/Utf8BytesParameter.md
 docs/Model/VdfRevelationOperation.md
 docs/Model/VdfRevelationOperationAllOfBaker.md
 docs/Model/VdfRevelationOperationAllOfQuote.md
@@ -505,6 +511,7 @@ src/HeaderSelector.php
 src/Model/Account.php
 src/Model/AccountParameter.php
 src/Model/AccountTypeParameter.php
+src/Model/AccountWithEntrypointParameter.php
 src/Model/AccountsGetActivityMichelineParameter.php
 src/Model/AccountsGetActivityQuoteParameter.php
 src/Model/AccountsGetActivitySortParameter.php
@@ -529,6 +536,7 @@ src/Model/AddressParameter.php
 src/Model/Alias.php
 src/Model/AnnotationType.php
 src/Model/AnyOfParameter.php
+src/Model/AnyOfWithEntrypointParameter.php
 src/Model/AttestationOperation.php
 src/Model/AttestationOperationAllOfDelegate.php
 src/Model/AttestationOperationAllOfQuote.php
@@ -880,6 +888,9 @@ src/Model/TokenTransferActivity.php
 src/Model/TokenTransferActivityAllOfFrom.php
 src/Model/TokenTransferActivityAllOfTo.php
 src/Model/TokenTransferActivityAllOfToken.php
+src/Model/TokensGetTokenBalancesCountAccountParameter.php
+src/Model/TokensGetTokenBalancesCountEntrypointParameter.php
+src/Model/TokensGetTokenTransfersCountAnyofParameter.php
 src/Model/TokensGetTokensCountGlobalIdParameter.php
 src/Model/TokensGetTokensCountStandardParameter.php
 src/Model/TransactionOperation.php
@@ -937,6 +948,7 @@ src/Model/UpdateSecondaryKeyOperationAllOfSender.php
 src/Model/User.php
 src/Model/UserAllOfDelegate.php
 src/Model/UserAllOfUnstakedBaker.php
+src/Model/Utf8BytesParameter.php
 src/Model/VdfRevelationOperation.php
 src/Model/VdfRevelationOperationAllOfBaker.php
 src/Model/VdfRevelationOperationAllOfQuote.php
@@ -976,6 +988,7 @@ tests/Api/VotingApiTest.php
 tests/Model/AccountParameterTest.php
 tests/Model/AccountTest.php
 tests/Model/AccountTypeParameterTest.php
+tests/Model/AccountWithEntrypointParameterTest.php
 tests/Model/AccountsGetActivityMichelineParameterTest.php
 tests/Model/AccountsGetActivityQuoteParameterTest.php
 tests/Model/AccountsGetActivitySortParameterTest.php
@@ -1000,6 +1013,7 @@ tests/Model/AddressParameterTest.php
 tests/Model/AliasTest.php
 tests/Model/AnnotationTypeTest.php
 tests/Model/AnyOfParameterTest.php
+tests/Model/AnyOfWithEntrypointParameterTest.php
 tests/Model/AttestationOperationAllOfDelegateTest.php
 tests/Model/AttestationOperationAllOfQuoteTest.php
 tests/Model/AttestationOperationTest.php
@@ -1350,6 +1364,9 @@ tests/Model/TokenTransferActivityAllOfToTest.php
 tests/Model/TokenTransferActivityAllOfTokenTest.php
 tests/Model/TokenTransferActivityTest.php
 tests/Model/TokenTransferTest.php
+tests/Model/TokensGetTokenBalancesCountAccountParameterTest.php
+tests/Model/TokensGetTokenBalancesCountEntrypointParameterTest.php
+tests/Model/TokensGetTokenTransfersCountAnyofParameterTest.php
 tests/Model/TokensGetTokensCountGlobalIdParameterTest.php
 tests/Model/TokensGetTokensCountStandardParameterTest.php
 tests/Model/TransactionOperationAllOfInitiatorTest.php
@@ -1407,6 +1424,7 @@ tests/Model/UpdateSecondaryKeyOperationTest.php
 tests/Model/UserAllOfDelegateTest.php
 tests/Model/UserAllOfUnstakedBakerTest.php
 tests/Model/UserTest.php
+tests/Model/Utf8BytesParameterTest.php
 tests/Model/VdfRevelationOperationAllOfBakerTest.php
 tests/Model/VdfRevelationOperationAllOfQuoteTest.php
 tests/Model/VdfRevelationOperationTest.php
