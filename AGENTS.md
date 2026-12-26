@@ -42,6 +42,7 @@ CI (`.github/workflows/main.yml`) runs on pushes to `main` and pull requests, on
 - `README.md` — hand-written usage guide.
 - `phpunit.xml.dist`, `.phplint.yml`, `.php-cs-fixer.dist.php` — tool configuration.
 - `.github/workflows/main.yml` — CI workflow.
+- `.github/workflows/release.yml` — creates a GitHub Release with generated notes on `v*` tag pushes.
 
 ## Conventions and gotchas
 
