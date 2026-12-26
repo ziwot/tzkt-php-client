@@ -52,10 +52,10 @@ CI (`.github/workflows/main.yml`) runs on pushes to `main` and pull requests, on
 - **`OperationError` post-processing is required.** The Makefile rewrites slash-containing enum constant names in `src/Model/OperationError.php` with `sed -i` after generation.
 - **Guzzle stays on 7.x.** Generated API classes call `GuzzleHttp\Utils::jsonEncode()`, which was removed in Guzzle 8; use the latest 7.x line.
 - **phplint 9.8 cache config.** `.phplint.yml` sets `no-cache: false` with `cache-adapter: never` (phplint 9.8.4's `no-cache: true` path throws in its cache adapter).
-- **`composer.lock` is committed even though `.gitignore` mentions it for libraries.** CI uses `composer update` on the tested PHP matrix.
+- **`composer.lock` is tracked.** Dependencies were resolved with the current PHP `^8.4` / PHPUnit 13 toolchain; CI uses `composer update` on the tested PHP matrix.
 - **Style:** PSR-12 as configured in `.php-cs-fixer.dist.php`; hand-written files use `declare(strict_types=1)`. Tests live in `tests/` under `Tzkt\Test\`.
 - **No generated test placeholders are kept.** Add focused tests under `tests/` and update `phpunit.xml.dist` only if needed (it currently scans `./tests`).
-- **Build artifacts:** `build/` (including `build/README.md` backup and `build/phplint.cache`), `vendor/`, `.phpunit.cache`, and `.phpunit.result.cache` are ignored/local-only.
+- **Build artifacts:** `build/` (including `build/README.md` backup and `build/phplint.cache`), `vendor/`, `.php-cs-fixer.cache`, and `.phpunit.cache` are ignored/local-only.
 - **Regeneration uses the live spec URL** in `config.yaml`; a `make build` may pull newer TzKT API changes and produce large diffs.
 
 ## Do not edit directly
@@ -63,7 +63,7 @@ CI (`.github/workflows/main.yml`) runs on pushes to `main` and pull requests, on
 - `src/Api/**`, `src/Model/**`
 - `src/ApiException.php`, `src/Configuration.php`, `src/HeaderSelector.php`, `src/ObjectSerializer.php`
 - `docs/**`, `TZKT.md`
-- `vendor/**`, `build/**`, `.phpunit.cache`, `.phpunit.result.cache`
+- `vendor/**`, `build/**`, `.php-cs-fixer.cache`, `.phpunit.cache`
 - `.openapi-generator/FILES` (regenerated manifest)
 
 Edit the generator configuration/`Makefile` or the hand-written files listed above instead.

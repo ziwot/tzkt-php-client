@@ -1,5 +1,4 @@
 .php-cs-fixer.dist.php
-.phplint.yml
 README.md
 docs/Api/AccountsApi.md
 docs/Api/BigMapsApi.md
@@ -476,7 +475,6 @@ docs/Model/VotingEpoch.md
 docs/Model/VotingGetEpochsStatusParameter.md
 docs/Model/VotingGetPeriodVotersStatusParameter.md
 docs/Model/VotingPeriod.md
-git_push.sh
 src/Api/AccountsApi.php
 src/Api/BigMapsApi.php
 src/Api/BlocksApi.php

@@ -2,9 +2,10 @@
 composer.json
 .gitignore
 phpunit.xml.dist
+.phplint.yml
 .travis.yml
+git_push.sh
 src/_bootstrap.php
 src/client.php
 src/QueryNormalizer.php
 tests/QueryNormalizerTest.php
-.phplint.yml

@@ -11,7 +11,11 @@
     "api",
     "tezos"
   ],
-  "homepage": "https://openapi-generator.tech",
+  "homepage": "https://github.com/ziwot/tzkt-php-client",
+  "support": {
+    "issues": "https://github.com/ziwot/tzkt-php-client/issues",
+    "source": "https://github.com/ziwot/tzkt-php-client"
+  },
   "license": "MIT",
   "authors": [
     {
