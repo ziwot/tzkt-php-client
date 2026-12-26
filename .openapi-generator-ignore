@@ -7,3 +7,4 @@ src/_bootstrap.php
 src/client.php
 src/QueryNormalizer.php
 tests/QueryNormalizerTest.php
+.phplint.yml

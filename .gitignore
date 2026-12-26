@@ -13,6 +13,7 @@ composer.lock
 .php-cs-fixer.cache
 
 # PHPUnit cache
+.phpunit.cache
 .phpunit.result.cache
 
 # PHPLint cache
