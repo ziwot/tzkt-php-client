@@ -47,8 +47,10 @@
   },
   "scripts": {
     "test": [
+      "@phpunit",
       "@phplint"
     ],
+    "phpunit": "phpunit",
     "phplint": "phplint"
   }
 }

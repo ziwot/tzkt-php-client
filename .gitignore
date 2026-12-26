@@ -17,3 +17,6 @@ composer.lock
 
 # PHPLint cache
 build/phplint.cache
+
+# Local build artifacts
+/build/

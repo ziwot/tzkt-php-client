@@ -25,8 +25,44 @@ $proto->getHash();
 
 See [OpenApi Generated Doc](./TZKT.md)
 
+### Filtering and selection
+
+Filter models are automatically rewritten to TzKT's dotted query syntax, including comma-separated list values:
+
+```php
+$accounts = new \Tzkt\Api\AccountsApi(\Tzkt\get_client());
+
+$list = $accounts->accountsGet(
+    id: new \Tzkt\Model\AccountsGetIdParameter(['in' => [12, 14, 52]]),
+    select: new \Tzkt\Model\AccountsGetSelectParameter(['fields' => ['address', 'balance']]),
+);
+// Sends: ?id.in=12,14,52&select.fields=address,balance&...
+```
+
+### TzKT Pro
+
+Pass Guzzle client options through `get_client()` to configure headers, authentication, or a different host:
+
+```php
+$client = \Tzkt\get_client(['headers' => ['apikey' => 'your-key']]);
+$api = new \Tzkt\Api\ProtocolsApi($client);
+```
+
+For a different network, set the host on the configuration:
+
+```php
+$config = (new \Tzkt\Configuration())->setHost('https://api.ghostnet.tzkt.io');
+$api = new \Tzkt\Api\ProtocolsApi(\Tzkt\get_client(), $config);
+```
+
 ## Dev
 
 You need [openapi-generator-cli](https://github.com/openapitools/openapi-generator-cli)
 
 Then, just run `make`
+
+Run tests and linter with:
+
+```bash
+composer test
+```
